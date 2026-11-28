@@ -359,7 +359,7 @@ main, .site-footer, .nav-bar{ position:relative; z-index:1; }
 .crumbs [aria-current]{ color:var(--t1); }
 .case-title{ margin-top:40px; font:500 96px/92px var(--head); letter-spacing:-4px; color:var(--t1); }
 .case-hero .row{ margin-top:40px; }
-.case-lead{ font:400 26px/36px var(--sans); letter-spacing:-1px; color:var(--t1); max-width:760px; }
+.case-lead{ font:400 26px/36px var(--sans); letter-spacing:-1px; color:var(--t1); }
 .case-meta{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap); margin-top:24px; padding-top:16px; border-top:1px solid var(--line); }
 .case-meta div{ display:grid; gap:4px; align-content:start; }
 .case-meta dt{ font:400 12px/16px var(--sans); color:var(--t3); }
