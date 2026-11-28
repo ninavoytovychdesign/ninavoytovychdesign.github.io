@@ -1,7 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /lab-clean.html
-Disallow: /ua/lab-clean.html
-Disallow: /it/lab-clean.html
-
 Sitemap: https://ninavoytovych.com/sitemap.xml

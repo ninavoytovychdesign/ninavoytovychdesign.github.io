@@ -573,3 +573,7 @@ main .decision-visual .metric{min-height:0}
   color:rgba(8,8,11,.3); }
 .case .d2 > .label.num i{ font-style:normal; }
 @media (max-width:640px){ .case .d2 > .label.num{ font-size:24px; line-height:28px; } }
+
+/* a decision row can carry more than one paragraph */
+.case .d2-dl dd > p{margin:0}
+.case .d2-dl dd > p + p{margin-top:10px}

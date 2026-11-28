@@ -2561,7 +2561,19 @@ html.r3-closing .r3-ui{ animation:none !important; opacity:0 !important; transit
   .rf-wrap .rf-3d svg, .rf-wrap .rf-toggle .rf-chev{ flex:none; }
 }
 @media (max-width:400px){
-  .rf-wrap .rf-toggle, .rf-wrap .rf-3d{ padding:0 8px; gap:6px; font-size:11px; letter-spacing:0; }
+  /* QA 28 Nov 2026: 11px was below the 13px floor the rest of the site keeps, so the two
+     labels now stay at 13px and the row gives them room by trimming padding and spacing */
+  .rf-wrap{ gap:6px; }
+  .rf-wrap .rf-toggle, .rf-wrap .rf-3d{ padding:0 8px; gap:6px; font-size:13px; letter-spacing:0; }
+  .rf-wrap .rf-toggle .rf-lab{ display:none; }
+}
+/* Under ~390px the longest labels (Italian, Ukrainian) no longer fit two to a row at 13px,
+   so the filter and the map button stack instead of truncating with an ellipsis */
+@media (max-width:389px){
+  .rf-wrap{ grid-template-columns:1fr; }
+  .rf-wrap .rf-toggle .rf-cur, .rf-wrap .rf-3d .s{ overflow:visible; text-overflow:clip; }
+  .rf-wrap .radar-filters{ top:48px; z-index:2; }
+  .rf-wrap.open .rf-3d{ visibility:hidden; }
 }
 
 /* CV in the mobile header, next to Menu: it used to live only in the footer */
@@ -2778,3 +2790,38 @@ main .in-short + .metrics .metric span{ display:block; max-width:none; padding-t
 .sheet-cv .ico-dl{ width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:square; opacity:.8; }
 .sheet-cv .lang{ color:var(--w2); }
 .sheet-cv .lang:hover, .sheet-cv .lang:active{ color:var(--w1); }
+
+/* caption under a case cover that stands in for NDA screens */
+/* the cover sits outside <article class="case">, so mirror .case figure / .case figcaption here */
+.case-visual figure{ display:grid; gap:16px; }
+.case-visual figcaption{ font:var(--t-cap); letter-spacing:var(--t-cap-ls); text-transform:uppercase; color:var(--t3); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+/* NDA marker beside a case title */
+.case-title .case-tag{ display:inline-block; vertical-align:middle; margin:0 0 .35em 16px;
+  font:var(--t-cap); letter-spacing:var(--t-cap-ls); text-transform:uppercase;
+  padding:5px 9px; border-radius:2px; background:var(--ink); color:var(--w1); }
+
+/* Hero fact rail – the claims the radar only illustrates, on one mono line */
+.hero-facts{ margin:26px 0 0; font:400 13px/20px var(--mono); letter-spacing:.04em;
+  text-transform:uppercase; color:var(--t3); display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; }
+.hero-facts .n{ font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums; }
+.hero-facts .f{ white-space:nowrap; }
+.hero-facts .w{ color:var(--t3); }
+.hero-facts .sep{ color:var(--line-strong, #c9c9d1); padding:0 4px; }
+@media (max-width:767px){
+  .hero-facts{ display:grid; grid-template-columns:1fr; gap:7px; font-size:12px; margin-top:20px; }
+  .hero-facts .sep{ display:none; }
+}
+
+/* Track-record rail – a line of numbers between the hero and the work, not a section */
+.rec-rail ul{ list-style:none; margin:0; padding:30px 0 32px; display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 24px;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.rec-rail li{ display:block; }
+.rec-rail .num{ display:block; font:500 42px/1 var(--mono); letter-spacing:-0.03em;
+  font-variant-numeric:tabular-nums; color:var(--ink); }
+.rec-rail .cap{ display:block; margin-top:10px; font:400 15px/21px var(--sans); color:var(--t3); }
+.rec-rail .cap a{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.rec-rail .cap .arrow{ display:inline-block; margin-left:5px; }
+@media (max-width:1023px){ .rec-rail ul{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 20px; } }
+@media (max-width:639px){ .rec-rail ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } .rec-rail .num{ font-size:34px; } }
