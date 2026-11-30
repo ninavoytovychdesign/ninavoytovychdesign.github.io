@@ -2662,6 +2662,10 @@ main .in-short + .metrics .metric span{ display:block; max-width:none; padding-t
      wide wordmark, which wraps at this width */
   .site-footer{ position:relative; overflow:visible; margin-top:72px; }
   .to-top{ position:absolute; top:-58px; left:50%; right:auto; transform:translateX(-50%); margin-top:0; }
+  /* QA 30 Nov 2026: the arrow leaves the grid here, but its empty second column still
+     took the 24px gap, so the heading, the address and the black button all ran 24px
+     short of the content width. One column on phones. */
+  .foot-cta{ grid-template-columns:minmax(0,1fr); }
 }
 
 /* Case prose runs the full content width, like the figures and the rules above it,
