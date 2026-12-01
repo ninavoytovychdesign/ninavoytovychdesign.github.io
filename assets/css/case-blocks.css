@@ -577,3 +577,11 @@ main .decision-visual .metric{min-height:0}
 /* a decision row can carry more than one paragraph */
 .case .d2-dl dd > p{margin:0}
 .case .d2-dl dd > p + p{margin-top:10px}
+
+/* QA 1 Dec 2026 – tables in a case on a phone.
+   Under 640px the rows stack, but the first column kept the 40% width it has on a
+   desktop, so short names broke over three lines while two thirds of the row stayed
+   empty. */
+@media (max-width:640px){
+  .case .mtable td:first-child{ width:auto; }
+}
