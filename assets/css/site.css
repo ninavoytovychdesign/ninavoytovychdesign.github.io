@@ -2829,3 +2829,10 @@ main .in-short + .metrics .metric span{ display:block; max-width:none; padding-t
 .rec-rail .cap .arrow{ display:inline-block; margin-left:5px; }
 @media (max-width:1023px){ .rec-rail ul{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 20px; } }
 @media (max-width:639px){ .rec-rail ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } .rec-rail .num{ font-size:34px; } }
+
+/* QA 2 Dec 2026 – at 320px the TripStone phone cannot shrink below 271px, and with the
+   figure's own 16px padding the page scrolled sideways by 9px. On the narrowest phones the
+   frame keeps the whole column and the side padding goes. */
+@media (max-width:359px){
+  .case figure.tsp{ padding-left:0; padding-right:0; }
+}
