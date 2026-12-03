@@ -1,0 +1,89 @@
+{
+  "slug": "nova-poshta",
+  "key": "np",
+  "lead": "Дослідження, яке визначило, що переносити в нову версію бізнес-кабінету першим, і hi-fi прототип двох сценаріїв.",
+  "short_id": "nova-poshta-short",
+  "meta_has_type": true,
+  "meta": [
+    {
+      "label": "Роль",
+      "value": "Тімлідка"
+    },
+    {
+      "label": "Команда",
+      "value": "4 дизайнери"
+    },
+    {
+      "label": "Платформа",
+      "value": "Web"
+    },
+    {
+      "label": "Статус",
+      "value": "Дослідження завершено"
+    },
+    {
+      "label": "Тип",
+      "value": "Реальний замовник · курс Projector · 2024"
+    }
+  ],
+  "nums": [
+    {
+      "value": "6",
+      "caption": "глибинних інтерв’ю"
+    },
+    {
+      "value": "29",
+      "caption": "гіпотез в опитуванні"
+    },
+    {
+      "value": "5",
+      "caption": "учасників тестування"
+    }
+  ],
+  "in_short": [
+    {
+      "label": "Проблема",
+      "text": "Кабінет мав дві версії, і бракувало знань про користувачів, щоб вирішити, що переносити в нову першим."
+    },
+    {
+      "label": "Що зробила",
+      "text": "Вела команду з 4 дизайнерів чотири тижні за Double Diamond: розподіляла роботу, проводила глибинні інтерв’ю й тести, презентувала результати."
+    },
+    {
+      "label": "Результат",
+      "text": "Hi-fi прототип двох сценаріїв, протестований на 5 людях, і список функцій старої версії, які варто перенести першими."
+    }
+  ],
+  "sections": [
+    {
+      "id": "no-task",
+      "label": "Контекст",
+      "html": "<h2>У кабінету дві версії: стара функціональніша, нова сучасніша. Бракувало знань про користувачів, щоб вирішити, що переносити першим.</h2><div class=\"txt\"><p>Чотири тижні за Double Diamond: конкуренти, інтерв’ю, гіпотези й кількісне опитування, потім hi-fi прототип і тестування. Проєкт для реального замовника – Нової Пошти – у межах курсу Projector, з її брифом і проблемою. Рішення й прототип – спільна робота команди.</p></div>"
+    },
+    {
+      "id": "no-role",
+      "label": "Роль",
+      "html": "<h2>Моя роль</h2><div class=\"txt\"><p>Я була тімлідкою команди з 4 дизайнерів і розподіляла обов’язки. Мої: глибинні інтерв’ю, генерація й валідація гіпотез, юзер-флоу та інформаційна архітектура, юзер-тестування, презентація рішень замовнику й фінальна презентація.</p></div><ul class=\"role-list\"><li>Глибинні інтерв’ю</li><li>Генерація й валідація гіпотез</li><li>Юзер-флоу та інформаційна архітектура</li><li>Юзер-тестування</li><li>Презентація рішень замовнику</li><li>Фінальна презентація</li></ul>"
+    },
+    {
+      "id": "no-research",
+      "label": "Дослідження",
+      "html": "<h2>Що показало дослідження</h2><div class=\"txt\"><p>Аналіз SAT, UPS і обох версій кабінету дав дві ідеї для прототипу – головну панель і розподіл оплати. 6 інтерв’ю дали понад 20 болів, і опитування перевірило, які з них важать найбільше.</p></div><div class=\"ab-block ins-block\">\n<span class=\"label\">Кількісне опитування · 30 людей · ці гіпотези пішли в прототип</span>\n<p class=\"ins-lead\">19 питань і 29 гіпотез: опитуванням ми перевірили болі з інтерв’ю, щоб вирішити, що робити першим.</p>\n<div class=\"ins-grid\">\n<div class=\"ins\"><b>70%</b><p>Хочуть нагадування про незабрані посилки</p><span>→ рішення 01: головна панель</span></div>\n<div class=\"ins\"><b>56,7%</b><p>Хочуть обирати пакет чи коробку замість габаритів</p><span>→ рішення 03</span></div>\n<div class=\"ins\"><b>46,7%</b><p>Хочуть оплачувати заборгованість в один клік</p><span>→ рішення 04</span></div>\n<div class=\"ins\"><b>46,7%</b><p>Хочуть бачити головну панель при вході</p><span>Стільки ж обрали чернетки – тому головну перевірили на тестах → рішення 01</span></div>\n<div class=\"ins\"><b>43,3%</b><p>Хочуть розділяти оплату між відправником і отримувачем</p><span>→ рішення 02</span></div>\n</div>\n</div>"
+    },
+    {
+      "id": "no-decisions",
+      "label": "Рішення",
+      "html": "<div class=\"d2\"><span class=\"label\">Рішення 01</span><h3>Головна панель замість чернеток</h3><dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Стара версія відкривалася на чернетках, а посилки, реєстри, перекази й борги були розкидані по розділах. 70% опитаних хочуть нагадування про незабрані посилки, 46,7% – головну панель.</dd></div><div><dt>Що зробили</dt><dd>Головна панель як основна сторінка – ідея з UPS: посилки, реєстри, відстеження, перекази й взаєморозрахунки на одному екрані, вгорі – нагадування про незабрані посилки.</dd></div><div><dt>Результат</dt><dd>Кабінет відкривається на тому, що треба зробити, а не на списку чернеток.</dd></div></dl><p class=\"d-status\"><span>Як перевіряли</span>Головну перевірили в першому сценарії тестування з 5 користувачами.</p><figure><div class=\"ba\" style=\"--p:50%\"><img alt=\"Стало: нова головна панель із нагадуванням про незабрані посилки\" class=\"ba-a\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/02.webp\" srcset=\"../../assets/cases/nova-poshta/02-800.webp 800w, ../../assets/cases/nova-poshta/02-1200.webp 1200w, ../../assets/cases/nova-poshta/02.webp 1680w\" width=\"2880\"/><img alt=\"Було: стара версія кабінету відкривається на чернетках\" class=\"ba-b\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/03.webp\" srcset=\"../../assets/cases/nova-poshta/03-800.webp 800w, ../../assets/cases/nova-poshta/03-1200.webp 1200w, ../../assets/cases/nova-poshta/03.webp 1680w\" width=\"2880\"/><span class=\"ba-tag l\">Старий кабінет</span><span class=\"ba-tag r\">Прототип</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Порівняти: було і стало\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Старий кабінет: відкривається на чернетках</span><span class=\"cap-l\">Прототип: головна панель із нагадуванням про незабрані посилки</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Рішення 02</span><h3>Оплату можна розділити</h3><dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Бізнесу важливо домовлятися з клієнтом, хто платить за доставку, а кабінет не давав розділити оплату. Потребу підтвердили 43,3% опитаних.</dd></div><div><dt>Що зробили</dt><dd>У кроці «Деталі оплати» платником може бути відправник, одержувач, обоє або третя особа – ідея з SAT.</dd></div><div><dt>Результат</dt><dd>Додали вибір способу оплати для кожного платника.</dd></div></dl><p class=\"d-status\"><span>Перевірка й доопрацювання</span>На тестуванні першого сценарію з’явилася потреба обирати готівку чи безготівку окремо для кожного платника.</p><figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\"><img alt=\"Стало: після тестування готівку чи безготівку обирають для кожного платника\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/04.webp\" srcset=\"../../assets/cases/nova-poshta/04-800.webp 800w, ../../assets/cases/nova-poshta/04-1200.webp 1200w, ../../assets/cases/nova-poshta/04.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:7.5%;top:42.5%;width:49.5%;height:18%\"></i><img alt=\"Було: у першій версії прототипу обирали лише, хто платить\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/05.webp\" srcset=\"../../assets/cases/nova-poshta/05-800.webp 800w, ../../assets/cases/nova-poshta/05-1200.webp 1200w, ../../assets/cases/nova-poshta/05.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">До тестування</span><span class=\"ba-tag r\">Після тестування</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Порівняти: було і стало\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">До тестування: обирали лише, хто платить</span><span class=\"cap-l\">Після тестування: готівка чи безготівка для кожного платника</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Рішення 03</span><h3>Пакет чи коробка замість габаритів</h3><dl class=\"d2-dl\"><div><dt>Чому</dt><dd>На інтерв’ю люди скаржилися, що габарити доводиться вводити вручну. 56,7% опитаних хочуть обирати пакет чи коробку.</dd></div><div><dt>Що зробили</dt><dd>Стандартні розміри й фірмові пакети чи коробки на вибір, власні габарити – лише за потреби.</dd></div><div><dt>Результат</dt><dd>На екран створеної посилки додали «Додати до реєстру» й «Друкувати».</dd></div></dl><p class=\"d-status\"><span>Перевірка й доопрацювання</span>Тестування показало, що після створення посилки бракує наступних дій.</p><figure><img alt=\"Тип відправлення: розмір посилки, пакети й коробки\" class=\"gl\" decoding=\"async\" height=\"1840\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/06.webp\" srcset=\"../../assets/cases/nova-poshta/06-800.webp 800w, ../../assets/cases/nova-poshta/06-1200.webp 1200w, ../../assets/cases/nova-poshta/06.webp 1680w\" width=\"2560\"/></figure><figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\"><img alt=\"Стало: після тестування додали «Додати до реєстру» й «Друкувати»\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/07.webp\" srcset=\"../../assets/cases/nova-poshta/07-800.webp 800w, ../../assets/cases/nova-poshta/07-1200.webp 1200w, ../../assets/cases/nova-poshta/07.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:22.5%;top:60.5%;width:53.5%;height:9.5%\"></i><img alt=\"Було: після створення посилки – «Створити нову» і «До чернеток»\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/08.webp\" srcset=\"../../assets/cases/nova-poshta/08-800.webp 800w, ../../assets/cases/nova-poshta/08-1200.webp 1200w, ../../assets/cases/nova-poshta/08.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">До тестування</span><span class=\"ba-tag r\">Після тестування</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Порівняти: було і стало\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">До тестування: після створення – «Створити нову» і «До чернеток»</span><span class=\"cap-l\">Після тестування: додали «Додати до реєстру» й «Друкувати»</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Рішення 04</span><h3>Поточний борг і оплата в один клік</h3><dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Поточну заборгованість було видно лише 1-го числа наступного місяця, а оплатити її з ПДВ у кабінеті не можна було. 46,7% опитаних хочуть оплату в один клік.</dd></div><div><dt>Що зробили</dt><dd>У «Взаєморозрахунках» поточний і прострочений борг видно по кожній накладній, загальну суму сплачують однією кнопкою, а в рахунок можна включити ПДВ.</dd></div><div><dt>Результат</dt><dd>Борг видно будь-коли, а не раз на місяць.</dd></div></dl><p class=\"d-status\"><span>Як перевіряли</span>Сценарій сплати заборгованості перевірили на тестуванні з користувачами.</p><figure><img alt=\"Взаєморозрахунки: поточна заборгованість, включити ПДВ, оплатити заборгованість\" class=\"gl\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/nova-poshta/09.webp\" srcset=\"../../assets/cases/nova-poshta/09-800.webp 800w, ../../assets/cases/nova-poshta/09-1200.webp 1200w, ../../assets/cases/nova-poshta/09.webp 1680w\" width=\"2880\"/></figure></div>"
+    },
+    {
+      "id": "no-proto",
+      "label": "Прототип",
+      "html": "<figure class=\"tsp npp\" data-img=\"../cases/nova-poshta/proto/\" data-l-auto=\"Дивитись автоматично\" data-l-hint=\"Тисни на екран: будь-де на старому кабінеті, «Перейти до оновленої версії», «Створити відправлення», поля, відділення й кнопки «Продовжити». Довгі сторінки гортаються.\" data-l-pause=\"Пауза\" data-l-play=\"Грати\" data-l-try=\"Спробувати самій\" data-lang=\"ua\" data-npp=\"\"><div class=\"tsp-head\"><p class=\"tsp-k\">Hi-fi прототип</p><p class=\"tsp-t\">Від старого кабінету до оплати посилки</p><p class=\"tsp-l\">Прототип нового бізнес-кабінету з Figma: перехід зі старої версії, створення посилки з вибором відділень у Києві та Львові, оплата і чернетки. Прототип гортається сам, а в режимі «Спробувати самій» його можна проклікати.</p></div><div aria-label=\"Прототип бізнес-кабінету Нової Пошти: створення й оплата відправлення\" class=\"tsp-dev\" data-dev=\"\" role=\"group\"><div aria-hidden=\"true\" class=\"tsp-bar\"><span class=\"dots\"><i></i><i></i><i></i></span><span class=\"url\" data-url=\"\">business.novaposhta.ua/shipments</span></div><div class=\"tsp-vp\"><div class=\"tsp-stage\" data-stage=\"\"></div></div></div><div class=\"tsp-foot\"><ol class=\"tsp-steps\"><li data-s=\"old\">Перехід у новий кабінет</li><li data-s=\"main\">Головна</li><li data-s=\"s1\">Деталі посилки</li><li data-s=\"s2\">Додаткові послуги</li><li data-s=\"s3\">Відділення відправника</li><li data-s=\"s4\">Одержувач і відділення</li><li data-s=\"s5\">Деталі оплати</li><li data-s=\"s6\">Перевірка даних</li><li data-s=\"s7\">Посилка створена</li><li data-s=\"pay\">Оплата</li><li data-s=\"drafts\">Чернетки</li></ol><div class=\"tsp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Спробувати самій</button><button data-pp=\"\" type=\"button\">Пауза</button></div><p aria-live=\"polite\" class=\"tsp-h\" data-hint=\"\"></p></div></figure><script defer=\"\" src=\"../../assets/js/np-proto.js?v=20261108\"></script>"
+    },
+    {
+      "id": "no-next",
+      "label": "Підсумок",
+      "html": "<h2>Що рекомендували далі</h2><div class=\"txt\"><p>Частину гіпотез опитування підтвердило, але в прототип вони не увійшли – їх ми окремо представили в презентації разом зі списком функцій старої версії, які варто переносити першими.</p></div><div class=\"ab-block\">\n<span class=\"label\">Підтверджені, але ще не в прототипі</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:66.7\"><b>66,7%</b><span>автозаповнення даних отримувача за номером телефону</span></li>\n<li style=\"--v:66.7\"><b>66,7%</b><span>відстеження посилок у кабінеті</span></li>\n<li style=\"--v:66.7\"><b>66,7%</b><span>зв’язок із підтримкою телефоном</span></li>\n<li style=\"--v:60\"><b>60%</b><span>пошук відправлення за останніми цифрами накладної</span></li>\n</ul>\n</div><div class=\"ab-block\">\n<span class=\"label\">Функції старої версії, які потрібні найбільше</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:46.7\"><b>46,7%</b><span>створення реєстру</span></li>\n<li style=\"--v:36.7\"><b>36,7%</b><span>грошові перекази</span></li>\n<li style=\"--v:36.7\"><b>36,7%</b><span>звітність</span></li>\n<li style=\"--v:33.3\"><b>33,3%</b><span>взаєморозрахунки</span></li>\n<li style=\"--v:33.3\"><b>33,3%</b><span>замовлення пакування</span></li>\n</ul>\n</div>"
+    }
+  ]
+}

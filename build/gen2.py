@@ -20,7 +20,21 @@ OUT = SITE + ('/ua' if UA else '/it' if IT else '')
 RLANG = 'ua' if UA else 'it' if IT else 'en'   # language key for the 3D map data
 QLANG = 'uk' if UA else 'en'   # the testimonials carry lang; the Italian build keeps en, as the site does
 CUR_REL = 'index.html'
-cases = json.load(open(os.path.join(HERE, 'cases_uk.json') if UA else os.path.join(HERE, 'cases.json')))
+def _load_cases(lang):
+  """One file per case, so each can be edited on its own. meta, nums and in_short are
+  stored as objects with named fields; here they go back to the pairs the builder wants."""
+  pairs = {'meta': ('label', 'value'), 'nums': ('value', 'caption'), 'in_short': ('label', 'text')}
+  out = {}
+  d = os.path.join(HERE, 'cases', lang)
+  for fn in sorted(os.listdir(d)):
+    if not fn.endswith('.json'): continue
+    c = json.load(open(os.path.join(d, fn), encoding='utf-8'))
+    for f, (a, b) in pairs.items():
+      c[f] = [[r[a], r[b]] for r in c.get(f, [])]
+    out[c.get('slug') or fn[:-5]] = c
+  return out
+
+cases = _load_cases('uk' if UA else 'en')
 E = html.escape
 import it_tr
 import port as PORT
@@ -131,12 +145,16 @@ def in_short(slug, nums=''):
   rows = cases[slug]['in_short'] if slug in cases else [[k, v] for k, v in zip(('Problem','What I did','Result'), IN_SHORT[slug])]
   items = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
   return f'<dl class="in-short">{items}</dl>' + nums
-# Contact address. It is on every page of the built site anyway, so it lives here;
-# SITE_EMAIL or build/.site-email still override it.
-EMAIL = (os.environ.get('SITE_EMAIL', '').strip()
-         or (open(os.path.join(HERE, '.site-email'), encoding='utf-8').read().strip()
-             if os.path.exists(os.path.join(HERE, '.site-email'))
-             else 'nina.voytovych.design@gmail.com'))
+# Contact address: deliberately not in this file. On the work machine it sits in
+# build/.site-email; the automatic build gets it from the SITE_EMAIL variable.
+def _contact():
+  v = os.environ.get('SITE_EMAIL', '').strip()
+  p = os.path.join(HERE, '.site-email')
+  if not v and os.path.exists(p): v = open(p, encoding='utf-8').read().strip()
+  if not v: raise SystemExit('no contact address: set SITE_EMAIL or create build/.site-email')
+  return v
+
+EMAIL = _contact()
 CV = AP + 'assets/cv/Nina_Voytovych_CV_Product_Designer_%s.pdf' % (LANG or 'en').upper()
 
 def lang_href(root, to):
@@ -1466,6 +1484,7 @@ if not (UA or IT):
   today = datetime.date.today().isoformat()
   sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in pages) + '</urlset>\n'
   open(f'{SITE}/sitemap.xml', 'w').write(sm)
-  open(f'{SITE}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
+  open(f'{SITE}/robots.txt', 'w').write(
+    f'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE_URL}sitemap.xml\n')
   if DOMAIN: open(f'{SITE}/CNAME', 'w').write(DOMAIN + '\n')
   elif os.path.exists(f'{SITE}/CNAME'): os.remove(f'{SITE}/CNAME')

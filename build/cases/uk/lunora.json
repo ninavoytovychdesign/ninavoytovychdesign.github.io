@@ -1,0 +1,99 @@
+{
+  "slug": "lunora",
+  "key": "lunora",
+  "lead": "Фінтех-застосунок для підписок і регулярних платежів, де кожен стан оплати пояснює, що відбувається і що робити далі.",
+  "short_id": "lunora-short",
+  "meta_has_type": true,
+  "meta": [
+    {
+      "label": "Роль",
+      "value": "Product Designer"
+    },
+    {
+      "label": "Команда",
+      "value": "Соло"
+    },
+    {
+      "label": "Платформа",
+      "value": "iOS · Android"
+    },
+    {
+      "label": "Статус",
+      "value": "Прототип · 4 юзабіліті-тести"
+    },
+    {
+      "label": "Тип",
+      "value": "Пет-проєкт · 2025"
+    }
+  ],
+  "nums": [
+    {
+      "value": "4",
+      "caption": "юзабіліті-тести прототипу"
+    },
+    {
+      "value": "9",
+      "caption": "людей в опитуванні"
+    },
+    {
+      "value": "10",
+      "caption": "екранів і станів у прототипі"
+    }
+  ],
+  "in_short": [
+    {
+      "label": "Проблема",
+      "text": "Платіжні стани – processing, помилка, таймаут – найчастіше лишають людину без відповіді, що з її грошима."
+    },
+    {
+      "label": "Що зробила",
+      "text": "Повний цикл на власному проєкті: опитування, кабінетний аналіз, сценарії, стани, UI kit і чотири юзабіліті-тести прототипу."
+    },
+    {
+      "label": "Результат",
+      "text": "Тепер Processing показує, на якому кроці платіж. Таймаут отримав окремий стан, відмінний від помилки. Перша зміна прийшла з юзабіліті-тестів; повторно ще не перевіряли жодну."
+    }
+  ],
+  "sections": [
+    {
+      "id": "lu-task",
+      "label": "Контекст",
+      "html": "<div class=\"txt\"><p>Lunora – мій власний проєкт, на якому я пройшла повний цикл: опитування, кабінетний аналіз, гіпотеза, сценарії, стани, UI kit, чотири юзабіліті-тести прототипу і план метрик. Фокус – на тому, що в навчальних проєктах зазвичай пропускають: помилки, таймаути й повторні спроби.</p></div>"
+    },
+    {
+      "id": "lu-research",
+      "label": "Дослідження",
+      "html": "<h2>Що показало дослідження</h2><div class=\"txt\"><p>Аналіз банкінгу й менеджерів підписок показав те саме: processing часто «порожній», а помилка без наступного кроку забирає довіру. Звідси гіпотеза: якщо пояснити статус, причину й наступну дію, людина відчуватиме більше контролю.</p></div><div class=\"ab-block ins-block\">\n<span class=\"label\">Опитування · 9 людей · головне</span>\n<div class=\"ins-grid ins-2\">\n<div class=\"ins\"><b>6 з 9</b><p>Бачили списання за підписку, про яку забули</p><span>8 з 9 мають дві й більше карти чи акаунти</span></div>\n<div class=\"ins\"><b>9 з 9</b><p>Хочуть один застосунок для підписок, рахунків і витрат</p><span>Четверо – за умови, що інтерфейс буде простий</span></div>\n<div class=\"ins\"><b>7 з 9</b><p>Обережні з AI: «залежить від безпеки»</p><span>Негативно – ніхто. 6 довіряли б більше, якби функції можна було вимкнути</span></div>\n<div class=\"ins\"><b>9 з 9</b><p>Обрали нейтральний тон: «Ваші витрати зросли на 10%»</p><span>4 з 9 найважчим у фінансах називають стрес</span></div>\n<div class=\"ins\"><b>0 з 9</b><p>Назвали фінансові поради головною потребою</p><span>Тому AI – контекстне пояснення, а не центральний чат-бот</span></div>\n<div class=\"ins\"><b>5 з 9</b><p>Хочуть уникати неочікуваних списань</p><span>9 з 9 контролюють фінанси через банківські застосунки</span></div>\n</div>\n<p class=\"ins-note\">Вибірка мала й однорідна: усі дев’ятеро працюють у найомі, восьмеро – віком 21–40. Це напрям для рішень, а не перевірка гіпотези.</p>\n</div><div class=\"d2\"><h3>Від інсайтів до рішень</h3><table class=\"mtable\"><thead><tr><th>Що з’ясувалось</th><th>Рішення</th></tr></thead><tbody><tr><td>Кілька фінансових джерел</td><td>Один Dashboard і вибір гаманця</td></tr><tr><td>Забуті підписки</td><td>Огляд підписок, дата наступного платежу, нагадування</td></tr><tr><td>Запит на простоту</td><td>Головна інформація першою, стримана ієрархія</td></tr><tr><td>Поради не є головним пріоритетом</td><td>Контекстне AI-пояснення замість центрального чат-бота</td></tr><tr><td>Невизначеність платіжного статусу</td><td>Окремі стани з відповідними поясненнями та діями</td></tr></tbody></table></div>"
+    },
+    {
+      "id": "lu-states",
+      "label": "Стани",
+      "html": "<h2>Стани платежу</h2><div class=\"txt\"><p>Кожен стан відповідає на три питання: що відбувається зараз, чому це сталося і що робити далі.</p></div><div aria-label=\"Схема станів платежу: Subscription → Processing → результат оплати (Success, Failed або Timeout) → Active після Success; з Failed і Timeout можна повернутися в Processing\" class=\"dgm dg-states dg-states2\" role=\"group\">\n<div class=\"dg-col\"><div class=\"dg-card\"><span class=\"dg-t\"><i></i>Subscription</span><p>Статус, next payment, метод оплати</p></div></div>\n<span aria-hidden=\"true\" class=\"dg-arr\">→</span>\n<div class=\"dg-col\"><div class=\"dg-card is-key\" data-dg=\"proc\"><span class=\"dg-t\"><i></i>Processing</span><p>Пояснення замість порожнього лоадера, фонові дії заблоковано</p><button class=\"dg-go\" data-go=\"lu-d1\" type=\"button\">Рішення 01</button></div></div>\n<span aria-hidden=\"true\" class=\"dg-arr\">→</span>\n<div class=\"dg-col dg-out\" data-dg=\"out\"><span class=\"dg-h\">Результат оплати</span><div class=\"dg-card\" data-dg=\"ok\"><span class=\"dg-t\"><i style=\"--d:#7FD8B4\"></i>Success</span><p>Коротке підтвердження і швидке закриття</p></div><div class=\"dg-card\"><span class=\"dg-t\"><i style=\"--d:#FF8F80\"></i>Failed</span><p>Без звинувачення: Retry payment або Change payment method</p></div><div class=\"dg-card is-key\"><span class=\"dg-t\"><i style=\"--d:#EDB66C\"></i>Timeout</span><p>Окремо від Failed: статус ще не фінальний, повторно не платимо</p><button class=\"dg-go\" data-go=\"lu-d2\" type=\"button\">Рішення 02</button></div><p class=\"dg-note dg-loop-m\">Retry / Change method → назад у Processing</p></div>\n<span aria-hidden=\"true\" class=\"dg-arr\" data-dg=\"arr2\">→</span>\n<div class=\"dg-col\" data-dg=\"act\"><div class=\"dg-card\"><span class=\"dg-t\"><i></i>Active</span><p>Оновлений статус і нова дата оплати</p></div></div>\n<svg aria-hidden=\"true\" class=\"dg-loop\"><defs><marker id=\"dgah\" markerheight=\"7\" markerwidth=\"7\" orient=\"auto-start-reverse\" refx=\"5\" refy=\"5\" viewbox=\"0 0 10 10\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"></path></marker></defs><path fill=\"none\" marker-end=\"url(#dgah)\" stroke=\"currentColor\" stroke-width=\"1.2\"></path><text text-anchor=\"middle\">Retry / Change method</text></svg>\n</div>"
+    },
+    {
+      "id": "lu-decisions",
+      "label": "Рішення",
+      "html": "<div class=\"d2\" id=\"lu-d1\">\n<span class=\"label\">Рішення 01</span>\n<h3>Processing пояснює, що відбувається</h3>\n<dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Під час тестування прототипу двоє з чотирьох учасників зазначили, що обробка платежу триває надто довго. Це звернуло мою увагу не лише на тривалість очікування, а й на те, як інтерфейс повідомляє про поточний стан операції: коли людина не розуміє, що відбувається, очікування здається довшим і викликає невизначеність.</dd></div><div><dt>Що зробила</dt><dd>Раніше кроки «Checking card → Confirming payment → Almost done» були лише текстом. Я додала кільце прогресу й галочки на пройдених кроках, а наступний крок виділила. Відсотків немає: тривалість залежить від зовнішніх платіжних систем.</dd></div><div><dt>Результат</dt><dd>Видно, на якому кроці платіж і що він рухається далі, а не завис.</dd></div></dl><p class=\"d-status\"><span>Статус</span>Зміни внесено в прототип. Повторне тестування їхньої ефективності поки не підтверджене.</p>\n<figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\"><img alt=\"Стало: Processing із кільцем прогресу і галочками на пройдених кроках\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/lunora/m-processing-after.webp?v=50e11b4b\" srcset=\"../../assets/cases/lunora/m-processing-after-800.webp?v=50e11b4b 800w, ../../assets/cases/lunora/m-processing-after-1200.webp?v=50e11b4b 1200w, ../../assets/cases/lunora/m-processing-after.webp?v=50e11b4b 1680w\" width=\"1680\"/><img alt=\"Було: Processing лише текстом, без прогресу\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/lunora/m-processing-before.webp?v=a5406e07\" srcset=\"../../assets/cases/lunora/m-processing-before-800.webp?v=a5406e07 800w, ../../assets/cases/lunora/m-processing-before-1200.webp?v=a5406e07 1200w, ../../assets/cases/lunora/m-processing-before.webp?v=a5406e07 1680w\" width=\"1680\"/><span class=\"ba-tag l\">До тестування</span><span class=\"ba-tag r\">Після тестування</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Порівняти: було і стало\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">До тестування: текст без прогресу</span><span class=\"cap-l\">Після тестування: кільце й кроки з галочками</span></figcaption></figure>\n</div><div class=\"d2\" id=\"lu-d2\">\n<span class=\"label\">Рішення 02</span>\n<h3>Timeout – це не Failed</h3>\n<dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Під час таймауту людина не знає, чи списалися гроші, і не впевнена, чи повторювати платіж. Якщо показати таймаут як помилку, вона може заплатити двічі.</dd></div><div><dt>Що зробила</dt><dd>Два різні стани. Failed – повідомлення без звинувачення й дві дії: Retry або Change payment method. Timeout – нейтральне «Ми все ще обробляємо платіж».</dd></div><div><dt>Результат</dt><dd>Інтерфейс відрізняє таймаут від помилки: таймаут каже, що платіж ще обробляється, і не пропонує оплатити ще раз.</dd></div></dl><p class=\"d-status\"><span>Статус</span>Спільний патерн в UI kit з однаковою логікою CTA.</p>\n<figure><img alt=\"Processing, помилка платежу, платіж ще обробляється\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/lunora/m-states.webp?v=75c7cc9a\" srcset=\"../../assets/cases/lunora/m-states-800.webp?v=75c7cc9a 800w, ../../assets/cases/lunora/m-states-1200.webp?v=75c7cc9a 1200w, ../../assets/cases/lunora/m-states.webp?v=75c7cc9a 1680w\" width=\"1680\"/><figcaption>Processing · Failed · Timeout</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Рішення 03</span>\n<h3>Наступний крок на кожному стані</h3>\n<dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Коли платіж не пройшов, людина не бачить зрозумілого next step і не розуміє, коли підписка знову активна.</dd></div><div><dt>Що зробила</dt><dd>Деталі підписки показують статус, суму, дату наступної оплати й метод. Після успіху – коротке підтвердження і повернення в стан Active з новою датою.</dd></div><div><dt>Результат</dt><dd>Після будь-якого результату оплати екран показує, чи активна підписка і коли наступний платіж.</dd></div></dl><p class=\"d-status\"><span>Статус</span>У прототипі через Smart Animate.</p>\n<figure><img alt=\"Деталі підписки з помилкою, платіж підтверджено, підписка активна\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/lunora/m-next-step.webp?v=62a66a39\" srcset=\"../../assets/cases/lunora/m-next-step-800.webp?v=62a66a39 800w, ../../assets/cases/lunora/m-next-step-1200.webp?v=62a66a39 1200w, ../../assets/cases/lunora/m-next-step.webp?v=62a66a39 1680w\" width=\"1680\"/><figcaption>Failed у деталях · Payment confirmed · Active</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Рішення 04</span>\n<h3>Онбординг і гаманці без тиску</h3>\n<dl class=\"d2-dl\"><div><dt>Чому</dt><dd>Фінансові застосунки часто тиснуть, а 4 з 9 опитаних найважчим у фінансах називають стрес.</dd></div><div><dt>Що зробила</dt><dd>Онбординг питає, що людина хоче відстежувати, запит на сповіщення пояснює користь, а гаманець можна підключити або пропустити.</dd></div><div><dt>Результат</dt><dd>Людина сама обирає, що підключати і коли, без обов’язкових кроків.</dd></div></dl><p class=\"d-status\"><span>Статус</span>У прототипі.</p>\n<figure><img alt=\"Welcome, вибір що відстежувати, дозвіл на сповіщення\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../../assets/cases/lunora/m-onboarding.webp?v=8eb1a293\" srcset=\"../../assets/cases/lunora/m-onboarding-800.webp?v=8eb1a293 800w, ../../assets/cases/lunora/m-onboarding-1200.webp?v=8eb1a293 1200w, ../../assets/cases/lunora/m-onboarding.webp?v=8eb1a293 1680w\" width=\"1680\"/><figcaption>Welcome · що відстежувати · дозвіл на сповіщення</figcaption></figure>\n</div>"
+    },
+    {
+      "id": "lu-trade",
+      "label": "Компроміси",
+      "html": "<h2>Компроміси</h2><div class=\"txt\"><p>У фінансах правильних відповідей часто дві. Ось між чим я обирала і що перемогло.</p></div><table class=\"mtable\"><thead><tr><th>Між чим</th><th>Що обрала</th><th>Де</th></tr></thead><tbody><tr><td>Швидкість і безпека</td><td>Навмисне тертя там, де помилка дорога: під час processing фонові дії заблоковані</td><td>Processing</td></tr><tr><td>Ясність і когнітивне навантаження</td><td>Інформація розкривається поступово</td><td>Деталі підписки, онбординг</td></tr><tr><td>Автоматизація і контроль</td><td>Критичні дії лишаються явними й видимими</td><td>Retry, Change payment method</td></tr><tr><td>Деталі й швидке завершення</td><td>Мінімалістичний success-стан, щоб швидко закрити сценарій</td><td>Success</td></tr></tbody></table><div class=\"d2\"><h3>AI – помічник, а не джерело істини</h3><div class=\"txt\"><p>AI задуманий як контекстний помічник: коротке пояснення поточної ситуації та доступні дії в bottom sheet. Він не визначає сам, чи відбулося списання: статуси мають надходити від надійної платіжної інфраструктури, а в концепті такої інтеграції немає.</p></div></div><div class=\"d2\"><h3>Індикатори прогресу</h3><div class=\"txt\"><p>У Lunora я розділила два типи процесів: початкове налаштування продукту та обробку фінансових транзакцій.</p></div><dl class=\"d2-dl\"><div><dt>Wallet setup – визначений прогрес</dt><dd>На екрані Setting things up використано індикатор 0–100%, який у прототипі демонструє очікувану поведінку інтерфейсу під час налаштування. У реальному продукті такий індикатор має бути прив’язаний до фактичного виконання етапів. Якщо бекенд не може надати достовірні дані про прогрес, передбачено використання індикатора без відсотків.</dd></div><div><dt>Payment processing – невизначений прогрес</dt><dd>Під час обробки платежу тривалість операції залежить від зовнішніх платіжних систем. Тому відсотковий індикатор може створювати хибне очікування щодо часу завершення. Для цього сценарію я обрала статусний інтерфейс із поясненням поточного процесу без штучного відображення відсотків.</dd></div></dl><div class=\"txt\"><p>Принцип: індикатор прогресу має відображати достовірну інформацію, а не створювати ілюзію контролю.</p></div></div><div class=\"txt\"><p>Доступність закладена в систему: високий контраст у темному інтерфейсі, чітка ієрархія тексту, великі зони натискання й короткі повідомлення «що сталося → що робити». Тестів з асистивними технологіями ще не було – далі WCAG-рев’ю і сценарії зі screen reader.</p></div>"
+    },
+    {
+      "id": "lu-metrics",
+      "label": "Метрики",
+      "html": "<h2>Що міряти далі</h2><div class=\"txt\"><p>Продукт не запущений – це гіпотези, які я перевірятиму на usability-тестуванні прототипу.</p></div><table class=\"mtable\"><thead><tr><th>Метрика</th><th>Що показує</th></tr></thead><tbody><tr><td>Payment recovery rate</td><td>Частка успішних оплат після помилки</td></tr><tr><td>Time to resolve</td><td>Час від виникнення проблеми до її вирішення</td></tr><tr><td>Duplicate attempts</td><td>Частота повторних спроб до підтвердження результату</td></tr></tbody></table><div class=\"txt\"><p>Сценарії для тестування – невдала оплата, таймаут і зміна платіжного методу.</p></div>"
+    },
+    {
+      "id": "lu-proto",
+      "label": "Прототип",
+      "html": "<h2>Прототип</h2><figure class=\"okp lup\" data-l-auto=\"Дивитись автоматично\" data-l-hint=\"Тисни на екран: Skip, Get started, Continue with Apple, Continue, Connect a wallet, Digital wallet, PayPal, Connect with PayPal. Стрілка «назад» працює на внутрішніх екранах.\" data-l-pause=\"Пауза\" data-l-play=\"Грати\" data-l-try=\"Спробувати самій\" data-lup=\"\"><div class=\"okp-side\"><p class=\"okp-k\">Прототип</p><p class=\"okp-t\">Онбординг і підключення гаманця</p><p class=\"okp-l\">Екрани й анімації з прототипу у Figma: інтро зі стосом карток, реєстрація, перший гаманець і прогрес налаштування. Прототип гортається сам, а в режимі «Спробувати самій» його можна проклікати.</p><ol class=\"okp-steps\"><li data-s=\"splash\">Сплеш</li><li data-s=\"intro\">Інтро: три кроки</li><li data-s=\"signup\">Реєстрація і вподобання</li><li data-s=\"wempty\">Перший гаманець</li><li data-s=\"addw\">Тип гаманця</li><li data-s=\"prov\">PayPal</li><li data-s=\"proc\">Налаштування</li></ol><div class=\"okp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Спробувати самій</button><button data-pp=\"\" type=\"button\">Пауза</button></div><p aria-live=\"polite\" class=\"okp-h\" data-hint=\"\"></p></div><div aria-label=\"Прототип Lunora: сплеш, інтро зі стосом карток, реєстрація, вподобання, підключення першого гаманця через PayPal, прогрес налаштування\" class=\"phone okp-dev\" data-phone=\"\" role=\"group\"><div class=\"scr\"><div class=\"stage\" data-stage=\"\"></div></div></div></figure><script defer=\"\" src=\"../../assets/js/lu-proto.js?v=20261108d\"></script>"
+    },
+    {
+      "id": "lu-outro",
+      "label": "Підсумок",
+      "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>Опитування показало інтерес до одного місця для фінансів, але й обережність щодо AI – тому ставка на прозорість статусів, а AI лишився концептом асистента.</p></li><li><span class=\"n\">02</span><p>Свідомо поза межами: банківські інтеграції, юридичні сценарії, монетизація й ML-реалізація.</p></li><li><span class=\"n\">03</span><p>Далі – протестувати з людьми новий Processing і Timeout (повторно їх ще не перевіряли) і міряти payment recovery rate та drop-off під час retry.</p></li></ol>"
+    }
+  ]
+}

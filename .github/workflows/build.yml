@@ -22,18 +22,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Is the contact address set
+        id: contact
+        env:
+          SITE_EMAIL: ${{ secrets.SITE_EMAIL }}
+        run: |
+          if [ -n "$SITE_EMAIL" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::The SITE_EMAIL secret is not set, so the site was not rebuilt. Settings → Secrets and variables → Actions → New repository secret, name SITE_EMAIL."
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.contact.outputs.ok == '1'
         with:
           python-version: '3.12'
 
       - run: pip install beautifulsoup4 pillow
+        if: steps.contact.outputs.ok == '1'
 
       - name: Build all three languages
+        if: steps.contact.outputs.ok == '1'
         working-directory: build
+        env:
+          SITE_EMAIL: ${{ secrets.SITE_EMAIL }}
         run: |
           for L in "" ua it; do SITE_LANG=$L python3 gen2.py; done
 
       - name: Commit the pages
+        if: steps.contact.outputs.ok == '1'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

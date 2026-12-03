@@ -1,0 +1,89 @@
+{
+  "slug": "nova-poshta",
+  "key": "np",
+  "lead": "Research that defined what to move into the new business account first, and a hi-fi prototype of two scenarios.",
+  "short_id": "nova-poshta-short",
+  "meta_has_type": true,
+  "meta": [
+    {
+      "label": "Role",
+      "value": "Team lead"
+    },
+    {
+      "label": "Team",
+      "value": "4 designers"
+    },
+    {
+      "label": "Platform",
+      "value": "Web"
+    },
+    {
+      "label": "Status",
+      "value": "Research completed"
+    },
+    {
+      "label": "Type",
+      "value": "Real client · Projector course · 2024"
+    }
+  ],
+  "nums": [
+    {
+      "value": "6",
+      "caption": "in-depth interviews"
+    },
+    {
+      "value": "29",
+      "caption": "hypotheses in the survey"
+    },
+    {
+      "value": "5",
+      "caption": "test participants"
+    }
+  ],
+  "in_short": [
+    {
+      "label": "Problem",
+      "text": "The account had two versions, and there wasn’t enough user knowledge to decide what to move into the new one first."
+    },
+    {
+      "label": "What I did",
+      "text": "I led a team of 4 designers through four weeks of Double Diamond: split the work, ran the in-depth interviews and user tests, presented the results."
+    },
+    {
+      "label": "Result",
+      "text": "A hi-fi prototype of two scenarios tested with 5 people, and a list of old-version features worth moving first."
+    }
+  ],
+  "sections": [
+    {
+      "id": "no-task",
+      "label": "Context",
+      "html": "<h2>The account had two versions: the old one more capable, the new one more modern. There wasn’t enough user knowledge to decide what to move first.</h2><div class=\"txt\"><p>Four weeks of Double Diamond: competitors, interviews, hypotheses and a quantitative survey, then a hi-fi prototype and testing. A project for a real client – Nova Poshta – done within a Projector course, with its own brief and problem. The decisions and the prototype were the team’s joint work.</p></div>"
+    },
+    {
+      "id": "no-role",
+      "label": "Role",
+      "html": "<h2>My role</h2><div class=\"txt\"><p>I led a team of 4 designers and split the work. Mine: in-depth interviews, generating and validating hypotheses, user flows and information architecture, user testing, presenting decisions to the client and the final presentation.</p></div><ul class=\"role-list\"><li>In-depth interviews</li><li>Generating and validating hypotheses</li><li>User flows and information architecture</li><li>User testing</li><li>Presenting decisions to the client</li><li>Final presentation</li></ul>"
+    },
+    {
+      "id": "no-research",
+      "label": "Research",
+      "html": "<h2>What the research showed</h2><div class=\"txt\"><p>An analysis of SAT, UPS and both account versions gave two ideas for the prototype – a dashboard and split payment. 6 interviews surfaced 20+ pain points, and the survey checked which mattered most.</p></div><div class=\"ab-block ins-block\">\n<span class=\"label\">Quantitative survey · 30 people · these hypotheses went into the prototype</span>\n<p class=\"ins-lead\">19 questions and 29 hypotheses: the survey checked the pain points from the interviews so we could decide what to do first.</p>\n<div class=\"ins-grid\">\n<div class=\"ins\"><b style=\"--v: 0.7;\">70%</b><p>Want reminders about uncollected parcels</p><span>→ solution 01: dashboard</span></div>\n<div class=\"ins\"><b style=\"--v: 0.5670000000000001;\">56,7%</b><p>Want to pick a bag or box instead of entering dimensions</p><span>→ solution 03</span></div>\n<div class=\"ins\"><b style=\"--v: 0.467;\">46,7%</b><p>Want to pay off debt in one click</p><span>→ solution 04</span></div>\n<div class=\"ins\"><b style=\"--v: 0.467;\">46,7%</b><p>Want to see a main dashboard on sign-in</p><span>The same number chose drafts – so we checked the dashboard in tests → decision 01</span></div>\n<div class=\"ins\"><b style=\"--v: 0.433;\">43,3%</b><p>Want to split payment between sender and recipient</p><span>→ solution 02</span></div>\n</div>\n</div>"
+    },
+    {
+      "id": "no-decisions",
+      "label": "Decisions",
+      "html": "<div class=\"d2\"><span class=\"label\">Decision 01</span><h3>Dashboard instead of drafts</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>The old version opened on drafts, with parcels, registers, transfers and debts scattered across sections. 70% of respondents want reminders about uncollected parcels, 46.7% want a dashboard.</dd></div><div><dt>What we did</dt><dd>A dashboard as the main page – an idea from UPS: parcels, registers, tracking, transfers and settlements on one screen, with reminders about uncollected parcels on top.</dd></div><div><dt>Result</dt><dd>The account opens on what needs doing, not on a list of drafts.</dd></div></dl><p class=\"d-status\"><span>How we tested</span>The dashboard was checked in the first test scenario with 5 users.</p><figure class=\"\"><div class=\"ba\" style=\"--p:50%\" tabindex=\"-1\"><img alt=\"After: the new home panel with a reminder about uncollected parcels\" class=\"ba-a\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/02.webp\" srcset=\"../assets/cases/nova-poshta/02-800.webp 800w, ../assets/cases/nova-poshta/02-1200.webp 1200w, ../assets/cases/nova-poshta/02.webp 1680w\" width=\"2880\"/><img alt=\"Before: the old account opens on drafts\" class=\"ba-b\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/03.webp\" srcset=\"../assets/cases/nova-poshta/03-800.webp 800w, ../assets/cases/nova-poshta/03-1200.webp 1200w, ../assets/cases/nova-poshta/03.webp 1680w\" width=\"2880\"/><span class=\"ba-tag l\">Old account</span><span class=\"ba-tag r\">Prototype</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Old account: opens on drafts</span><span class=\"cap-l\">Prototype: a home panel with a reminder about uncollected parcels</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 02</span><h3>Payment can be split</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>Businesses need to agree with clients on who pays for delivery, and the account didn’t allow splitting payment. 43.3% of respondents confirmed the need.</dd></div><div><dt>What we did</dt><dd>In the “Payment details” step the payer can be the sender, the recipient, both or a third party – an idea from SAT.</dd></div><div><dt>Result</dt><dd>We added a payment method choice for each payer.</dd></div></dl><p class=\"d-status\"><span>Testing and follow-up</span>Testing the first scenario showed the need to choose cash or card separately for each payer.</p><figure class=\"\"><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\" tabindex=\"-1\"><img alt=\"After: following testing, cash or cashless is chosen for each payer\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/04.webp\" srcset=\"../assets/cases/nova-poshta/04-800.webp 800w, ../assets/cases/nova-poshta/04-1200.webp 1200w, ../assets/cases/nova-poshta/04.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:7.5%;top:42.5%;width:49.5%;height:18%\"></i><img alt=\"Before: the first prototype only let you choose who pays\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/05.webp\" srcset=\"../assets/cases/nova-poshta/05-800.webp 800w, ../assets/cases/nova-poshta/05-1200.webp 1200w, ../assets/cases/nova-poshta/05.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">Before testing</span><span class=\"ba-tag r\">After testing</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before testing: you could only choose who pays</span><span class=\"cap-l\">After testing: cash or cashless for each payer</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 03</span><h3>Bag or box instead of dimensions</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>In interviews people complained about entering dimensions by hand. 56.7% of respondents want to pick a bag or box.</dd></div><div><dt>What we did</dt><dd>Standard sizes and branded bags or boxes to choose from, custom dimensions only when needed.</dd></div><div><dt>Result</dt><dd>We added “Add to register” and “Print” to the parcel-created screen.</dd></div></dl><p class=\"d-status\"><span>Testing and follow-up</span>Testing showed that next actions were missing after a parcel was created.</p><figure class=\"\"><img alt=\"Shipment type: parcel size, bags and boxes\" class=\"gl\" decoding=\"async\" height=\"1840\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/06.webp\" srcset=\"../assets/cases/nova-poshta/06-800.webp 800w, ../assets/cases/nova-poshta/06-1200.webp 1200w, ../assets/cases/nova-poshta/06.webp 1680w\" width=\"2560\"/></figure><figure class=\"\"><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\" tabindex=\"-1\"><img alt=\"After: following testing, “Add to registry” and “Print” were added\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/07.webp\" srcset=\"../assets/cases/nova-poshta/07-800.webp 800w, ../assets/cases/nova-poshta/07-1200.webp 1200w, ../assets/cases/nova-poshta/07.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:22.5%;top:60.5%;width:53.5%;height:9.5%\"></i><img alt=\"Before: after creating a parcel – “Create new” and “Go to drafts”\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/08.webp\" srcset=\"../assets/cases/nova-poshta/08-800.webp 800w, ../assets/cases/nova-poshta/08-1200.webp 1200w, ../assets/cases/nova-poshta/08.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">Before testing</span><span class=\"ba-tag r\">After testing</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before testing: after creation – “Create new” and “Go to drafts”</span><span class=\"cap-l\">After testing: “Add to registry” and “Print” were added</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 04</span><h3>Current debt and one-click payment</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>Current debt was only visible on the 1st of the next month, and it couldn’t be paid with VAT in the account. 46.7% of respondents want one-click payment.</dd></div><div><dt>What we did</dt><dd>In “Settlements”, current and overdue debt is shown per waybill, the total is paid with one button, and VAT can be included in the invoice.</dd></div><div><dt>Result</dt><dd>Debt is visible at any time, not once a month.</dd></div></dl><p class=\"d-status\"><span>How we tested</span>The debt payment scenario was checked in user testing.</p><figure class=\"\"><img alt=\"Settlements: current debt, include VAT, pay off debt\" class=\"gl\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/09.webp\" srcset=\"../assets/cases/nova-poshta/09-800.webp 800w, ../assets/cases/nova-poshta/09-1200.webp 1200w, ../assets/cases/nova-poshta/09.webp 1680w\" width=\"2880\"/></figure></div>"
+    },
+    {
+      "id": "no-proto",
+      "label": "Prototype",
+      "html": "<figure class=\"tsp npp\" data-img=\"../cases/nova-poshta/proto/\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: anywhere on the old cabinet, «Switch to the new version», «Create a shipment», fields, branches and «Continue». Long pages scroll.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-lang=\"en\" data-npp=\"\"><div class=\"tsp-head\"><p class=\"tsp-k\">Hi-fi prototype</p><p class=\"tsp-t\">From the old cabinet to paying for a shipment</p><p class=\"tsp-l\">The new business cabinet prototype from Figma: switching from the old version, creating a shipment with branches in Kyiv and Lviv, payment and drafts. It plays on its own; switch to “Try it yourself” to click through it.</p></div><div aria-label=\"Nova Poshta business cabinet prototype: creating and paying for a shipment\" class=\"tsp-dev\" data-dev=\"\" role=\"group\"><div aria-hidden=\"true\" class=\"tsp-bar\"><span class=\"dots\"><i></i><i></i><i></i></span><span class=\"url\" data-url=\"\">business.novaposhta.ua/shipments</span></div><div class=\"tsp-vp\"><div class=\"tsp-stage\" data-stage=\"\"></div></div></div><div class=\"tsp-foot\"><ol class=\"tsp-steps\"><li data-s=\"old\">Switching to the new cabinet</li><li data-s=\"main\">Main page</li><li data-s=\"s1\">Shipment details</li><li data-s=\"s2\">Additional services</li><li data-s=\"s3\">Sender</li><li data-s=\"s4\">Recipient</li><li data-s=\"s5\">Payment details</li><li data-s=\"s6\">Data verification</li><li data-s=\"s7\">Shipment created</li><li data-s=\"pay\">Payment</li><li data-s=\"drafts\">Drafts</li></ol><div class=\"tsp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"tsp-h\" data-hint=\"\"></p></div></figure><script defer=\"\" src=\"../assets/js/np-proto.js?v=20261108\"></script>"
+    },
+    {
+      "id": "no-next",
+      "label": "Outcome",
+      "html": "<h2>What we recommended next</h2><div class=\"txt\"><p>The survey confirmed some hypotheses that didn’t make it into the prototype – we presented them separately, along with a list of old-version features worth moving first.</p></div><div class=\"ab-block\">\n<span class=\"label\">Confirmed, but not in the prototype yet</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:66.7\"><b>66.7%</b><span>autofill of recipient details by phone number</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>parcel tracking in the account</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>contacting support by phone</span></li>\n<li style=\"--v:60\"><b>60%</b><span>finding a shipment by the last digits of the waybill</span></li>\n</ul>\n</div><div class=\"ab-block\">\n<span class=\"label\">The most needed features of the old version</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:46.7\"><b>46.7%</b><span>creating a register</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>money transfers</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>reporting</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>settlements</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>ordering packaging</span></li>\n</ul>\n</div>"
+    }
+  ]
+}
