@@ -1474,6 +1474,7 @@ if not (UA or IT):
   for f in sorted(glob.glob(f'{SITE}/**/*.html', recursive=True)):
     rel = os.path.relpath(f, SITE)
     if rel.startswith('lab-') or '/lab-' in rel or rel == '404.html' or 'case-template' in rel: continue
+    if rel.startswith('admin/'): continue   # the admin is not part of the site
     if any(h in rel for h in HIDDEN): continue
     # the sitemap has to name the same URL as the page's own canonical: a language home
     # is the directory, every other page keeps index.html
