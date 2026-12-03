@@ -1,0 +1,655 @@
+{
+ "tripstone": {
+  "key": "",
+  "lead": "A travel plan redesign based on product analytics. TripStone generates trip itineraries with AI.",
+  "meta": [
+   [
+    "Role",
+    "Product Designer"
+   ],
+   [
+    "Platform",
+    "Web · Desktop and Mobile"
+   ],
+   [
+    "Period",
+    "August – September 2026"
+   ],
+   [
+    "Status",
+    "Discovery done, redesign plan in progress"
+   ]
+  ],
+  "nums": [
+   [
+    "30<i>problems</i>",
+    "with evidence, priorities and proposed solutions"
+   ],
+   [
+    "11<i>states</i>",
+    "in the interface state matrix, agreed before detailed mockups"
+   ],
+   [
+    "11<i>events</i>",
+    "to add to tracking: 7 priority and 4 extra"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "ts-context",
+    "label": "Context",
+    "html": "<h2>One page – two jobs</h2><div class=\"txt\"><p>The Plan Page both helps people work with the route and sells access to the full trip.</p><p>A person gets one open day. To see the rest, they have to unlock the trip. On this page they need to understand the quality of the plan, what can be edited and the terms of the purchase.</p><p>I started with a question: what exactly gets in the way of understanding the plan and its value before payment?</p><p>I did three passes through production: seven-day trips to Milan and Fano and a three-day trip to Paris – on desktop and mobile. Separately I checked payment, generation of the locked days, adding a hotel and the budget update.</p><p>In parallel I analysed purchases, tour completion, AI interactions and returning users. I checked conclusions with the developer: some problems depended on the generation logic, some on how the interface explained it.</p><p>I also checked observations from the old mockups in production. For example, the problem with data from another city couldn’t be reproduced – I removed it from the final list.</p></div>"
+   },
+   {
+    "id": "ts-metrics",
+    "label": "Metrics",
+    "html": "<h2>How the metrics shaped the decisions</h2><div class=\"d2\"><span class=\"label num\">01 · AI Replace usage</span><h3>A low AI usage figure needed checking</h3><p class=\"kpi\"><span><b>~1%</b>3 interactions out of 353 non-buyers</span></p><dl class=\"d2-dl\"><div><dt>What I checked</dt><dd>After the text button was replaced with an icon, the action stopped showing up correctly in the existing tracking. The figure didn’t allow judging real usage of the feature.</dd></div><div><dt>Decision</dt><dd>I didn’t use the low figure as an argument to remove AI Replace. I suggested making the action clearer and restoring its measurement.</dd></div></dl><p class=\"d-status\"><span>Note</span>For further evaluation it’s important to see the whole scenario: run AI → get a result → accept or undo the change.</p></div><div class=\"d2\"><span class=\"label num\">02 · Tour completion</span><h3>28% finished the tour, but the problem was also its content</h3><p class=\"kpi\"><span><b>28%</b>88 completions out of 318 starts</span><span><b>37 s</b>median duration</span></p><dl class=\"d2-dl\"><div><dt>What I checked</dt><dd>Four steps described features that didn’t exist or weren’t available in the current state. The tour set expectations the page didn’t confirm.</dd></div><div><dt>What I suggested</dt><dd>Align the tips with the product’s real features and states, and explain actions at the moment of interaction. I put the tour recommendations outside the agreed Plan Page redesign.</dd></div></dl><p class=\"d-status\"><span>Note</span>With so few buyers I didn’t draw conclusions about the tour’s effect on conversion.</p></div><div class=\"d2\"><span class=\"label num\">03 · Purchase conversion</span><h3>People decide to buy within minutes</h3><p class=\"kpi\"><span><b>13</b>buyers in 90 days</span><span><b>250 s</b>median time to purchase</span><span><b>6.6%</b>came back in the first week</span></p><dl class=\"d2-dl\"><div><dt>What I checked</dt><dd>The page had five names for one purchase. Weather, the map and editing were listed among paid features, although the tour called them free. Unlimited AI after payment wasn’t explained.</dd></div><div><dt>Decision</dt><dd>First priority: a clear offer – one name for the purchase, a clear line between free and paid, and an explanation of what opens after payment.</dd></div></dl><p class=\"d-status\"><span>Note</span>The numbers don’t prove why people don’t buy, but together with the audit they became the argument to focus on the first encounter with the plan.</p></div>"
+   },
+   {
+    "id": "ts-data",
+    "label": "Data quality",
+    "html": "<h2>Checking data quality first</h2><div class=\"txt\"><p>On 20 July several parts of the product changed at once: registration, the cookie banner and the edit button. The 90-day statistics combined different versions of the user journey.</p><p>I asked for separate cuts before and after the changes. I also found that the existing events didn’t cover working with the table – the page’s main tool. I prepared a list of 7 priority and 4 additional events.</p></div>"
+   },
+   {
+    "id": "ts-register",
+    "label": "Audit",
+    "html": "<h2>What one of the thirty problems looks like</h2><div class=\"txt\"><p>Every entry in the register stands on its own: what is wrong, how I know it, and what to do – a concrete fix, not a direction. The grey line under each one carries the priority, the effort and the source of the evidence. Priority 1 means confirmed and needing neither new data nor a change to the architecture; of the thirty entries, eighteen were priority 1.</p><p>Four of them below.</p></div><table class=\"mtable rtable\"><thead><tr><th>Problem</th><th>How I know</th><th>What I suggested</th><th>Pr.</th></tr></thead><tbody><tr><td>The default costs more than the intent: a person taps “Unlock my Milan trip”, and the main button on the pricing page is the 5-trip pack at $9.99, while the single trip at $3.99 sits to the left without emphasis.</td><td>A run through production plus the non-buyers cut: 49 clicks on Unlock trip against 5 on Buy this trip and 1 on View Plans.</td><td>Make the single trip the visual default and keep the pack as an upsell below it. An A/B test with no price change and no backend work.</td><td>1</td></tr><tr><td>The AI suggestions ignore the typed request: “hotel” in the field, Culture in the category – and the answer is four museums and a church.</td><td>The full modal cycle plus 90 days of data: a median of 11 seconds from opening to Generate, 28% press “Try different preferences”, and 40% close it without running anything.</td><td>Either drop the field or make it lead and show what was taken into account. And don’t spend a try on a retry after a bad result.</td><td>1</td></tr><tr><td>The tour teaches what isn’t available: nine steps on editing rows, swapping stops with AI and adding days – on a plan where one day is open.</td><td>Three runs through the tour plus 90 days: 318 starts, 217 skips, 88 completions. Two funnels show the tour adds no purchases – 2 of 88 who finished bought, against 7 of 225 who closed it.</td><td>Cut the tour down to what is available now and show the rest at the moment of unlocking.</td><td>2</td></tr><tr><td>The Booking banner looks for a room for two when the trip was created for four: the header says “4 travelers”, the banner below says “2 travelers”.</td><td>Three screenshots in a row after the trip was created. This is the only partner link on the page.</td><td>Pass every traveller to the search, children included. A question for development – no design needed.</td><td>1</td></tr></tbody></table>"
+   },
+   {
+    "id": "ts-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\"><span class=\"label num\">01</span><h3>Explain the budget before unlocking</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>In a test seven-day trip to Milan, €386 showed before payment and €2,456 after. I recalculated the costs: the initial sum covered only the first day for two people – about 16% of the full estimate. In the interface it looked like the budget for the whole trip. The developer confirmed: days 2–7 are generated only after payment.</dd></div><div><dt>What I suggested</dt><dd>Label the initial sum as the budget of the open day. After payment, show the generation state, and the total budget once the calculation is done.</dd></div></dl><figure aria-label=\"Estimated cost of the test trip: €386 before unlocking, €2,456 after\" class=\"bchart\"><div class=\"bc-row\"><span class=\"bc-l\">Before unlocking · 1 day</span><span class=\"bc-bar\" style=\"--w:15.7%\"><b>€386</b></span></div><div class=\"bc-row\"><span class=\"bc-l\">After unlocking · 7 days</span><span class=\"bc-bar bc-full\" style=\"--w:100%\"><b>€2,456</b></span></div><figcaption>The first sum covered about 16% of the full estimate</figcaption></figure><figure class=\"shot\"><div class=\"shot-fr\"><span aria-hidden=\"true\" class=\"shot-bar\"><i></i><i></i><i></i><em>tripstone.app/trips/milan-september</em></span><span class=\"shot-im\"><img alt=\"The proposed plan page before unlocking: the budget of the open day and days 2–7 locked\" decoding=\"async\" height=\"1000\" loading=\"lazy\" sizes=\"(max-width:767px) 340px, (max-width:1279px) 585px, 1118px\" src=\"../assets/cases/tripstone/d1-locked.webp\" srcset=\"../assets/cases/tripstone/d1-locked-800.webp 800w, ../assets/cases/tripstone/d1-locked-1200.webp 1200w, ../assets/cases/tripstone/d1-locked-1600.webp 1600w, ../assets/cases/tripstone/d1-locked.webp 2160w\" width=\"2160\"/><b class=\"mk\" style=\"--x:29.4%;--y:30.4%;--w:23.4%;--h:10.2%\"><i>1</i></b><b class=\"mk\" style=\"--x:19.9%;--y:43%;--w:78.4%;--h:11.4%\"><i>2</i></b></span></div><figcaption><span class=\"cap-l\">1 – the sum is labelled as the budget of the open day, not of the whole trip</span><span class=\"cap-l\">2 – days 2–7 are shown locked, so it is clear they are generated after payment</span></figcaption></figure></div><div class=\"d2\"><span class=\"label num\">02</span><h3>Keep the table and improve navigation</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>Days behaved differently: the first open, the second a blurred teaser, the rest locked. Repeated blocks made a long trip hard to scan, and the map didn’t show all stops.</dd></div><div><dt>What I researched</dt><dd>I compared competitors across 15 areas and looked at patterns from Airtable, Notion and Linear. The table turned out to be a strong base for editing a route, worth keeping.</dd></div><div><dt>What I suggested</dt><dd>One table grouped by day, with a link between a row and its marker on the map. Keep dragging stops, route segments and weather, and cut repeated elements.</dd></div></dl><figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:2240/1400\" tabindex=\"-1\"><img alt=\"Proposed: the Plan Page after the redesign\" class=\"ba-a\" decoding=\"async\" height=\"1400\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/tripstone/ts-after-plan.webp\" srcset=\"../assets/cases/tripstone/ts-after-plan-800.webp 800w, ../assets/cases/tripstone/ts-after-plan-1200.webp 1200w, ../assets/cases/tripstone/ts-after-plan-1600.webp 1600w, ../assets/cases/tripstone/ts-after-plan.webp 2240w\" width=\"2240\"/><img alt=\"Now: the Plan Page as it works today\" class=\"ba-b\" decoding=\"async\" height=\"1400\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/tripstone/ts-before-plan.webp\" srcset=\"../assets/cases/tripstone/ts-before-plan-800.webp 800w, ../assets/cases/tripstone/ts-before-plan-1200.webp 1200w, ../assets/cases/tripstone/ts-before-plan-1600.webp 1600w, ../assets/cases/tripstone/ts-before-plan.webp 2240w\" width=\"2240\"/><span class=\"ba-tag l\">Now</span><span class=\"ba-tag r\">Proposed</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: now and proposed\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Now: the day as a wide table – time, budget and notes in columns</span><span class=\"cap-l\">Proposed: days in one navigation row, compact stops, one map beside the list</span></figcaption></figure></div><div class=\"d2\"><span class=\"label num\">03</span><h3>Make the purchase and the state after it clear</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>The interface mixed buying a trip and buying credits. The default offer was a $9.99 pack instead of one trip for $3.99. After unlocking, the credit counter could update only after a reload, and generation of the remaining days wasn’t explained enough.</dd></div><div><dt>What I suggested</dt><dd>Explain a single purchase through the trip, and a pack through credits. Align names and the description of access, show generation and update the credit balance on time. I prepared a matrix of 11 states so the page’s behaviour could be agreed before detailing the mockups.</dd></div></dl><figure class=\"states\"><div class=\"st\"><p class=\"st-k\">Before the purchase</p><span class=\"shot-im\"><img alt=\"Before the purchase: €152 for the open day, the rest of the days locked, 3 AI edits\" decoding=\"async\" height=\"256\" loading=\"lazy\" sizes=\"(max-width:767px) 308px, (max-width:1279px) 529px, 1062px\" src=\"../assets/cases/tripstone/d3-locked.webp\" srcset=\"../assets/cases/tripstone/d3-locked-800.webp 800w, ../assets/cases/tripstone/d3-locked-1200.webp 1200w, ../assets/cases/tripstone/d3-locked-1600.webp 1600w, ../assets/cases/tripstone/d3-locked.webp 2064w\" width=\"2064\"/></span><p class=\"st-d\">€152 for the open day, the rest of the days locked, 3 AI edits</p></div><div class=\"st\"><p class=\"st-k\">Generation</p><span class=\"shot-im\"><img alt=\"Generation: days fill in one by one, the budget is marked as in progress, AI without a limit\" decoding=\"async\" height=\"256\" loading=\"lazy\" sizes=\"(max-width:767px) 308px, (max-width:1279px) 529px, 1062px\" src=\"../assets/cases/tripstone/d3-gen.webp\" srcset=\"../assets/cases/tripstone/d3-gen-800.webp 800w, ../assets/cases/tripstone/d3-gen-1200.webp 1200w, ../assets/cases/tripstone/d3-gen-1600.webp 1600w, ../assets/cases/tripstone/d3-gen.webp 2064w\" width=\"2064\"/></span><p class=\"st-d\">days fill in one by one, the budget is marked as in progress, AI without a limit</p></div><div class=\"st\"><p class=\"st-k\">The full trip</p><span class=\"shot-im\"><img alt=\"The full trip: €1,064 for the whole trip, every day open\" decoding=\"async\" height=\"256\" loading=\"lazy\" sizes=\"(max-width:767px) 308px, (max-width:1279px) 529px, 1062px\" src=\"../assets/cases/tripstone/d3-unlocked.webp\" srcset=\"../assets/cases/tripstone/d3-unlocked-800.webp 800w, ../assets/cases/tripstone/d3-unlocked-1200.webp 1200w, ../assets/cases/tripstone/d3-unlocked-1600.webp 1600w, ../assets/cases/tripstone/d3-unlocked.webp 2064w\" width=\"2064\"/></span><p class=\"st-d\">€1,064 for the whole trip, every day open</p></div><figcaption>The same row of the page in three states – it shows what exactly the payment changes</figcaption></figure></div>"
+   },
+   {
+    "id": "ts-states",
+    "label": "States",
+    "html": "<h2>The state matrix</h2><div class=\"txt\"><p>Each row is a moment a person goes through. The right-hand column is the one that exists nowhere in the product today: what we show when something goes wrong. Across three runs through production I didn’t see a single error state, so part of this matrix had to be designed without a reference.</p></div><table class=\"mtable\"><thead><tr><th>Moment</th><th>How we word it</th><th>If it fails</th></tr></thead><tbody><tr><td>Fills in the trip form</td><td>The summary updates straight away, without Apply</td><td>City not found – what to do next</td></tr><tr><td>Registration</td><td>Not “the plan is ready” – the plan is still being built</td><td>Sign-in failed – where to go</td></tr><tr><td>The first day is generated</td><td>What is happening right now and how long it takes</td><td>Generation failed – is the form data lost</td></tr><tr><td>The plan is ready, day 1 is open</td><td>“1 of 7 days open”, “€386 for the first day”</td><td>Some places have no photo – a neutral placeholder</td></tr><tr><td>Looks at a locked day</td><td>How many stops are inside, and why it is locked</td><td>–</td></tr><tr><td>Taps “unlock”</td><td>Two lists: already free / will be added</td><td>–</td></tr><tr><td>Confirms the purchase</td><td>The same word as on the pricing page</td><td>Payment failed – was anything charged</td></tr><tr><td>Paid, the days are building</td><td>“Building the other six days” and how long it takes</td><td>Some days didn’t build</td></tr><tr><td>Every day is open</td><td>The total is recalculated, the balance is updated</td><td>The total is still being counted – show that</td></tr><tr><td>Asks AI to pick a place</td><td>How many tries are left, and that they are not money</td><td>Wrong result – retry without spending a try</td></tr><tr><td>AI tries are used up</td><td>When they come back, or what paying gives</td><td>–</td></tr></tbody></table><p class=\"cap-note\">The full matrix also records what the person sees at each moment; here it is trimmed to the wording and the failure.</p>"
+   },
+   {
+    "id": "ts-proto",
+    "label": "Prototype",
+    "html": "<figure class=\"tsp\" data-img=\"../cases/tripstone/proto/\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: ✦ in the side rail, the «Where to» field, the city, «Done», «Create trip», «Unlock full trip», «Pay». Long pages scroll.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-tsp=\"\"><div class=\"tsp-head\"><p class=\"tsp-k\">Prototype</p><p class=\"tsp-t\">From a ready trip to a new one</p><p class=\"tsp-l\">It starts on a ready trip to Paris; from there ✦ opens a side panel to create a trip to Milan. The creation screens are drawn to match the redesign; the Plan Page is from the redesign. The prototype plays on its own; switch to “Try it yourself” to click through it.</p></div><div aria-label=\"TripStone prototype: creating a trip to Milan, generating day 1, payment and the full plan\" class=\"tsp-dev\" data-dev=\"\" role=\"group\"><div aria-hidden=\"true\" class=\"tsp-bar\"><span class=\"dots\"><i></i><i></i><i></i></span><span class=\"url\" data-url=\"\">tripstone.app/trips/paris-june</span></div><div class=\"tsp-vp\"><div class=\"tsp-stage\" data-stage=\"\"></div></div></div><div class=\"tsp-foot\"><ol class=\"tsp-steps\"><li data-s=\"paris\">Paris · a ready trip</li><li data-s=\"where\">Where to</li><li data-s=\"dates\">Dates</li><li data-s=\"filled\">Create the trip</li><li data-s=\"gen1\">Day 1 is generating</li><li data-s=\"locked\">Day 1 for free</li><li data-s=\"pay\">Payment</li><li data-s=\"gen\">Days 2–7 are generating</li><li data-s=\"unlocked\">The full trip</li></ol><div class=\"tsp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"tsp-h\" data-hint=\"\"></p></div></figure><script defer=\"\" src=\"../assets/js/ts-proto.js\"></script>"
+   },
+   {
+    "id": "ts-scope",
+    "label": "Scope",
+    "html": "<h2>How I set the redesign scope</h2><div class=\"txt\"><p>Within the agreed 12–15 hours, priority went to changes in explanations, order of elements and visibility of actions:</p><ul><li>the partial budget and its update;</li><li>unlock terms;</li><li>states after payment;</li><li>navigation between days;</li><li>clear editing actions.</li></ul><p>AI with change comparison and undo, recommendations for free time slots and comments on stops I left for later iterations.</p></div>"
+   },
+   {
+    "id": "ts-measure",
+    "label": "Measurement",
+    "html": "<h2>How to check the changes</h2><div class=\"txt\"><p>Before implementation, the events need to be agreed and baseline figures recorded. To evaluate the redesign I suggested tracking:</p></div><table class=\"mtable\"><thead><tr><th>What we check</th><th>What we measure</th></tr></thead><tbody><tr><td>Clarity of the offer</td><td>Plan view → offer opened → successful purchase</td></tr><tr><td>Ease of working with the route</td><td>First edit, moves between days, map interactions</td></tr><tr><td>AI usage</td><td>Run → result → accept or undo</td></tr><tr><td>State after payment</td><td>Generation finished and the budget updated correctly</td></tr></tbody></table><div class=\"txt\"><p>Separately, when testing the scenarios, it’s worth finding out whether people understand what the budget includes and what exactly opens after purchase.</p></div>"
+   },
+   {
+    "id": "ts-outcome",
+    "label": "Outcome",
+    "html": "<h2>Result and takeaways</h2><div class=\"txt\"><p>Discovery turned the general request “simplify the Plan Page” into a concrete redesign plan:</p><ul><li>30 problems with evidence and recommendations;</li><li>a proposed structure with 7 element moves;</li><li>a matrix of 11 interface states;</li><li>7 items for development;</li><li>priorities for extending tracking.</li></ul><p>The most important thing for me was matching the numbers with what actually happens in the product. The low AI usage figure turned out to be unreliable because of tracking, and the budget gap was a consequence of generation after payment. These checks changed both how the problems were framed and the proposed solutions.</p><p>In my next project I’d check event coverage and the product’s change history at the very start of the analysis – before interpreting percentages.</p><p><b>Next stage:</b> agree the purchase model and scope of changes, finish the mockups and test the key scenarios. The redesign’s effect on conversion and plan usage can be measured after implementation.</p></div>"
+   }
+  ],
+  "in_short": [
+   [
+    "Task",
+    "Make working with the travel plan simpler while keeping the table format. The agreed budget for the Plan Page redesign was 12–15 hours, so the highest-priority changes had to be identified."
+   ],
+   [
+    "What I did",
+    "Matched product analytics against passes through the free and paid scenarios, researched competitors and clarified the product logic with the developer."
+   ],
+   [
+    "Outcome of the work",
+    "30 problems with evidence and recommendations, a proposed page structure, and requirements for interface states and further measurement."
+   ]
+  ],
+  "short_id": "ts-short",
+  "meta_has_type": false
+ },
+ "numa": {
+  "key": "numa",
+  "lead": "An app where a mother manages her kids’ health and her own: a daily plan, health records and a letter to the doctor in one tap.",
+  "meta": [
+   [
+    "Role",
+    "Product Designer"
+   ],
+   [
+    "Team",
+    "Solo"
+   ],
+   [
+    "Platform",
+    "iOS"
+   ],
+   [
+    "Status",
+    "In development"
+   ],
+   [
+    "Type",
+    "Personal project · 2026"
+   ]
+  ],
+  "nums": [
+   [
+    "6",
+    "in-depth interviews"
+   ],
+   [
+    "37",
+    "people surveyed"
+   ],
+   [
+    "78",
+    "screens in 9 scenarios"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "n-task",
+    "label": "Context",
+    "html": "<h2>Every day a mother has to keep several kids’ medications and appointments in her head – and at the doctor’s, find the right test result in a minute and hand it over.</h2><div class=\"txt\"><p>The goal: one app where the daily plan and the medical history live side by side without mixing. Constraints: I work solo, with no client, and the data is medical and about children.</p></div>"
+   },
+   {
+    "id": "n-research",
+    "label": "Research",
+    "html": "<h2>What the survey and tests showed</h2><div class=\"ab-block ins-block\">\n<span class=\"label\">Survey · 37 people · key findings</span>\n<div class=\"ins-grid ins-2\">\n<div class=\"ins\"><b style=\"--v: 0.84;\">84%</b><p>Main problem – storing and finding medical records easily</p><span>73% still keep paper cards and certificates</span></div>\n<div class=\"ins\"><b style=\"--v: 0.7;\">70%</b><p>Want to share medical data</p><span>→ decision 04: a record for the doctor</span></div>\n<div class=\"ins\"><b style=\"--v: 0.46;\">46%</b><p>Want to store family members’ data</p><span>32% – children’s profiles specifically → decision 02: “For whom”</span></div>\n<div class=\"ins\"><b style=\"--v: 0.49;\">49%</b><p>Don’t keep records digitally but would start if it’s convenient and safe</p><span>→ decision 03: passwordless sign-in and consent as a separate step</span></div>\n</div>\n<p class=\"ins-note\">65% had never used medical apps before, so simplicity matters as much as features: 68% chose it, 57% chose security.</p>\n</div><div class=\"txt\"><p>A survey of 37 people showed what to store and what was missing, 6 in-depth interviews gave me personas and a CJM, and usability tests of the first version with five participants showed where people got stuck. Most got through navigation unaided – what had to change was sign-in, health record creation and tone.</p></div><div class=\"d2\"><h3>Hypotheses that changed the design</h3><table class=\"mtable mt-hyp\"><thead><tr><th>№</th><th>Hypothesis</th><th>Result</th><th>What it changed</th></tr></thead><tbody><tr><td>1</td><td>People want to keep medical data digitally so they don’t lose paper documents</td><td><b>Confirmed</b><br/><span class=\"mt-sub\">Most keep documents on paper, often lose them and want a digital format</span></td><td>Records and documents are the core of the MVP → decision 04: a record you can hand to a doctor</td></tr><tr><td>2</td><td>Reminders about medication and doctor visits matter to people</td><td><b>Confirmed</b><br/><span class=\"mt-sub\">Most forget their medication and want automatic reminders</span></td><td>→ decision 01: the day plan on Home, missed items are highlighted</td></tr><tr><td>4</td><td>Active users want integration with Google Health and Apple Health</td><td><b>Confirmed</b><br/><span class=\"mt-sub\">People who actively use trackers expect it</span></td><td>Igor isn’t the primary persona, so integrations moved to after the MVP</td></tr><tr><td>8</td><td>Most don’t trust storing medical data digitally</td><td><b>Not confirmed</b><br/><span class=\"mt-sub\">Most are ready to store data digitally if security is guaranteed</span></td><td>→ decision 03: consent and 18+ confirmation as a separate step</td></tr></tbody></table><details class=\"mt-more\"><summary>Other hypotheses</summary><table class=\"mtable mt-hyp mt-rest\"><tbody><tr><td>3</td><td>Moms need a convenient way to keep vaccination history</td><td><b>Confirmed</b><br/><span class=\"mt-sub\">Moms said they often lose vaccination records</span></td></tr><tr><td>5</td><td>People want to get test results quickly in digital form</td><td><b>Confirmed</b><br/><span class=\"mt-sub\">Most want to get results online</span></td></tr><tr><td>6</td><td>People will pay for premium features if they make things easier</td><td><b>Not confirmed</b><br/><span class=\"mt-sub\">Most aren’t ready to pay and expect free features</span></td></tr><tr><td>7</td><td>How people manage health depends on lifestyle and age</td><td><b>Partly</b><br/><span class=\"mt-sub\">Some store medical data more often, others use fitness apps more</span></td></tr></tbody></table></details></div><div class=\"d2\"><h3>Personas and CJM</h3><div class=\"txt\"><p>The interviews produced two personas, each with a CJM from need to outcome. Anna is the primary one: the MVP is built around her. Igor’s needs – Apple Health integration and analytics – I moved to after the MVP.</p></div></div><div class=\"pers2\"><div class=\"d2\"><span class=\"label\">Persona</span><h3>Anna, 26 – mother of two</h3><dl class=\"d2-dl\"><div><dt>Goals</dt><dd>All the kids’ medical records in one place, reminders about vaccines and medication, less time spent looking for documents</dd></div><div><dt>Pains from the CJM</dt><dd>Chaotic records and no quick way to find things, the risk of missing important events, lots of data to enter at sign-up and input errors, fear of losing data</dd></div></dl></div><div class=\"d2\"><span class=\"label\">Persona</span><h3>Igor, 37 – works in IT, an active user</h3><dl class=\"d2-dl\"><div><dt>Goals</dt><dd>One place for all his data, integration with Google Health and Apple Health, automatic reminders about tests</dd></div><div><dt>Pains from the CJM</dt><dd>Scattered data, entering parameters by hand, a complicated integration and sync setup, no analytics – just a list of records</dd></div></dl></div></div><div class=\"nt\"><p class=\"nt-h\">What the user tests showed · 5 participants</p><p class=\"nt-s\">Left – what the first version’s tests found, right – how Numa does it now</p><div class=\"nt-g\"><span class=\"nt-c\">First version</span><span class=\"nt-c nt-c2\">Numa now</span><div class=\"nt-a\"><span class=\"nt-l\">Sign-in</span><p>A wrong password was part of the scenario: recovery went smoothly, but people reached for Google sign-in, and some wanted to reset the password straight away</p></div><span aria-hidden=\"true\" class=\"nt-ar\">→</span><div class=\"nt-b\"><span class=\"nt-l\">Sign-in</span><p>No password: Apple, Google or a code by email</p></div><div class=\"nt-a\"><span class=\"nt-l\">New health record</span><p>They looked for “create” at the top or in “My records” and didn’t notice the “+” at the bottom right away</p></div><span aria-hidden=\"true\" class=\"nt-ar\">→</span><div class=\"nt-b\"><span class=\"nt-l\">New health record</span><p>The first record is created in onboarding, “Add record” sits right in the row of records</p></div><div class=\"nt-a\"><span class=\"nt-l\">Filling in</span><p>The “None” option was easy to miss and misread</p></div><span aria-hidden=\"true\" class=\"nt-ar\">→</span><div class=\"nt-b\"><span class=\"nt-l\">Filling in</span><p>Name, date of birth and sex are enough to start, an empty field reads “Not specified”</p></div><div class=\"nt-a\"><span class=\"nt-l\">Tone</span><p>People suggested a helper character and a warmer tone themselves, some were afraid to “break” the prototype</p></div><span aria-hidden=\"true\" class=\"nt-ar\">→</span><div class=\"nt-b\"><span class=\"nt-l\">Tone</span><p>The Drop voices the state of the day and suggests the next step</p></div></div></div>"
+   },
+   {
+    "id": "n-ia",
+    "label": "Structure",
+    "html": "<div class=\"txt\"><p>Three tabs for everyday use – Home, Records, Calendar – and one “+” for any entry. The MVP has health records, the daily plan, documents and the letter to the doctor. Shared access and Numa AI are deliberately postponed.</p></div><figure class=\"\"><img alt=\"Numa information architecture diagram\" class=\"gl\" decoding=\"async\" height=\"2280\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/d-ia-en.webp?v=8b2c291e\" srcset=\"../assets/cases/numa/d-ia-en-800.webp?v=8b2c291e 800w, ../assets/cases/numa/d-ia-en-1200.webp?v=8b2c291e 1200w, ../assets/cases/numa/d-ia-en-1600.webp?v=8b2c291e 1600w, ../assets/cases/numa/d-ia-en.webp?v=8b2c291e 3360w\" width=\"3360\"/></figure>"
+   },
+   {
+    "id": "n-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\">\n<span class=\"label\">Decision 01</span>\n<h3>Home shows the day, not a menu</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>The core scenario from the interviews: every day a mother juggles several kids’ medications, her own reminders and appointments. In tests of the first version, participants asked for a helper character and a warmer tone.</dd></div><div><dt>What I did</dt><dd>A plan on a day timeline with a “now” marker; missed items are highlighted. Tasks without a time go into a separate “Keep an eye on” block.</dd></div><div><dt>Result</dt><dd>A droplet mascot now voices the state of the day: “I don’t see a check-in at 08:00”. Home answers “what now” instead of pointing to sections.</dd></div></dl><p class=\"d-status\"><span>Status</span>Mascot added after tests of the first version. The day plan is in the MVP prototype.</p>\n<figure class=\"\"><img alt=\"Home, expanded day plan and the “On watch” block\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/m-home.webp?v=f4bf8b09\" srcset=\"../assets/cases/numa/m-home-800.webp?v=f4bf8b09 800w, ../assets/cases/numa/m-home-1200.webp?v=f4bf8b09 1200w, ../assets/cases/numa/m-home.webp?v=f4bf8b09 1680w\" width=\"1680\"/><figcaption><span>Home · notification actions · “Keep an eye on”</span></figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 02</span>\n<h3>One “+” for 11 entry types</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>Entries belong to different people. An “add” button in every section would make people first look for where the entry belongs.</dd></div><div><dt>What I did</dt><dd>“What to add?” → “For whom” → form. People think about the event, not about where to store it.</dd></div><div><dt>Result</dt><dd>All 11 types are added through one path – no separate button in every record and section.</dd></div></dl><p class=\"d-status\"><span>Status</span>The decision is in the MVP prototype. In the first version’s tests most people first looked for “create” at the top, so the “+” stayed for everyday entries, and the first record got its own explicit entry point: in onboarding and in the row of records.</p>\n<figure class=\"\"><img alt=\"What to add, choosing a health record, medication form\" class=\"gl\" decoding=\"async\" height=\"1030\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/05.webp\" srcset=\"../assets/cases/numa/05-800.webp 800w, ../assets/cases/numa/05-1200.webp 1200w, ../assets/cases/numa/05-1600.webp 1600w, ../assets/cases/numa/05.webp 2240w\" width=\"1560\"/><figcaption>What to add · for whom · medication form</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 03</span>\n<h3>No password, consent as its own step</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>In the first version’s tests a wrong password was part of the scenario: participants got through recovery without trouble, but reached for the more visible Google sign-in, and some wanted to reset the password straight away. And the data is about children and health – consent can’t be small print.</dd></div><div><dt>What I did</dt><dd>Apple, Google or an e-mail code. Consent and 18+ confirmation before the first health record.</dd></div><div><dt>Result</dt><dd>The first record starts with three fields – name, date of birth, sex. The rest is added gradually.</dd></div></dl><p class=\"d-status\"><span>Status</span>Password removed after tests.</p>\n<figure class=\"\"><img alt=\"Welcome screen, consent, choosing the first health record\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/m-onboarding.webp?v=c8b6b9e7\" srcset=\"../assets/cases/numa/m-onboarding-800.webp?v=c8b6b9e7 800w, ../assets/cases/numa/m-onboarding-1200.webp?v=c8b6b9e7 1200w, ../assets/cases/numa/m-onboarding.webp?v=c8b6b9e7 1680w\" width=\"1680\"/><figcaption>Welcome screen · consent · first health record</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 04</span>\n<h3>A health record you can hand to the doctor</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>What matters differs for each child, and at an appointment it has to be passed on fast, sometimes in another language.</dd></div><div><dt>What I did</dt><dd>Overview sections are customizable, export builds a PDF, and the letter to the doctor fills in contacts and helps with translation.</dd></div><div><dt>Result</dt><dd>The record became a document for the appointment, not just an archive: PDF and a letter to the doctor from one screen.</dd></div></dl><p class=\"d-status\"><span>Status</span>Part of the MVP scope.</p>\n<figure class=\"\"><img alt=\"Health record overview, overview settings, PDF export\" class=\"gl\" decoding=\"async\" height=\"1030\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/07.webp\" srcset=\"../assets/cases/numa/07-800.webp 800w, ../assets/cases/numa/07-1200.webp 1200w, ../assets/cases/numa/07-1600.webp 1600w, ../assets/cases/numa/07.webp 2240w\" width=\"1560\"/><figcaption>Record overview · settings · PDF</figcaption></figure>\n</div>"
+   },
+   {
+    "id": "n-system",
+    "label": "System",
+    "html": "<h2>States and system</h2><div class=\"txt\"><p>A third of the screens are off the happy path: empty states, errors with explanations, confirmation of irreversible actions, system notifications. Everything is built from the UI kit: 34 components, 4 variable collections, 19 text styles. Each person’s colour is a supporting cue in the records and the calendar, but not the only way to tell people apart. A prototype limitation: in the new-account scenario it kept only one added record – critical for families with several children, so multiple records need checking before the next round of tests.</p></div><figure class=\"\"><img alt=\"Profile error, deleting a health record, notifications\" class=\"gl\" decoding=\"async\" height=\"1030\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/numa/08.webp\" srcset=\"../assets/cases/numa/08-800.webp 800w, ../assets/cases/numa/08-1200.webp 1200w, ../assets/cases/numa/08-1600.webp 1600w, ../assets/cases/numa/08.webp 2240w\" width=\"1560\"/><figcaption>Profile error · deleting a record · notifications</figcaption></figure>"
+   },
+   {
+    "id": "n-proto",
+    "label": "Prototype",
+    "html": "<figure class=\"okp nmp\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: the «+» button, Medication, Mark, the name field, «2 times», «Add medication». The long form scrolls.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-nmp=\"\"><div class=\"okp-side\"><p class=\"okp-k\">Prototype</p><p class=\"okp-t\">Adding a medication: one “+” for every entry</p><p class=\"okp-l\">Screens from the Figma design: “+” → “What to add?” → “For whom” → the medication form. It plays on its own, with the error on an empty name; switch to “Try it yourself” to click through it.</p><ol class=\"okp-steps\"><li data-s=\"home\">Home</li><li data-s=\"add\">What to add</li><li data-s=\"who\">For whom</li><li data-s=\"med\">Medication form</li><li data-s=\"err\">Error: empty name</li><li data-s=\"fill\">Name and twice a day</li><li data-s=\"done\">Medication added</li></ol><div class=\"okp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"okp-h\" data-hint=\"\"></p></div><div aria-label=\"Numa prototype: adding a medication for Mark – what to add, for whom, the form with an error on an empty name, typing the name, twice a day, medication added\" class=\"phone okp-dev\" data-phone=\"\" role=\"group\"><div class=\"scr\"><div class=\"stage\" data-stage=\"\"></div></div></div></figure><script defer=\"\" src=\"../assets/js/nm-proto.js?v=20261108\"></script>"
+   },
+   {
+    "id": "n-next",
+    "label": "Outcome",
+    "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>I’m building the app myself: Expo and Supabase with data in the EU.</p></li><li><span class=\"n\">02</span><p>Test the single “+”, the new onboarding and the doctor-ready record with people – none of them has been tested yet.</p></li><li><span class=\"n\">03</span><p>After the MVP – Numa AI: I’m already structuring the record so every fact has a source.</p></li></ol>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "Every day a mother keeps several kids’ medications and appointments in her head – and at the doctor’s has to find the right test result in a minute."
+   ],
+   [
+    "What I did",
+    "A survey of 37 people, 6 in-depth interviews, usability tests of the first version and 78 screens in 9 scenarios."
+   ],
+   [
+    "Result",
+    "After tests the password is gone. Consent is a separate step because the data is medical and about children. At the doctor’s, the record goes out as a PDF or a letter from one screen. In development."
+   ]
+  ],
+  "short_id": "numa-short",
+  "meta_has_type": true
+ },
+ "lunora": {
+  "key": "lunora",
+  "lead": "A fintech app for subscriptions and recurring payments where every payment state explains what’s happening and what to do next.",
+  "meta": [
+   [
+    "Role",
+    "Product Designer"
+   ],
+   [
+    "Team",
+    "Solo"
+   ],
+   [
+    "Platform",
+    "iOS · Android"
+   ],
+   [
+    "Status",
+    "Prototype · 4 usability tests"
+   ],
+   [
+    "Type",
+    "Personal project · 2025"
+   ]
+  ],
+  "nums": [
+   [
+    "4",
+    "usability tests of the prototype"
+   ],
+   [
+    "9",
+    "people surveyed"
+   ],
+   [
+    "10",
+    "screens and states in the prototype"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "lu-task",
+    "label": "Context",
+    "html": "<div class=\"txt\"><p>Lunora is my own project where I went through the full cycle: a survey, desk research, a hypothesis, scenarios, states, a UI kit, four usability tests of the prototype and a metrics plan. The focus is on what study projects usually skip: errors, timeouts and retries.</p></div>"
+   },
+   {
+    "id": "lu-research",
+    "label": "Research",
+    "html": "<h2>What the research showed</h2><div class=\"txt\"><p>An analysis of banking and subscription managers showed the same: processing is often “empty”, and an error with no next step erodes trust. Hence the hypothesis: explaining the status, the reason and the next action gives people more sense of control.</p></div><div class=\"ab-block ins-block\">\n<span class=\"label\">Survey · 9 people · key findings</span>\n<div class=\"ins-grid ins-2\">\n<div class=\"ins\"><b>6 of 9</b><p>Have seen a charge for a subscription they forgot about</p><span>8 of 9 use two or more cards or accounts</span></div>\n<div class=\"ins\"><b>9 of 9</b><p>Want one app for subscriptions, bills and spending</p><span>Four of them – if the interface is simple</span></div>\n<div class=\"ins\"><b>7 of 9</b><p>Cautious about AI: “depends on security”</p><span>No one is negative. 6 would trust it more if features could be turned off</span></div>\n<div class=\"ins\"><b>9 of 9</b><p>Chose a neutral tone: “Your spending went up by 10%”</p><span>4 of 9 name stress as the hardest part of managing money</span></div>\n<div class=\"ins\"><b>0 of 9</b><p>Named financial advice as their main need</p><span>So AI is a contextual explanation, not a central chatbot</span></div>\n<div class=\"ins\"><b>5 of 9</b><p>Want to avoid unexpected charges</p><span>9 of 9 manage money through banking apps</span></div>\n</div>\n<p class=\"ins-note\">The sample is small and homogeneous: all nine are employed, eight are aged 21–40. It gives a direction for decisions, not a test of the hypothesis.</p>\n</div><div class=\"d2\"><h3>From insights to decisions</h3><table class=\"mtable\"><thead><tr><th>What we learned</th><th>Decision</th></tr></thead><tbody><tr><td>Several financial sources</td><td>One dashboard and a wallet selector</td></tr><tr><td>Forgotten subscriptions</td><td>A subscription overview, next payment date, reminders</td></tr><tr><td>A request for simplicity</td><td>Key information first, a restrained hierarchy</td></tr><tr><td>Advice isn’t the main priority</td><td>A contextual AI explanation instead of a central chatbot</td></tr><tr><td>Uncertainty about payment status</td><td>Separate states with matching explanations and actions</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "lu-states",
+    "label": "States",
+    "html": "<h2>Payment states</h2><div class=\"txt\"><p>Each state answers three questions: what’s happening now, why it happened and what to do next.</p></div><div aria-label=\"Payment states diagram: Subscription → Processing → payment outcome (Success, Failed or Timeout) → Active after Success; from Failed and Timeout you can go back to Processing\" class=\"dgm dg-states dg-states2\" role=\"group\" style=\"padding-bottom: 72px;\">\n<div class=\"dg-col\"><div class=\"dg-card\"><span class=\"dg-t\"><i></i>Subscription</span><p>Status, next payment, payment method</p></div></div>\n<span aria-hidden=\"true\" class=\"dg-arr\">→</span>\n<div class=\"dg-col\"><div class=\"dg-card is-key\" data-dg=\"proc\"><span class=\"dg-t\"><i></i>Processing</span><p>An explanation instead of an empty loader, background actions blocked</p><button class=\"dg-go\" data-go=\"lu-d1\" type=\"button\">Decision 01</button></div></div>\n<span aria-hidden=\"true\" class=\"dg-arr\">→</span>\n<div class=\"dg-col dg-out\" data-dg=\"out\"><span class=\"dg-h\">Payment outcome</span><div class=\"dg-card\" data-dg=\"ok\"><span class=\"dg-t\"><i style=\"--d:#7FD8B4\"></i>Success</span><p>A short confirmation and a quick close</p></div><div class=\"dg-card\"><span class=\"dg-t\"><i style=\"--d:#FF8F80\"></i>Failed</span><p>No blame: Retry payment or Change payment method</p></div><div class=\"dg-card is-key\"><span class=\"dg-t\"><i style=\"--d:#EDB66C\"></i>Timeout</span><p>Separate from Failed: the status isn’t final yet, don’t pay again</p><button class=\"dg-go\" data-go=\"lu-d2\" type=\"button\">Decision 02</button></div><p class=\"dg-note dg-loop-m\">Retry / Change method → back to Processing</p></div>\n<span aria-hidden=\"true\" class=\"dg-arr\" data-dg=\"arr2\" style=\"align-self: start; margin-top: 0px;\">→</span>\n<div class=\"dg-col\" data-dg=\"act\" style=\"align-self: start; margin-top: 0px;\"><div class=\"dg-card\"><span class=\"dg-t\"><i></i>Active</span><p>Updated status and the next payment date</p></div></div>\n<svg aria-hidden=\"true\" class=\"dg-loop\"><defs><marker id=\"dgah\" markerheight=\"7\" markerwidth=\"7\" orient=\"auto-start-reverse\" refx=\"5\" refy=\"5\" viewbox=\"0 0 10 10\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"></path></marker></defs><path d=\"M0 0 V30 Q0 40 -10 40 H10 Q0 40 0 30 V10\" fill=\"none\" marker-end=\"url(#dgah)\" stroke=\"currentColor\" stroke-width=\"1.2\"></path><text text-anchor=\"middle\" x=\"0\" y=\"32\">Retry / Change method</text></svg>\n</div>"
+   },
+   {
+    "id": "lu-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\" id=\"lu-d1\">\n<span class=\"label\">Decision 01</span>\n<h3>Processing explains what’s happening</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>Two of the four participants in the prototype test said that payment processing took too long. That made me look not only at the waiting time but at how the interface tells people what state the operation is in: when you don’t understand what’s happening, the wait feels longer and creates uncertainty.</dd></div><div><dt>What I did</dt><dd>Before, the steps “Checking card → Confirming payment → Almost done” were just text. I added a progress ring and checkmarks on completed steps, and highlighted the next step. There are no percentages: the duration depends on external payment systems.</dd></div><div><dt>Result</dt><dd>You can see which step the payment is on and that it’s moving forward, not stuck.</dd></div></dl><p class=\"d-status\"><span>Status</span>The changes are in the prototype. Retesting hasn’t yet confirmed how well they work.</p>\n<figure class=\"\"><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\" tabindex=\"-1\"><img alt=\"After: Processing with a progress ring and ticks on completed steps\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/lunora/m-processing-after.webp?v=50e11b4b\" srcset=\"../assets/cases/lunora/m-processing-after-800.webp?v=50e11b4b 800w, ../assets/cases/lunora/m-processing-after-1200.webp?v=50e11b4b 1200w, ../assets/cases/lunora/m-processing-after.webp?v=50e11b4b 1680w\" width=\"1680\"/><img alt=\"Before: Processing as text only, no progress\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/lunora/m-processing-before.webp?v=a5406e07\" srcset=\"../assets/cases/lunora/m-processing-before-800.webp?v=a5406e07 800w, ../assets/cases/lunora/m-processing-before-1200.webp?v=a5406e07 1200w, ../assets/cases/lunora/m-processing-before.webp?v=a5406e07 1680w\" width=\"1680\"/><span class=\"ba-tag l\">Before testing</span><span class=\"ba-tag r\">After testing</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before testing: text with no progress</span><span class=\"cap-l\">After testing: a ring and steps with ticks</span></figcaption></figure>\n</div><div class=\"d2\" id=\"lu-d2\">\n<span class=\"label\">Decision 02</span>\n<h3>Timeout isn’t Failed</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>During a timeout, people don’t know whether the money was charged and aren’t sure whether to repeat the payment. If the timeout is shown as an error, they may pay twice.</dd></div><div><dt>What I did</dt><dd>Two different states. Failed – a no-blame message and two actions: Retry or Change payment method. Timeout – a neutral “We’re still processing the payment”.</dd></div><div><dt>Result</dt><dd>The interface tells a timeout apart from a failure: a timeout says the payment is still being processed and doesn’t offer to pay again.</dd></div></dl><p class=\"d-status\"><span>Status</span>A shared pattern in the UI kit with the same CTA logic.</p>\n<figure class=\"\"><img alt=\"Processing, payment error, payment still processing\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/lunora/m-states.webp?v=75c7cc9a\" srcset=\"../assets/cases/lunora/m-states-800.webp?v=75c7cc9a 800w, ../assets/cases/lunora/m-states-1200.webp?v=75c7cc9a 1200w, ../assets/cases/lunora/m-states.webp?v=75c7cc9a 1680w\" width=\"1680\"/><figcaption>Processing · Failed · Timeout</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 03</span>\n<h3>A next step in every state</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>When a payment fails, people don’t see a clear next step and don’t know when the subscription will be active again.</dd></div><div><dt>What I did</dt><dd>Subscription details show the status, amount, next payment date and method. After success – a short confirmation and a return to Active with the new date.</dd></div><div><dt>Result</dt><dd>After any payment outcome the screen shows whether the subscription is active and when the next payment is due.</dd></div></dl><p class=\"d-status\"><span>Status</span>In the prototype with Smart Animate.</p>\n<figure class=\"\"><img alt=\"Subscription details with an error, payment confirmed, subscription active\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/lunora/m-next-step.webp?v=62a66a39\" srcset=\"../assets/cases/lunora/m-next-step-800.webp?v=62a66a39 800w, ../assets/cases/lunora/m-next-step-1200.webp?v=62a66a39 1200w, ../assets/cases/lunora/m-next-step.webp?v=62a66a39 1680w\" width=\"1680\"/><figcaption>Failed in details · Payment confirmed · Active</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 04</span>\n<h3>Onboarding and wallets without pressure</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>Finance apps often add pressure, and 4 of 9 respondents name stress as the hardest part of managing money.</dd></div><div><dt>What I did</dt><dd>Onboarding asks what the person wants to track, the notification request explains the benefit, and a wallet can be connected or skipped.</dd></div><div><dt>Result</dt><dd>People choose what to connect and when, with no mandatory steps.</dd></div></dl><p class=\"d-status\"><span>Status</span>In the prototype.</p>\n<figure class=\"\"><img alt=\"Welcome, choosing what to track, notification permission\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/lunora/m-onboarding.webp?v=8eb1a293\" srcset=\"../assets/cases/lunora/m-onboarding-800.webp?v=8eb1a293 800w, ../assets/cases/lunora/m-onboarding-1200.webp?v=8eb1a293 1200w, ../assets/cases/lunora/m-onboarding.webp?v=8eb1a293 1680w\" width=\"1680\"/><figcaption>Welcome · what to track · notification permission</figcaption></figure>\n</div>"
+   },
+   {
+    "id": "lu-trade",
+    "label": "Trade-offs",
+    "html": "<div class=\"txt\"><p>In finance there are often two right answers. Here is what I was choosing between and what won.</p></div><table class=\"mtable\"><thead><tr><th>Between</th><th>What I chose</th><th>Where</th></tr></thead><tbody><tr><td>Speed and safety</td><td>Intentional friction where a mistake is costly: background actions are blocked during processing</td><td>Processing</td></tr><tr><td>Clarity and cognitive load</td><td>Information is revealed progressively</td><td>Subscription details, onboarding</td></tr><tr><td>Automation and control</td><td>Critical actions stay explicit and visible</td><td>Retry, Change payment method</td></tr><tr><td>Detail and a quick finish</td><td>A minimal success state to close the scenario quickly</td><td>Success</td></tr></tbody></table><div class=\"d2\"><h3>AI is a helper, not the source of truth</h3><div class=\"txt\"><p>AI is meant as a contextual helper: a short explanation of the current situation and the available actions in a bottom sheet. It doesn’t decide on its own whether a charge went through: statuses have to come from reliable payment infrastructure, and the concept has no such integration.</p></div></div><div class=\"d2\"><h3>Progress indicators</h3><div class=\"txt\"><p>In Lunora I separated two kinds of processes: the initial product setup and the processing of financial transactions.</p></div><dl class=\"d2-dl\"><div><dt>Wallet setup – determinate progress</dt><dd>The Setting things up screen uses a 0–100% indicator, which in the prototype shows the expected interface behaviour during setup. In the real product this indicator has to be tied to the actual completion of the steps. If the backend can’t provide reliable progress data, an indicator without percentages is planned.</dd></div><div><dt>Payment processing – indeterminate progress</dt><dd>While a payment is being processed, the duration depends on external payment systems. A percentage indicator could therefore create a false expectation of when it will finish. For this scenario I chose a status interface that explains the current step, without artificial percentages.</dd></div></dl><div class=\"txt\"><p>The principle: a progress indicator has to show reliable information, not create an illusion of control.</p></div></div><div class=\"txt\"><p>Accessibility is built into the system: high contrast in the dark UI, a clear type hierarchy, large tap targets and short “what happened → what to do” messages. There haven’t been tests with assistive technologies yet – next come a WCAG review and screen reader flows.</p></div>"
+   },
+   {
+    "id": "lu-metrics",
+    "label": "Metrics",
+    "html": "<h2>What to measure next</h2><div class=\"txt\"><p>The product isn’t launched – these are hypotheses I would check in usability testing of the prototype.</p></div><table class=\"mtable\"><thead><tr><th>Metric</th><th>What it shows</th></tr></thead><tbody><tr><td>Payment recovery rate</td><td>Share of successful payments after an error</td></tr><tr><td>Time to resolve</td><td>Time from the problem appearing to it being resolved</td></tr><tr><td>Duplicate attempts</td><td>How often people retry before the result is confirmed</td></tr></tbody></table><div class=\"txt\"><p>The scenarios to test: a failed payment, a timeout and a change of payment method.</p></div>"
+   },
+   {
+    "id": "lu-proto",
+    "label": "Prototype",
+    "html": "<figure class=\"okp lup\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: Skip, Get started, Continue with Apple, Continue, Connect a wallet, Digital wallet, PayPal, Connect with PayPal. The back arrow works on the inner screens.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-lup=\"\"><div class=\"okp-side\"><p class=\"okp-k\">Prototype</p><p class=\"okp-t\">Onboarding and connecting a wallet</p><p class=\"okp-l\">Screens and animations from the Figma prototype: the intro with a stack of cards, sign-up, the first wallet and the setup progress. It plays on its own; switch to “Try it yourself” to click through it.</p><ol class=\"okp-steps\"><li data-s=\"splash\">Splash</li><li data-s=\"intro\">Intro: three steps</li><li data-s=\"signup\">Sign-up and preferences</li><li data-s=\"wempty\">First wallet</li><li data-s=\"addw\">Wallet type</li><li data-s=\"prov\">PayPal</li><li data-s=\"proc\">Setting things up</li></ol><div class=\"okp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"okp-h\" data-hint=\"\"></p></div><div aria-label=\"Lunora prototype: splash, intro with a stack of cards, sign-up, preferences, connecting the first wallet through PayPal, setup progress\" class=\"phone okp-dev\" data-phone=\"\" role=\"group\"><div class=\"scr\"><div class=\"stage\" data-stage=\"\"></div></div></div></figure><script defer=\"\" src=\"../assets/js/lu-proto.js?v=20261108d\"></script>"
+   },
+   {
+    "id": "lu-outro",
+    "label": "Outcome",
+    "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>The survey showed interest in one place for finances, but also caution about AI – so the bet is on transparent statuses, and AI stayed an assistant concept.</p></li><li><span class=\"n\">02</span><p>Deliberately out of scope: bank integrations, legal scenarios, monetisation and ML implementation.</p></li><li><span class=\"n\">03</span><p>Next – test the new Processing and Timeout with people (neither has been retested yet) and measure payment recovery rate and drop-off during retry.</p></li></ol>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "Payment states – processing, error, timeout – most often leave people without an answer about their money."
+   ],
+   [
+    "What I did",
+    "The full cycle on my own project: a survey, desk research, scenarios, states, a UI kit and four usability tests of the prototype."
+   ],
+   [
+    "Result",
+    "Processing now shows which step the payment is on. Timeout got its own state, separate from Failed. The first change came from usability tests; neither is retested yet."
+   ]
+  ],
+  "short_id": "lunora-short",
+  "meta_has_type": true
+ },
+ "open-kharkiv": {
+  "key": "ok",
+  "lead": "A redesign of Kharkiv’s city app: the new branding, new services and accessibility.",
+  "meta": [
+   [
+    "Role",
+    "UX/UI Designer"
+   ],
+   [
+    "Team",
+    "2 designers"
+   ],
+   [
+    "Platform",
+    "iOS · Android"
+   ],
+   [
+    "Duration",
+    "10 months, MVP shipped in 1.5"
+   ],
+   [
+    "Status",
+    "Live"
+   ],
+   [
+    "Type",
+    "Team of 2 · 2025–2026"
+   ]
+  ],
+  "nums": [
+   [
+    "1.5<i>months</i>",
+    "to the first MVP in the new design going live"
+   ],
+   [
+    "160%",
+    "maximum text size"
+   ],
+   [
+    "4",
+    "colour modes on one token set"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "op-task",
+    "label": "Context",
+    "html": "<h2>The app already existed, but the design and the branding had aged, and new services had no place to go.</h2><div class=\"txt\"><p>So it was a redesign, not a facelift: a new system, a new home screen, sign-in and transport, plus services the app never had. We worked on the app for 10 months; the first MVP in the new design went live in a month and a half.</p><p>Constraints: releases alongside development, no research with people, and text size in the accessibility modes is calculated by developers with a formula.</p></div><figure><img alt=\"The old version: home with a card, a card reissue status, choosing a sign-in method\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-old.webp\" srcset=\"../assets/cases/open-kharkiv/ok-old-800.webp 800w, ../assets/cases/open-kharkiv/ok-old-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-old.webp 1680w\" width=\"1680\"/><figcaption>The old version: a home of identical tiles · “call the hotline” with nothing to do in the app · sign-in opens with a paragraph about BankID</figcaption></figure>"
+   },
+   {
+    "id": "op-role",
+    "label": "Role",
+    "html": "<h2>My role</h2><div class=\"txt\"><p>We ran flows in parallel and reviewed each other’s work; the brand book, icons and animations are not mine. Fully mine: the UI kit and styles, accessibility, sign-in, the Invincibility map, and the redesign of news, surveys and the card application. We took the first versions of maps and transport through together.</p></div><figure><img alt=\"Module map: home, information, city and transport, services, system, accessibility\" class=\"gl\" decoding=\"async\" height=\"1872\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/d-modules-en.webp?v=004bcc74\" srcset=\"../assets/cases/open-kharkiv/d-modules-en-800.webp?v=004bcc74 800w, ../assets/cases/open-kharkiv/d-modules-en-1200.webp?v=004bcc74 1200w, ../assets/cases/open-kharkiv/d-modules-en-1600.webp?v=004bcc74 1600w, ../assets/cases/open-kharkiv/d-modules-en.webp?v=004bcc74 3360w\" width=\"3360\"/></figure>"
+   },
+   {
+    "id": "op-changes",
+    "label": "Changes",
+    "html": "<h2>What changed</h2><table class=\"mtable\"><thead><tr><th>Area</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Home</td><td>The same tiles for everyone</td><td>Adapts to the person: signed out, no card, with a card</td></tr><tr><td>Card statuses</td><td>Text on a banner, “call the hotline”</td><td>A reason and an action: “Fix the application”, “Contact support”</td></tr><tr><td>Sign-in</td><td>A paragraph about BankID, other methods as rows</td><td>Methods grouped, 17 new states – errors, returning sign-in, code reset</td></tr><tr><td>Transport</td><td>A map with route numbers and one shared list of routes, no metro</td><td>A map, stop routes with timetables, metro with lines</td></tr><tr><td>News and events</td><td>Each filter on its own screen</td><td>All filters on one screen</td></tr><tr><td>Accessibility</td><td>None</td><td>Text at 100, 130 and 160%, four colour modes</td></tr><tr><td>New services</td><td>–</td><td>“My deputy”, “For Defenders”, the Invincibility map, a notification centre</td></tr></tbody></table>"
+   },
+   {
+    "id": "op-a11y",
+    "label": "Accessibility",
+    "html": "<h2>Accessibility and system</h2><div class=\"txt\"><p>Accessibility is part of the system, not a feature at the end: high contrast, greyscale and text at 100, 130 and 160%, with cards growing with the text. Underneath are 48 semantic tokens in four modes, so a theme or contrast mode is a mode switch, not a new set of mockups. Buttons are 48 px: the client asked for narrower ones and accepted 48 after I argued with the standards.</p></div><figure class=\"\"><img alt=\"Home in light theme, high contrast and with 160% text\" class=\"gl\" decoding=\"async\" height=\"1400\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/m-text-size.webp?v=9d9ba54b\" srcset=\"../assets/cases/open-kharkiv/m-text-size-800.webp?v=9d9ba54b 800w, ../assets/cases/open-kharkiv/m-text-size-1200.webp?v=9d9ba54b 1200w, ../assets/cases/open-kharkiv/m-text-size-1600.webp?v=9d9ba54b 1600w, ../assets/cases/open-kharkiv/m-text-size.webp?v=9d9ba54b 2240w\" width=\"2240\"/><figcaption><span>Light theme · high contrast · high contrast with 160% text</span></figcaption></figure><figure class=\"\"><img alt=\"Home in Dark, High contrast and Dark high contrast modes\" class=\"gl\" decoding=\"async\" height=\"1400\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/m-themes.webp?v=b2ad13b5\" srcset=\"../assets/cases/open-kharkiv/m-themes-800.webp?v=b2ad13b5 800w, ../assets/cases/open-kharkiv/m-themes-1200.webp?v=b2ad13b5 1200w, ../assets/cases/open-kharkiv/m-themes-1600.webp?v=b2ad13b5 1600w, ../assets/cases/open-kharkiv/m-themes.webp?v=b2ad13b5 2240w\" width=\"2240\"/><figcaption><span>Home: Dark · High contrast · Dark high contrast</span></figcaption></figure>"
+   },
+   {
+    "id": "op-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\">\n<span class=\"label\">Decision 01</span>\n<h3>The home screen adapts to the person</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>People open the app signed out, without a Kharkiv resident card, with a card, or with an application under review or rejected. The old home showed the same tiles to everyone.</dd></div><div><dt>What I did</dt><dd>Home changes with the state: news and “Sign in with ID.GOV.UA”, news for people without a card, the X-card and quick actions for people with one.</dd></div><div><dt>Result</dt><dd>Everyone sees their own next step instead of the same set of tiles.</dd></div></dl>\n<figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\"><img alt=\"After: home signed out, without a card and with a card\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-after-home.webp\" srcset=\"../assets/cases/open-kharkiv/ok-after-home-800.webp 800w, ../assets/cases/open-kharkiv/ok-after-home-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-after-home.webp 1680w\" width=\"1680\"/><img alt=\"Before: home signed out, without a card and with a card\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-before-home.webp\" srcset=\"../assets/cases/open-kharkiv/ok-before-home-800.webp 800w, ../assets/cases/open-kharkiv/ok-before-home-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-before-home.webp 1680w\" width=\"1680\"/><span class=\"ba-tag l\">Before</span><span class=\"ba-tag r\">After</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before: “Sign in” · no card · a grey card and tiles</span><span class=\"cap-l\">After: news and sign-in · no card · X-card and quick actions</span></figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 02</span>\n<h3>A card status always has a next step</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>In the old version a status was text on a banner. A blocked card said “call the hotline”, and there was nothing else to do in the app.</dd></div><div><dt>What I did</dt><dd>A screen for each status: what happened and what to do. Application rejected – “Fix the application”; card blocked – “Contact support”. A placeholder for the card while the application is under review.</dd></div><div><dt>Result</dt><dd>The rejection and block screens carry the next action – right there, with no extra steps.</dd></div></dl>\n<figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\"><img alt=\"After: application under review, card blocked, application rejected\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-after-status.webp\" srcset=\"../assets/cases/open-kharkiv/ok-after-status-800.webp 800w, ../assets/cases/open-kharkiv/ok-after-status-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-after-status.webp 1680w\" width=\"1680\"/><img alt=\"Before: application under review, card blocked, application failed the check\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-before-status.webp\" srcset=\"../assets/cases/open-kharkiv/ok-before-status-800.webp 800w, ../assets/cases/open-kharkiv/ok-before-status-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-before-status.webp 1680w\" width=\"1680\"/><span class=\"ba-tag l\">Before</span><span class=\"ba-tag r\">After</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before: status as banner text, the hotline as the only way out</span><span class=\"cap-l\">After: a reason and an action button on every status</span></figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 03</span>\n<h3>Sign-in: the same methods, a clearer choice and every state</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>The old sign-in opened with a paragraph about BankID, with the other methods as identical rows below.</dd></div><div><dt>What I did</dt><dd>Sign-in through ID.GOV.UA with grouped methods: e-signature (file, token, cloud storage), Bank ID NBU, Diia.Signature, Diia.OAuth. A “Me” or “My child” choice, date of birth, secure sign-in with a code and biometrics.</dd></div><div><dt>Result</dt><dd>17 new states that weren’t there before: expired code, too many attempts, no internet, sign-in cancelled, passport not found, session ended and more.</dd></div></dl>\n<figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\"><img alt=\"After: sign-in with ID.GOV.UA, who will use the app, child’s date of birth\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-after-auth.webp\" srcset=\"../assets/cases/open-kharkiv/ok-after-auth-800.webp 800w, ../assets/cases/open-kharkiv/ok-after-auth-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-after-auth.webp 1680w\" width=\"1680\"/><img alt=\"Before: choosing a sign-in method with BankID, who will use the app, child’s date of birth\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-before-auth.webp\" srcset=\"../assets/cases/open-kharkiv/ok-before-auth-800.webp 800w, ../assets/cases/open-kharkiv/ok-before-auth-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-before-auth.webp 1680w\" width=\"1680\"/><span class=\"ba-tag l\">Before</span><span class=\"ba-tag r\">After</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before: a paragraph about BankID, other methods as a list</span><span class=\"cap-l\">After: methods grouped, a “Me / My child” choice</span></figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 04</span>\n<h3>Transport and metro</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>Names and CTAs were unclear, search and timetables needed rework, and end stations had no scenarios of their own, and the app had no metro at all.</dd></div><div><dt>What I did</dt><dd>New names and CTAs, search, timetable structure, end-station scenarios, a new metro section with lines, timetables and exits, a limit on saved routes. Separate states: air-raid alert on the map, offline, location off.</dd></div><div><dt>Result</dt><dd>The metro shows directions, weekday and weekend timetables and open exits; the map shows accessible transport.</dd></div></dl><p class=\"d-status\"><span>Status</span>The flows were approved by the client. The timetable was reworked several times at their request; no testing with people.</p>\n<figure><div class=\"ba\" style=\"--p:50%;aspect-ratio:1680/1050\"><img alt=\"After: city transport map, routes at a stop, a metro route on the map\" class=\"ba-a\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 354px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-after-transport.webp?v=20261108\" srcset=\"../assets/cases/open-kharkiv/ok-after-transport-800.webp?v=20261108 800w, ../assets/cases/open-kharkiv/ok-after-transport-1200.webp?v=20261108 1200w, ../assets/cases/open-kharkiv/ok-after-transport.webp?v=20261108 1680w\" width=\"1680\"/><img alt=\"Before: city transport map, the list of routes, a metro route on the map\" class=\"ba-b\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 354px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/ok-before-transport.webp\" srcset=\"../assets/cases/open-kharkiv/ok-before-transport-800.webp 800w, ../assets/cases/open-kharkiv/ok-before-transport-1200.webp 1200w, ../assets/cases/open-kharkiv/ok-before-transport.webp 1680w\" width=\"1680\"/><span class=\"ba-tag l\">Before</span><span class=\"ba-tag r\">After</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before: map, list of routes, a metro route</span><span class=\"cap-l\">After: map, routes at a stop, the new metro</span></figcaption></figure><figure class=\"okp\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: home tiles, search, routes, Back. Long screens scroll.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-okp=\"\"><div class=\"okp-side\"><p class=\"okp-k\">Prototype</p><p class=\"okp-t\">Transport map, route search and news</p><p class=\"okp-l\">Screens from the final design. The prototype plays on its own; switch to “Try it yourself” to click through it.</p><ol class=\"okp-steps\"><li data-s=\"home\">Home</li><li data-s=\"map\">Transport map</li><li data-s=\"search\">Stop search</li><li data-s=\"routes\">Routes at the stop</li><li data-s=\"sheet\">Route details</li><li data-s=\"routemap\">Route on the map</li><li data-s=\"news\">News and events</li></ol><div class=\"okp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"okp-h\" data-hint=\"\"></p></div><div aria-label=\"Open Kharkiv prototype: home, transport map with a search for the stop “324 Shevchenka St”, routes at the stop, trolleybus No. 12 details, the route on the map, news and events\" class=\"phone okp-dev\" data-phone=\"\" role=\"group\"><div class=\"scr\"><div class=\"stage\" data-stage=\"\"></div></div></div></figure><script defer=\"\" src=\"../assets/js/ok-proto.js?v=20261108e\"></script>\n</div>"
+   },
+   {
+    "id": "op-new",
+    "label": "New",
+    "html": "<h2>New, not there before</h2><div class=\"txt\"><p>The old version had none of these services. The biggest of mine are requests to a deputy and the “For Defenders” booking.</p></div><div class=\"d2\">\n<h3>“My deputy”: requests with clear statuses</h3>\n<div class=\"txt\"><p>People sent a request and didn’t know what was happening with it or where to find replies. Now there are statuses, a reason if a request isn’t reviewed, and the whole reply history in the request card, with documents and a rating.</p></div>\n<figure><img alt=\"The path of a request and its statuses\" class=\"gl\" decoding=\"async\" height=\"519\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/d-request.webp\" srcset=\"../assets/cases/open-kharkiv/d-request-800.webp 800w, ../assets/cases/open-kharkiv/d-request-1200.webp 1200w, ../assets/cases/open-kharkiv/d-request-1600.webp 1600w, ../assets/cases/open-kharkiv/d-request.webp 3360w\" width=\"1560\"/></figure>\n</div><div class=\"d2\">\n<h3>“For Defenders”: booking a visit from the phone</h3>\n<div class=\"txt\"><p>You pick a request category, read the service description, choose a date and a free time slot and fill in the applicant’s details. After booking there’s a ticket with the details, and the booking appears in the list on the service home. Institutions can be found on a map or in a list, filtered by district and type. Separate states: no free time on the date, booking failed, booking cancelled by the institution, missed visit.</p></div>\n<figure><img alt=\"For Defenders: categories, time picker, applicant details\" class=\"gl\" decoding=\"async\" height=\"1040\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/07.webp\" srcset=\"../assets/cases/open-kharkiv/07-800.webp 800w, ../assets/cases/open-kharkiv/07-1200.webp 1200w, ../assets/cases/open-kharkiv/07-1600.webp 1600w, ../assets/cases/open-kharkiv/07.webp 2240w\" width=\"1560\"/><figcaption>“For Defenders” · time picker · applicant details</figcaption></figure>\n</div><div class=\"d2\">\n<h3>Filters on one screen, text you can read</h3>\n<div class=\"txt\"><p>Each event filter used to open as a separate screen. Now all filters are on one screen, and selected ones clear with one tap. Headings 26 px, body 16 px, buttons 48 px.</p></div>\n<figure><img alt=\"Events: list, filters with a date and category picked, nothing found\" class=\"gl\" decoding=\"async\" height=\"1040\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/open-kharkiv/08.webp\" srcset=\"../assets/cases/open-kharkiv/08-800.webp 800w, ../assets/cases/open-kharkiv/08-1200.webp 1200w, ../assets/cases/open-kharkiv/08-1600.webp 1600w, ../assets/cases/open-kharkiv/08.webp 2240w\" width=\"1560\"/><figcaption>Events: list · filters · nothing found</figcaption></figure>\n</div>"
+   },
+   {
+    "id": "op-outro",
+    "label": "Outcome",
+    "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>A city app holds together through shared rules: I turned 33 colours from the approved screens into styles and merged the toasts into one component, and news, transport and requests began to behave the same way.</p></li><li><span class=\"n\">02</span><p>Not everything was accepted: I proposed surveying people about what Home needs and making it lighter, but Home stayed as approved.</p></li><li><span class=\"n\">03</span><p>Without research, approval didn’t answer whether things got easier. Next I’d test transport search, request statuses and the enlarged-text interface with people.</p></li></ol>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "The Kharkiv app already existed, but the design had aged: the branding had changed, and new city services had nowhere to go."
+   ],
+   [
+    "What I did",
+    "Flows run in parallel, the two of us. Fully mine: the UI kit and styles, accessibility, sign-in, the Invincibility Points map, and the redesign of news, surveys and the card application."
+   ],
+   [
+    "Result",
+    "The first MVP in the new design went live in a month and a half, followed by 10 months of work on the app. Four colour modes, text up to 160%. I don’t have usage data."
+   ]
+  ],
+  "short_id": "open-kharkiv-short",
+  "meta_has_type": true
+ },
+ "asvida": {
+  "key": "",
+  "lead": "I designed the website of a civil society organisation: from the audit and structure to the responsive interface, styles, components and handoff to Webflow. The main tasks: present the organisation’s work clearly, help people find the right project and get in touch about cooperation.",
+  "meta": [
+   [
+    "Role",
+    "Product designer · led the design on my own"
+   ],
+   [
+    "Responsibility",
+    "Audit, market analysis, structure, UI, accessibility, styles, components and handoff"
+   ],
+   [
+    "Platforms",
+    "Desktop · Tablet · Mobile"
+   ],
+   [
+    "Period",
+    "August – October 2026"
+   ],
+   [
+    "Type",
+    "Client website · 2026"
+   ]
+  ],
+  "nums": [
+   [
+    "26",
+    "problems found in the audit"
+   ],
+   [
+    "12",
+    "accessibility requirements handed to the build"
+   ],
+   [
+    "21",
+    "colour pairs checked for contrast"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "as-context",
+    "label": "Context",
+    "html": "<h2>The site has to help people understand the organisation and its work</h2><div class=\"txt\"><p>The Open Data Association (ODA) works with open data, anti-corruption projects and training. For a potential partner the site has to answer specific questions: what the organisation does, which projects it runs, who it works with and how to reach it.</p><p>At the start there was a site on Wix, initial mockups of three pages and approved texts. My task was to bring these materials together and take the design all the way to handoff.</p></div>"
+   },
+   {
+    "id": "as-audit",
+    "label": "Audit",
+    "html": "<h2>26 problems – and a clear order of work</h2><div class=\"txt\"><p>I compared the live site, the mockups and the content matrix. I found 26 problems, 6 of which got the highest priority.</p><p>Three things affected the structure and interaction the most:</p><ul><li><b>The navigation didn’t match the content.</b> The header and footer had different sets of items, and some links were duplicated.</li><li><b>16 links had no accessible name.</b> With a screen reader, project and blog cards couldn’t be told apart by name.</li><li><b>The form needed work.</b> The initial mockups lacked the approved consent checkbox and interaction states.</li></ul><p>The audit set the priorities: structure, access to content and the form first, then component consistency and visual details.</p></div><figure><img alt=\"Audit summary\" class=\"gl\" decoding=\"async\" height=\"1768\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/asvida/m-audit-en.webp\" srcset=\"../assets/cases/asvida/m-audit-en-800.webp 800w, ../assets/cases/asvida/m-audit-en-1200.webp 1200w, ../assets/cases/asvida/m-audit-en-1600.webp 1600w, ../assets/cases/asvida/m-audit-en.webp 3360w\" width=\"3360\"/><figcaption><span>Audit summary: problems by priority and what to fix first</span></figcaption></figure>"
+   },
+   {
+    "id": "as-market",
+    "label": "Market",
+    "html": "<h2>What information a potential partner needs to see</h2><div class=\"txt\"><p>Three questions were still open in the content matrix and were holding up approval of the structure: what belongs in the “Resources” section, whether the site needs financial transparency, and how to group the projects. I took them to seven Ukrainian and international organisations working on open data and public oversight, and looked at what each one keeps in its top-level navigation.</p></div><table class=\"mtable atable\"><thead><tr><th>Organisation</th><th>Annual reports</th><th>Finances, donors</th><th>Governing bodies</th><th>Filter categories</th></tr></thead><tbody><tr><td>Transparency International Ukraine</td><td data-l=\"Annual reports\">Yes</td><td data-l=\"Finances, donors\">Yes</td><td data-l=\"Governing bodies\">Yes</td><td data-l=\"Filter categories\">6</td></tr><tr><td>Anti-Corruption Action Centre</td><td data-l=\"Annual reports\">Yes</td><td data-l=\"Finances, donors\">Yes</td><td data-l=\"Governing bodies\">—</td><td data-l=\"Filter categories\">8</td></tr><tr><td>CEDEM</td><td data-l=\"Annual reports\">Yes</td><td data-l=\"Finances, donors\">—</td><td data-l=\"Governing bodies\">Yes</td><td data-l=\"Filter categories\">3</td></tr><tr><td>RISE Ukraine</td><td data-l=\"Annual reports\">—</td><td data-l=\"Finances, donors\">—</td><td data-l=\"Governing bodies\">Yes</td><td data-l=\"Filter categories\">4</td></tr><tr><td>Open Contracting Partnership</td><td data-l=\"Annual reports\">Yes</td><td data-l=\"Finances, donors\">Yes</td><td data-l=\"Governing bodies\">—</td><td data-l=\"Filter categories\">~10 + 7</td></tr><tr><td>Open Data Institute</td><td data-l=\"Annual reports\">Under Key documents</td><td data-l=\"Finances, donors\">—</td><td data-l=\"Governing bodies\">Yes</td><td data-l=\"Filter categories\">4</td></tr><tr><td>Open Knowledge Foundation</td><td data-l=\"Annual reports\">—</td><td data-l=\"Finances, donors\">Yes, Funders</td><td data-l=\"Governing bodies\">Yes</td><td data-l=\"Filter categories\">5</td></tr></tbody></table><div class=\"txt\"><p>Annual reports are in the navigation of five organisations out of seven, finances or a donor list in four, governing bodies in four. Grouping by topic is used in all seven – not one organisation sorts projects by date or by donor, so the principle chosen in the mockup was right.</p><p>The difference showed up in the number of filter categories: three to eight in six of the seven, all fitting on one line. The mockup had thirteen, so the tabs had to be scrolled with arrows.</p><p>From this came what the site should carry: the donor, period and status of a project, reports and documents, a clear path to cooperation. Separately, I suggested adding governing bodies and founding documents to the information about the organisation.</p></div>"
+   },
+   {
+    "id": "as-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\"><span class=\"label num\">01</span><h3>Build the navigation around a clear structure</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>The menu mixed home-page sections with separate pages, and the footer duplicated links.</dd></div><div><dt>Decision</dt><dd>I designed the home page with anchor navigation. The blog, articles, reports and the privacy policy got their own pages. Project details open in a modal.</dd></div><div><dt>What changed</dt><dd>Every type of content has its place and way in. In a project the key information – donor, period, directions and status – comes before the full description.</dd></div></dl><figure><img alt=\"Sitemap\" class=\"gl\" decoding=\"async\" height=\"3002\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/asvida/m-sitemap-en.webp\" srcset=\"../assets/cases/asvida/m-sitemap-en-800.webp 800w, ../assets/cases/asvida/m-sitemap-en-1200.webp 1200w, ../assets/cases/asvida/m-sitemap-en-1600.webp 1600w, ../assets/cases/asvida/m-sitemap-en.webp 3360w\" width=\"3360\"/><figcaption><span>Sitemap: anchor sections, CMS pages, the project modal and external links</span></figcaption></figure></div><div class=\"d2\"><span class=\"label num\">02</span><h3>Separate project navigation from project tags</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>In the materials, six projects had 13 different tags. Using all of them in the filter overloaded the navigation.</dd></div><div><dt>Decision</dt><dd>In the final interface the filter has five tabs, including “All projects”. Detailed attributes stay as tags on the cards.</dd></div><div><dt>Next step</dt><dd>I suggested tying the filter to the organisation’s four strategic directions. That keeps a stable set of categories as the number of projects grows.</dd></div></dl><figure><img alt=\"Projects filter\" class=\"gl\" decoding=\"async\" height=\"1233\" loading=\"lazy\" sizes=\"(max-width:767px) 100vw, (max-width:1279px) 92vw, 1200px\" src=\"../assets/cases/asvida/m-projects3.webp\" srcset=\"../assets/cases/asvida/m-projects3-800.webp 800w, ../assets/cases/asvida/m-projects3-1200.webp 1200w, ../assets/cases/asvida/m-projects3-1600.webp 1600w, ../assets/cases/asvida/m-projects3.webp 2240w\" width=\"2240\"/><figcaption><span>Projects: five filter tabs above the cards, detailed attributes as tags on the card itself</span></figcaption></figure></div><div class=\"d2\"><span class=\"label num\">03</span><h3>Match the call to action to the cooperation scenario</h3><dl class=\"d2-dl\"><div><dt>Problem</dt><dd>The “Support” button could suggest a donation, while the form is meant for cooperation requests.</dd></div><div><dt>Decision</dt><dd>I used “Join” as the way to the form. I added a choice of cooperation type, consent to data processing and clear error messages.</dd></div><div><dt>What changed in the design</dt><dd>The button matches the next step, and the form has defined states for fields, the checkbox and focus. Errors are explained in text next to the field.</dd></div></dl><figure><img alt=\"Cooperation form\" class=\"gl\" decoding=\"async\" height=\"1456\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/asvida/b-contact.webp\" srcset=\"../assets/cases/asvida/b-contact-800.webp 800w, ../assets/cases/asvida/b-contact-1200.webp 1200w, ../assets/cases/asvida/b-contact-1600.webp 1600w, ../assets/cases/asvida/b-contact.webp 2240w\" width=\"2240\"/><figcaption><span>Cooperation form: the cooperation type and consent to personal data processing</span></figcaption></figure></div>"
+   },
+   {
+    "id": "as-pages",
+    "label": "Pages",
+    "html": "<h2>The home page block by block, the blog and an article</h2><div class=\"txt\"><p>The home page is one page with nine anchor sections. Two of them below: the one that sets the paths through the site, and the one the project filter is meant to grow into.</p></div><figure><img alt=\"Hero\" class=\"gl\" decoding=\"async\" height=\"1547\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/asvida/b-hero.webp\" srcset=\"../assets/cases/asvida/b-hero-800.webp 800w, ../assets/cases/asvida/b-hero-1200.webp 1200w, ../assets/cases/asvida/b-hero-1600.webp 1600w, ../assets/cases/asvida/b-hero.webp 2240w\" width=\"2240\"/><figcaption><span>Hero: a headline about open data and two ways on – learn more about the organisation or go to the projects. A running line of topics below</span></figcaption></figure><figure><img alt=\"Directions\" class=\"gl\" decoding=\"async\" height=\"1446\" loading=\"lazy\" sizes=\"(max-width:767px) 100vw, (max-width:1279px) 92vw, 1200px\" src=\"../assets/cases/asvida/b-directions2.webp\" srcset=\"../assets/cases/asvida/b-directions2-800.webp 800w, ../assets/cases/asvida/b-directions2-1200.webp 1200w, ../assets/cases/asvida/b-directions2-1600.webp 1600w, ../assets/cases/asvida/b-directions2.webp 2240w\" width=\"2240\"/><figcaption><span>Directions: four areas of work with topic tags</span></figcaption></figure><div class=\"txt\"><p>The blog and articles are separate CMS pages. The list filters by category; on mobile the filter folds into a dropdown. Every article uses one template: the category in the breadcrumbs, date and reading time, a cover, a callout, sources and “Read also”.</p></div><figure><img alt=\"Blog page on desktop and mobile\" class=\"gl\" decoding=\"async\" height=\"1366\" loading=\"lazy\" sizes=\"(max-width:767px) 100vw, (max-width:1279px) 92vw, 1200px\" src=\"../assets/cases/asvida/m-blog-page2.webp\" srcset=\"../assets/cases/asvida/m-blog-page2-800.webp 800w, ../assets/cases/asvida/m-blog-page2-1200.webp 1200w, ../assets/cases/asvida/m-blog-page2-1600.webp 1600w, ../assets/cases/asvida/m-blog-page2.webp 2240w\" width=\"2240\"/><figcaption><span>Blog: category filter and article cards, Desktop and Mobile</span></figcaption></figure><figure><img alt=\"Article page on desktop and mobile\" class=\"gl\" decoding=\"async\" height=\"1336\" loading=\"lazy\" sizes=\"(max-width:767px) 100vw, (max-width:1279px) 92vw, 1200px\" src=\"../assets/cases/asvida/m-article2.webp\" srcset=\"../assets/cases/asvida/m-article2-800.webp 800w, ../assets/cases/asvida/m-article2-1200.webp 1200w, ../assets/cases/asvida/m-article2-1600.webp 1600w, ../assets/cases/asvida/m-article2.webp 2240w\" width=\"2240\"/><figcaption><span>An article built from the CMS template, Desktop and Mobile</span></figcaption></figure>"
+   },
+   {
+    "id": "as-a11y",
+    "label": "Accessibility",
+    "html": "<h2>From checking contrast to interaction requirements</h2><div class=\"txt\"><p>I checked 21 colour pairs. Based on the results I changed two tokens and added three new ones for captions, errors and field borders.</p></div><ul class=\"ratios\"><li><b>4.67:1</b><span class=\"aa\">AA</span><p>captions on the grey background</p></li><li><b>4.80:1</b><span class=\"aa\">AA</span><p>error text on dark</p></li><li><b>3.12:1</b><span class=\"aa\">AA</span><p>form field border</p></li></ul><div class=\"txt\"><p>Separately I prepared 12 requirements for the build: visible focus, accessible card names, keyboard navigation, motion control and text form messages.</p></div><figure><img alt=\"Colour contrast table\" class=\"gl\" decoding=\"async\" height=\"2442\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/asvida/m-contrast-en.webp\" srcset=\"../assets/cases/asvida/m-contrast-en-800.webp 800w, ../assets/cases/asvida/m-contrast-en-1200.webp 1200w, ../assets/cases/asvida/m-contrast-en-1600.webp 1600w, ../assets/cases/asvida/m-contrast-en.webp 3360w\" width=\"3360\"/><figcaption><span>Contrast of colour pairs from the site’s styles</span></figcaption></figure>"
+   },
+   {
+    "id": "as-system",
+    "label": "System",
+    "html": "<h2>One set of rules for pages and new content</h2><div class=\"txt\"><p>I put together semantic colour variables, 25 text styles, spacing and components with states. I prepared page blocks for Desktop, Tablet and Mobile.</p><p>For the CMS I described the content structure and the links between collections. For the organisation’s team I prepared three instructions for creating images: article covers, project illustrations and editing staff photos.</p><p>This gives a base for developing the site further while keeping a consistent style.</p></div><figure><img alt=\"Home page on desktop and mobile\" class=\"gl\" decoding=\"async\" height=\"1079\" loading=\"lazy\" sizes=\"(max-width:767px) 100vw, (max-width:1279px) 92vw, 1200px\" src=\"../assets/cases/asvida/m-home2.webp\" srcset=\"../assets/cases/asvida/m-home2-800.webp 800w, ../assets/cases/asvida/m-home2-1200.webp 1200w, ../assets/cases/asvida/m-home2-1600.webp 1600w, ../assets/cases/asvida/m-home2.webp 2240w\" width=\"2240\"/><figcaption><span>Home on Desktop and Mobile</span></figcaption></figure>"
+   },
+   {
+    "id": "as-outcome",
+    "label": "Outcome",
+    "html": "<h2>What shipped, and what I never verified</h2><div class=\"txt\"><p>The site runs on opendataassociation.org. The team adds projects, news and reports themselves through the CMS – I built the structure for that into the design.</p><p>The hard part wasn’t drawing pages, it was agreeing on content: what exactly sits on a project card, which statuses it can have, what a person sees when the form doesn’t send. The content was cleared with a lawyer, so some decisions are a compromise between what reads well and what the organisation is allowed to say.</p><p>What I didn’t check: the built scenarios with a keyboard and a screen reader. I measured contrast on the mockups, not on the built site, and I didn’t do the build – so there may be a gap between my requirements and what shipped. That is the first thing I would check if I came back to this project.</p></div>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "A potential partner arrives with specific questions – what the organisation does, which projects it runs, who it works with and how to reach it. At the start there was a Wix site, initial mockups of three pages and approved texts that didn’t line up with each other."
+   ],
+   [
+    "What I did",
+    "Audited the live site, compared it with seven similar organisations, rebuilt the structure, and designed the pages and components for three screen sizes. Checked the contrast myself and handed the build 12 accessibility requirements."
+   ],
+   [
+    "Result",
+    "The site runs on opendataassociation.org. The team adds projects, news and reports themselves through the CMS. I handed over the design, the styles and the spec; I didn’t do the build."
+   ]
+  ],
+  "short_id": "as-short",
+  "meta_has_type": true
+ },
+ "gora": {
+  "key": "gora",
+  "lead": "A website with booking for cabins in the West Virginia woods: home page, cabin catalogue, cabin page and booking.",
+  "meta": [
+   [
+    "Role",
+    "Website designer"
+   ],
+   [
+    "Team",
+    "Design – me, build – in Webflow"
+   ],
+   [
+    "Platform",
+    "Web, Webflow"
+   ],
+   [
+    "Status",
+    "Live at gorastay.com since July 2026"
+   ],
+   [
+    "Type",
+    "Client website · 2026"
+   ]
+  ],
+  "nums": [],
+  "sections": [
+   {
+    "id": "gr-task",
+    "label": "Context",
+    "html": "<div class=\"txt\"><p>The owners are renovating the cabins left by the previous owner and putting up new ones. The site was needed to show the place to investors and start taking the first bookings. The cabins differ: one is for two people, another gets a hot tub or a banya, and the new ones will all be the same. At the start there were no names, photos or texts.</p></div>"
+   },
+   {
+    "id": "gr-brief",
+    "label": "Brief",
+    "html": "<h2>Brief and references</h2><div class=\"txt\"><p>The client shared websites he likes: AutoCamp, Hinter, Our Habitas, Unyoked, Ziedlejas, Slowhop, Lumen, Treehotel. They added up to a list of what mattered to him:</p>\n<ul><li>atmosphere first, information second;</li><li>nature bigger than the interface, one strong visual anchor;</li><li>booking on the first screen, but not pushy;</li><li>the booking button always within reach;</li><li>a wide, full-screen layout.</li></ul>\n<p>The palette came from the renovation moodboard – wall and furniture colours. The client warned right away that he didn’t know how these tones would look on screen.</p></div>"
+   },
+   {
+    "id": "gr-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"txt\"><p>The screens in this case are from the second iteration – a concept that isn’t in production yet. The live version on gorastay.com is simpler, with booking through Lodgify.</p></div><div class=\"d2\">\n<span class=\"label\">Decision 01</span>\n<h3>Booking from the first screen, but quietly</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>The brief asked for booking on the first screen without hard selling, and a booking button always within reach.</dd></div><div><dt>What I did</dt><dd>The first screen is a forest shot with a slim booking bar at the bottom: check-in, check-out, guests, “Check availability”. The cabin page has a “Check availability” button next to its name, and “Book Now” sits in the header of every page.</dd></div><div><dt>Result</dt><dd>Dates can be checked right away without hunting for the booking, while the forest stays the main thing on screen.</dd></div></dl>\n<figure class=\"\"><img alt=\"GORA home page: hero with the booking bar\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-home.webp?v=f37667b8\" srcset=\"../assets/cases/gora/m-home-800.webp?v=f37667b8 800w, ../assets/cases/gora/m-home-1200.webp?v=f37667b8 1200w, ../assets/cases/gora/m-home.webp?v=f37667b8 1680w\" width=\"1680\"/><figcaption><span>Home with the booking bar · mobile booking</span></figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 02</span>\n<h3>A structure for cabins that don’t exist yet</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>The cabins differ in size and extras, some were still being renovated, and there were no names or photos.</dd></div><div><dt>What I did</dt><dd>A catalogue where every cabin is the same block: name, short description, four photos and “More Details”. The cabin page has key facts (guests, bathroom, bedrooms, location), a description, amenities as icons and a gallery. Until names were chosen – numbering House #1…#7, as the client asked.</dd></div><div><dt>Result</dt><dd>A new cabin means a new block in the catalogue and a new page from the same template, without rebuilding the site.</dd></div></dl>\n<figure class=\"\"><img alt=\"Cabin catalogue with a title and a cabin page with name and button\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-cabins.webp?v=e47c0e31\" srcset=\"../assets/cases/gora/m-cabins-800.webp?v=e47c0e31 800w, ../assets/cases/gora/m-cabins-1200.webp?v=e47c0e31 1200w, ../assets/cases/gora/m-cabins.webp?v=e47c0e31 1680w\" width=\"1680\"/><figcaption>Cabin catalogue · cabin page</figcaption></figure>\n</div><div class=\"d2\">\n<span class=\"label\">Decision 03</span>\n<h3>Booking: the summary always in view</h3>\n<dl class=\"d2-dl\"><div><dt>Why</dt><dd>Booking is the main action on the site. People need to see exactly what they are booking and for how much before paying.</dd></div><div><dt>What I did</dt><dd>A separate page with Cabins / House #1 / Booking breadcrumbs and two steps: dates in a two-month calendar and the number of adults and children. On the right, a “Your stay” panel: photo, price per night, dates, guests, total for all nights, “Continue Booking” and “No hidden fees”.</dd></div><div><dt>Result</dt><dd>The first version of the site books through Lodgify, so this flow is still waiting for its integration.</dd></div></dl>\n<figure class=\"\"><img alt=\"GORA booking, step 1: calendar, guests and summary\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-booking.webp?v=f0fd2be7\" srcset=\"../assets/cases/gora/m-booking-800.webp?v=f0fd2be7 800w, ../assets/cases/gora/m-booking-1200.webp?v=f0fd2be7 1200w, ../assets/cases/gora/m-booking.webp?v=f0fd2be7 1680w\" width=\"1680\"/><figcaption>Booking: dates, guests and summary</figcaption></figure>\n</div>"
+   },
+   {
+    "id": "gr-build",
+    "label": "Handoff",
+    "html": "<h2>Handoff to development</h2><div class=\"txt\"><p>Before the Webflow build I prepared the page structure, styles and components so the build would go faster, stay consistent and avoid extra rounds of fixes. The client picked the heading typeface from several options I proposed, and I delivered the logo as vector outlines.</p><p>The work was split into stages: design, a working site for investors, content, integrations. The site was built in Webflow with booking through Lodgify and went live at gorastay.com in July 2026.</p></div>"
+   },
+   {
+    "id": "gr-v2",
+    "label": "Iteration 2",
+    "html": "<h2>Second iteration – concept</h2><div class=\"txt\"><p>The first version is live on gorastay.com. After launch I went back to the designs and finished what was left rough: the rest of the flow, the states and the mobile version. This is a concept – it isn’t in production yet. The screens above already include these changes.</p></div><div class=\"d2\">\n<h3>Booking: three steps and a confirmation</h3>\n<div class=\"txt\"><p>I rebuilt the calendar from components instead of an image: check-in, check-out, range, today, unavailable days. Then come guest details, payment and confirmation. The “Your stay” summary sits on the grid and follows every step.</p></div>\n<figure class=\"\"><img alt=\"GORA booking: guest details, payment, confirmation\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-booking-steps.webp?v=ad48a38b\" srcset=\"../assets/cases/gora/m-booking-steps-800.webp?v=ad48a38b 800w, ../assets/cases/gora/m-booking-steps-1200.webp?v=ad48a38b 1200w, ../assets/cases/gora/m-booking-steps.webp?v=ad48a38b 1680w\" width=\"1680\"/><figcaption>Guest details · payment · confirmation</figcaption></figure>\n</div><div class=\"d2\">\n<h3>States and modals</h3>\n<div class=\"txt\"><p>Picking dates and guests right from the “Stay a while” form, unavailable dates with an explanation and a disabled button, field errors that say what to fix, and a cabin gallery.</p></div>\n<figure class=\"\"><img alt=\"Booking: chosen dates unavailable, a message and a disabled button\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-states.webp?v=ebc0510d\" srcset=\"../assets/cases/gora/m-states-800.webp?v=ebc0510d 800w, ../assets/cases/gora/m-states-1200.webp?v=ebc0510d 1200w, ../assets/cases/gora/m-states.webp?v=ebc0510d 1680w\" width=\"1680\"/><figcaption><span>Unavailable dates · field errors</span></figcaption></figure>\n<figure class=\"\"><img alt=\"Date picker, guest picker and cabin gallery\" class=\"gl\" decoding=\"async\" height=\"403\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/08.webp\" srcset=\"../assets/cases/gora/08-800.webp 800w, ../assets/cases/gora/08-1200.webp 1200w, ../assets/cases/gora/08.webp 1680w\" width=\"1560\"/><figcaption>Dates · guests · gallery</figcaption></figure>\n</div><div class=\"d2\">\n<h3>Mobile booking</h3>\n<div class=\"txt\"><p>The client expects about 90% of bookings from phones, so the whole flow got a mobile version: “Step 1 of 3” progress, with the total and the button pinned to the bottom. For this I built a UI kit – buttons, a calendar day with 8 states, a counter, an input, a step, a summary row, a footer – and added text styles for 14 and 12 px.</p></div>\n<figure class=\"\"><img alt=\"GORA mobile booking: dates, details, payment, confirmation\" class=\"gl\" decoding=\"async\" height=\"1050\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/gora/m-mobile.webp?v=a9e09643\" srcset=\"../assets/cases/gora/m-mobile-800.webp?v=a9e09643 800w, ../assets/cases/gora/m-mobile-1200.webp?v=a9e09643 1200w, ../assets/cases/gora/m-mobile.webp?v=a9e09643 1680w\" width=\"1680\"/><figcaption>Mobile booking: 4 steps</figcaption></figure>\n</div>"
+   },
+   {
+    "id": "gr-outro",
+    "label": "Outcome",
+    "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>There was no content at the start, so the design rests on a structure that can be filled in later: the client adds cabin photos, names and descriptions after launch.</p></li><li><span class=\"n\">02</span><p>The live version differs from the design: the first release is working but simplified, with booking through a third-party service.</p></li><li><span class=\"n\">03</span><p>The second iteration added mobile booking, states and a UI kit. Next – check with guests whether the booking bar in the hero is clear without a separate form.</p></li></ol>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "The client wanted to sell not a night’s stay but a state of mind – and at the start there were no names, photos or texts."
+   ],
+   [
+    "What I did",
+    "Home page, cabin catalogue, cabin page and booking, plus the page structure, styles and components for the Webflow build."
+   ],
+   [
+    "Result",
+    "Live at gorastay.com since July 2026, with booking through Lodgify. A new cabin is a new block and page from the same template."
+   ]
+  ],
+  "short_id": "gora-short",
+  "meta_has_type": true
+ },
+ "nova-poshta": {
+  "key": "np",
+  "lead": "Research that defined what to move into the new business account first, and a hi-fi prototype of two scenarios.",
+  "meta": [
+   [
+    "Role",
+    "Team lead"
+   ],
+   [
+    "Team",
+    "4 designers"
+   ],
+   [
+    "Platform",
+    "Web"
+   ],
+   [
+    "Status",
+    "Research completed"
+   ],
+   [
+    "Type",
+    "Real client · Projector course · 2024"
+   ]
+  ],
+  "nums": [
+   [
+    "6",
+    "in-depth interviews"
+   ],
+   [
+    "29",
+    "hypotheses in the survey"
+   ],
+   [
+    "5",
+    "test participants"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "no-task",
+    "label": "Context",
+    "html": "<h2>The account had two versions: the old one more capable, the new one more modern. There wasn’t enough user knowledge to decide what to move first.</h2><div class=\"txt\"><p>Four weeks of Double Diamond: competitors, interviews, hypotheses and a quantitative survey, then a hi-fi prototype and testing. A project for a real client – Nova Poshta – done within a Projector course, with its own brief and problem. The decisions and the prototype were the team’s joint work.</p></div>"
+   },
+   {
+    "id": "no-role",
+    "label": "Role",
+    "html": "<h2>My role</h2><div class=\"txt\"><p>I led a team of 4 designers and split the work. Mine: in-depth interviews, generating and validating hypotheses, user flows and information architecture, user testing, presenting decisions to the client and the final presentation.</p></div><ul class=\"role-list\"><li>In-depth interviews</li><li>Generating and validating hypotheses</li><li>User flows and information architecture</li><li>User testing</li><li>Presenting decisions to the client</li><li>Final presentation</li></ul>"
+   },
+   {
+    "id": "no-research",
+    "label": "Research",
+    "html": "<h2>What the research showed</h2><div class=\"txt\"><p>An analysis of SAT, UPS and both account versions gave two ideas for the prototype – a dashboard and split payment. 6 interviews surfaced 20+ pain points, and the survey checked which mattered most.</p></div><div class=\"ab-block ins-block\">\n<span class=\"label\">Quantitative survey · 30 people · these hypotheses went into the prototype</span>\n<p class=\"ins-lead\">19 questions and 29 hypotheses: the survey checked the pain points from the interviews so we could decide what to do first.</p>\n<div class=\"ins-grid\">\n<div class=\"ins\"><b style=\"--v: 0.7;\">70%</b><p>Want reminders about uncollected parcels</p><span>→ solution 01: dashboard</span></div>\n<div class=\"ins\"><b style=\"--v: 0.5670000000000001;\">56,7%</b><p>Want to pick a bag or box instead of entering dimensions</p><span>→ solution 03</span></div>\n<div class=\"ins\"><b style=\"--v: 0.467;\">46,7%</b><p>Want to pay off debt in one click</p><span>→ solution 04</span></div>\n<div class=\"ins\"><b style=\"--v: 0.467;\">46,7%</b><p>Want to see a main dashboard on sign-in</p><span>The same number chose drafts – so we checked the dashboard in tests → decision 01</span></div>\n<div class=\"ins\"><b style=\"--v: 0.433;\">43,3%</b><p>Want to split payment between sender and recipient</p><span>→ solution 02</span></div>\n</div>\n</div>"
+   },
+   {
+    "id": "no-decisions",
+    "label": "Decisions",
+    "html": "<div class=\"d2\"><span class=\"label\">Decision 01</span><h3>Dashboard instead of drafts</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>The old version opened on drafts, with parcels, registers, transfers and debts scattered across sections. 70% of respondents want reminders about uncollected parcels, 46.7% want a dashboard.</dd></div><div><dt>What we did</dt><dd>A dashboard as the main page – an idea from UPS: parcels, registers, tracking, transfers and settlements on one screen, with reminders about uncollected parcels on top.</dd></div><div><dt>Result</dt><dd>The account opens on what needs doing, not on a list of drafts.</dd></div></dl><p class=\"d-status\"><span>How we tested</span>The dashboard was checked in the first test scenario with 5 users.</p><figure class=\"\"><div class=\"ba\" style=\"--p:50%\" tabindex=\"-1\"><img alt=\"After: the new home panel with a reminder about uncollected parcels\" class=\"ba-a\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/02.webp\" srcset=\"../assets/cases/nova-poshta/02-800.webp 800w, ../assets/cases/nova-poshta/02-1200.webp 1200w, ../assets/cases/nova-poshta/02.webp 1680w\" width=\"2880\"/><img alt=\"Before: the old account opens on drafts\" class=\"ba-b\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/03.webp\" srcset=\"../assets/cases/nova-poshta/03-800.webp 800w, ../assets/cases/nova-poshta/03-1200.webp 1200w, ../assets/cases/nova-poshta/03.webp 1680w\" width=\"2880\"/><span class=\"ba-tag l\">Old account</span><span class=\"ba-tag r\">Prototype</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Old account: opens on drafts</span><span class=\"cap-l\">Prototype: a home panel with a reminder about uncollected parcels</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 02</span><h3>Payment can be split</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>Businesses need to agree with clients on who pays for delivery, and the account didn’t allow splitting payment. 43.3% of respondents confirmed the need.</dd></div><div><dt>What we did</dt><dd>In the “Payment details” step the payer can be the sender, the recipient, both or a third party – an idea from SAT.</dd></div><div><dt>Result</dt><dd>We added a payment method choice for each payer.</dd></div></dl><p class=\"d-status\"><span>Testing and follow-up</span>Testing the first scenario showed the need to choose cash or card separately for each payer.</p><figure class=\"\"><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\" tabindex=\"-1\"><img alt=\"After: following testing, cash or cashless is chosen for each payer\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/04.webp\" srcset=\"../assets/cases/nova-poshta/04-800.webp 800w, ../assets/cases/nova-poshta/04-1200.webp 1200w, ../assets/cases/nova-poshta/04.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:7.5%;top:42.5%;width:49.5%;height:18%\"></i><img alt=\"Before: the first prototype only let you choose who pays\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/05.webp\" srcset=\"../assets/cases/nova-poshta/05-800.webp 800w, ../assets/cases/nova-poshta/05-1200.webp 1200w, ../assets/cases/nova-poshta/05.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">Before testing</span><span class=\"ba-tag r\">After testing</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before testing: you could only choose who pays</span><span class=\"cap-l\">After testing: cash or cashless for each payer</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 03</span><h3>Bag or box instead of dimensions</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>In interviews people complained about entering dimensions by hand. 56.7% of respondents want to pick a bag or box.</dd></div><div><dt>What we did</dt><dd>Standard sizes and branded bags or boxes to choose from, custom dimensions only when needed.</dd></div><div><dt>Result</dt><dd>We added “Add to register” and “Print” to the parcel-created screen.</dd></div></dl><p class=\"d-status\"><span>Testing and follow-up</span>Testing showed that next actions were missing after a parcel was created.</p><figure class=\"\"><img alt=\"Shipment type: parcel size, bags and boxes\" class=\"gl\" decoding=\"async\" height=\"1840\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/06.webp\" srcset=\"../assets/cases/nova-poshta/06-800.webp 800w, ../assets/cases/nova-poshta/06-1200.webp 1200w, ../assets/cases/nova-poshta/06.webp 1680w\" width=\"2560\"/></figure><figure class=\"\"><div class=\"ba\" style=\"--p:50%;aspect-ratio:1600/1135\" tabindex=\"-1\"><img alt=\"After: following testing, “Add to registry” and “Print” were added\" class=\"ba-a\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/07.webp\" srcset=\"../assets/cases/nova-poshta/07-800.webp 800w, ../assets/cases/nova-poshta/07-1200.webp 1200w, ../assets/cases/nova-poshta/07.webp 1680w\" width=\"1600\"/><i aria-hidden=\"true\" class=\"ba-mark\" style=\"left:22.5%;top:60.5%;width:53.5%;height:9.5%\"></i><img alt=\"Before: after creating a parcel – “Create new” and “Go to drafts”\" class=\"ba-b\" decoding=\"async\" height=\"1135\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/08.webp\" srcset=\"../assets/cases/nova-poshta/08-800.webp 800w, ../assets/cases/nova-poshta/08-1200.webp 1200w, ../assets/cases/nova-poshta/08.webp 1680w\" width=\"1600\"/><span class=\"ba-tag l\">Before testing</span><span class=\"ba-tag r\">After testing</span><span aria-hidden=\"true\" class=\"ba-line\"><i>‹ ›</i></span><input aria-label=\"Compare: before and after\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" value=\"50\"/></div><figcaption><span class=\"cap-l\">Before testing: after creation – “Create new” and “Go to drafts”</span><span class=\"cap-l\">After testing: “Add to registry” and “Print” were added</span></figcaption></figure></div><div class=\"d2\"><span class=\"label\">Decision 04</span><h3>Current debt and one-click payment</h3><dl class=\"d2-dl\"><div><dt>Why</dt><dd>Current debt was only visible on the 1st of the next month, and it couldn’t be paid with VAT in the account. 46.7% of respondents want one-click payment.</dd></div><div><dt>What we did</dt><dd>In “Settlements”, current and overdue debt is shown per waybill, the total is paid with one button, and VAT can be included in the invoice.</dd></div><div><dt>Result</dt><dd>Debt is visible at any time, not once a month.</dd></div></dl><p class=\"d-status\"><span>How we tested</span>The debt payment scenario was checked in user testing.</p><figure class=\"\"><img alt=\"Settlements: current debt, include VAT, pay off debt\" class=\"gl\" decoding=\"async\" height=\"2048\" loading=\"lazy\" sizes=\"(max-width:767px) 342px, (max-width:1279px) 587px, 1120px\" src=\"../assets/cases/nova-poshta/09.webp\" srcset=\"../assets/cases/nova-poshta/09-800.webp 800w, ../assets/cases/nova-poshta/09-1200.webp 1200w, ../assets/cases/nova-poshta/09.webp 1680w\" width=\"2880\"/></figure></div>"
+   },
+   {
+    "id": "no-proto",
+    "label": "Prototype",
+    "html": "<figure class=\"tsp npp\" data-img=\"../cases/nova-poshta/proto/\" data-l-auto=\"Watch it play\" data-l-hint=\"Tap the screen: anywhere on the old cabinet, «Switch to the new version», «Create a shipment», fields, branches and «Continue». Long pages scroll.\" data-l-pause=\"Pause\" data-l-play=\"Play\" data-l-try=\"Try it yourself\" data-lang=\"en\" data-npp=\"\"><div class=\"tsp-head\"><p class=\"tsp-k\">Hi-fi prototype</p><p class=\"tsp-t\">From the old cabinet to paying for a shipment</p><p class=\"tsp-l\">The new business cabinet prototype from Figma: switching from the old version, creating a shipment with branches in Kyiv and Lviv, payment and drafts. It plays on its own; switch to “Try it yourself” to click through it.</p></div><div aria-label=\"Nova Poshta business cabinet prototype: creating and paying for a shipment\" class=\"tsp-dev\" data-dev=\"\" role=\"group\"><div aria-hidden=\"true\" class=\"tsp-bar\"><span class=\"dots\"><i></i><i></i><i></i></span><span class=\"url\" data-url=\"\">business.novaposhta.ua/shipments</span></div><div class=\"tsp-vp\"><div class=\"tsp-stage\" data-stage=\"\"></div></div></div><div class=\"tsp-foot\"><ol class=\"tsp-steps\"><li data-s=\"old\">Switching to the new cabinet</li><li data-s=\"main\">Main page</li><li data-s=\"s1\">Shipment details</li><li data-s=\"s2\">Additional services</li><li data-s=\"s3\">Sender</li><li data-s=\"s4\">Recipient</li><li data-s=\"s5\">Payment details</li><li data-s=\"s6\">Data verification</li><li data-s=\"s7\">Shipment created</li><li data-s=\"pay\">Payment</li><li data-s=\"drafts\">Drafts</li></ol><div class=\"tsp-ctl\"><button aria-pressed=\"false\" data-try=\"\" type=\"button\">Try it yourself</button><button data-pp=\"\" type=\"button\">Pause</button></div><p aria-live=\"polite\" class=\"tsp-h\" data-hint=\"\"></p></div></figure><script defer=\"\" src=\"../assets/js/np-proto.js?v=20261108\"></script>"
+   },
+   {
+    "id": "no-next",
+    "label": "Outcome",
+    "html": "<h2>What we recommended next</h2><div class=\"txt\"><p>The survey confirmed some hypotheses that didn’t make it into the prototype – we presented them separately, along with a list of old-version features worth moving first.</p></div><div class=\"ab-block\">\n<span class=\"label\">Confirmed, but not in the prototype yet</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:66.7\"><b>66.7%</b><span>autofill of recipient details by phone number</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>parcel tracking in the account</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>contacting support by phone</span></li>\n<li style=\"--v:60\"><b>60%</b><span>finding a shipment by the last digits of the waybill</span></li>\n</ul>\n</div><div class=\"ab-block\">\n<span class=\"label\">The most needed features of the old version</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:46.7\"><b>46.7%</b><span>creating a register</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>money transfers</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>reporting</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>settlements</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>ordering packaging</span></li>\n</ul>\n</div>"
+   }
+  ],
+  "in_short": [
+   [
+    "Problem",
+    "The account had two versions, and there wasn’t enough user knowledge to decide what to move into the new one first."
+   ],
+   [
+    "What I did",
+    "I led a team of 4 designers through four weeks of Double Diamond: split the work, ran the in-depth interviews and user tests, presented the results."
+   ],
+   [
+    "Result",
+    "A hi-fi prototype of two scenarios tested with 5 people, and a list of old-version features worth moving first."
+   ]
+  ],
+  "short_id": "nova-poshta-short",
+  "meta_has_type": true
+ }
+}

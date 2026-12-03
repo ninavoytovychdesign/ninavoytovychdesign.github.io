@@ -1,0 +1,744 @@
+{
+"lang": "en",
+"first": "open-kharkiv",
+"order": [
+"open-kharkiv",
+"tripstone",
+"numa",
+"lunora",
+"nova-poshta"
+],
+"cases": [
+{
+"n": "Lunora",
+"t": "Finance app",
+"dom": "FinTech",
+"yr": "2025",
+"fact": "4 usability tests",
+"role": "Personal project",
+"d": [
+"Processing explains what is happening",
+"Timeout is not Failed",
+"A next step in every state"
+],
+"k": "lunora",
+"dev": "phone",
+"finish": "black",
+"c": "#6C58CE",
+"x": 135,
+"y": 135,
+"url": "work/lunora.html",
+"screens": [
+"assets/radar3d/lup-splash.webp?v=4edb6829"
+],
+"flow": [
+{
+"src": "assets/radar3d/lup-splash.webp?v=4edb6829",
+"label": "Splash",
+"tap": null,
+"tr": null
+},
+{
+"src": "assets/radar3d/lup-i1.webp?v=8f103c69",
+"label": "Intro: all your finances",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "assets/radar3d/lup-i2.webp?v=03f7f356",
+"label": "Intro: one overview",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "assets/radar3d/lup-i3.webp?v=da9314ad",
+"label": "Intro: AI that explains",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "assets/radar3d/lup-i4.webp?v=0f6c22c7",
+"label": "Everything in one calm place",
+"tap": [
+196,
+790
+],
+"tr": "lu"
+},
+{
+"src": "assets/radar3d/lup-signup.webp?v=0736d089",
+"label": "Sign up",
+"tap": [
+196,
+376
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-welcome.webp?v=9ca02ad6",
+"label": "Account created",
+"tap": [
+196,
+790
+],
+"tr": "push",
+"vid": {
+"src": "assets/radar3d/lup-gem.mp4",
+"r": [
+31,
+352,
+331,
+269
+],
+"loop": true
+}
+},
+{
+"src": "assets/radar3d/lup-prefs.webp?v=046e348e",
+"label": "What to track",
+"tap": [
+196,
+790
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-wempty.webp?v=0e01ace4",
+"label": "First wallet",
+"tap": null,
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-wfan.webp?v=de0811ac",
+"label": "First wallet",
+"tap": null,
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/lup-wempty.webp?v=0e01ace4",
+"label": "First wallet",
+"tap": [
+196,
+724
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/lup-addw.webp?v=f1021302",
+"label": "Wallet type",
+"tap": [
+196,
+317
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-addwp.webp?v=403d0029",
+"label": "Wallet type",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "assets/radar3d/lup-prov.webp?v=fd7290c2",
+"label": "Choose a provider",
+"tap": [
+196,
+245
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-paypal.webp?v=0e44f774",
+"label": "Connect PayPal",
+"tap": [
+196,
+724
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/lup-proc0.webp?v=d9bcf56c",
+"label": "Setting things up",
+"tap": null,
+"tr": "push",
+"vid": {
+"src": "assets/radar3d/lup-proc.mp4",
+"r": [
+80,
+257,
+235,
+409
+],
+"loop": false
+}
+},
+{
+"src": "assets/radar3d/lup-proc100.webp?v=524d4b06",
+"label": "Setup complete",
+"tap": [
+196,
+790
+],
+"tr": "fade"
+}
+]
+},
+{
+"n": "TripStone",
+"t": "AI travel planner",
+"dom": "Travel",
+"yr": "2026",
+"fact": "UX audit and fixes",
+"role": "UX audit",
+"d": [
+"Explain the budget before unlocking",
+"Keep the table and improve navigation",
+"Make the purchase and the state after it clear"
+],
+"k": "tripstone",
+"dev": "tablet",
+"finish": "space",
+"c": "#D07A44",
+"x": 71,
+"y": -266,
+"url": "work/tripstone.html",
+"screens": [
+"assets/radar3d/tsp-paris.webp?v=99e3cfce"
+],
+"flow": [
+{
+"src": "assets/radar3d/tsp-paris.webp?v=99e3cfce",
+"label": "Paris: a ready trip",
+"tap": [
+32,
+88
+],
+"tr": null
+},
+{
+"src": "assets/radar3d/tsp-sbempty.webp?v=2db40211",
+"label": "New trip in the side panel",
+"tap": [
+300,
+189
+],
+"tr": "side"
+},
+{
+"src": "assets/radar3d/tsp-sbwhere.webp?v=0acd0cbf",
+"label": "Where to",
+"tap": [
+300,
+254
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-sbdates.webp?v=c2d1690d",
+"label": "Dates",
+"tap": [
+374,
+631
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-sbfilled.webp?v=2645ae1c",
+"label": "Create the trip",
+"tap": [
+360,
+588
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-gen1.webp?v=23cabe54",
+"label": "Day 1 is generating",
+"tap": null,
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-locked.webp?v=0e44c80d",
+"label": "Day 1 for free",
+"tap": [
+1345,
+965
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-pay.webp?v=d2dea73f",
+"label": "One-time payment",
+"tap": [
+720,
+729
+],
+"tr": "modal"
+},
+{
+"src": "assets/radar3d/tsp-gen.webp?v=d82bf846",
+"label": "Days 2–7 are generating",
+"tap": [
+1329,
+964
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/tsp-unlocked.webp?v=27616a7b",
+"label": "The full trip",
+"tap": null,
+"tr": "fade"
+}
+],
+"flowW": 1440
+},
+{
+"n": "Open Kharkiv",
+"t": "City app",
+"dom": "CivicTech",
+"yr": "2025–2026",
+"fact": "4 colour modes · text at 160%",
+"role": "Team of 2 designers",
+"d": [
+"Home adapts to the person’s state",
+"A card status always has a next step",
+"Sign-in: a clearer choice and every state"
+],
+"k": "open-kharkiv",
+"dev": "phone",
+"finish": "natural",
+"c": "#1C7154",
+"x": -49,
+"y": 184,
+"url": "work/open-kharkiv.html",
+"screens": [
+"assets/radar3d/okp-home.webp?v=94163a0f"
+],
+"flow": [
+{
+"src": "assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Home",
+"tap": [
+198,
+509
+],
+"tr": null
+},
+{
+"src": "assets/radar3d/okp-map.webp?v=b8e80f1e",
+"label": "Transport map",
+"tap": [
+358,
+656
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/okp-mapz.webp?v=222d3034",
+"label": "Map: zoom in",
+"tap": [
+150,
+188
+],
+"tr": "zoom"
+},
+{
+"src": "assets/radar3d/okp-kb.webp?v=cf83684f",
+"label": "Stop search",
+"tap": null,
+"tr": "kb"
+},
+{
+"src": "assets/radar3d/okp-sugg.webp?v=596221db",
+"label": "Address suggestions",
+"tap": [
+170,
+336
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/okp-routes.webp?v=1ba0b5ea",
+"label": "Routes at the stop",
+"tap": [
+200,
+386
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/okp-sheet.webp?v=fcaa6e85",
+"label": "Route details",
+"tap": [
+196,
+719
+],
+"tr": "sheet"
+},
+{
+"src": "assets/radar3d/okp-routemap.webp?v=9c29da8c",
+"label": "Route on the map",
+"tap": [
+28,
+80
+],
+"tr": "dismiss"
+},
+{
+"src": "assets/radar3d/okp-mapz.webp?v=222d3034",
+"label": "Transport map",
+"tap": [
+28,
+80
+],
+"tr": "pop"
+},
+{
+"src": "assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Home",
+"tap": [
+194,
+430
+],
+"tr": "pop"
+},
+{
+"src": "assets/radar3d/okp-news.webp?v=228e8927",
+"label": "News",
+"tap": [
+250,
+170
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/okp-article.webp?v=0c24f726",
+"label": "News item",
+"tap": [
+28,
+80
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/okp-news.webp?v=228e8927",
+"label": "News",
+"tap": [
+28,
+80
+],
+"tr": "pop"
+},
+{
+"src": "assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Home",
+"tap": [
+70,
+430
+],
+"tr": "pop"
+},
+{
+"src": "assets/radar3d/okp-events.webp?v=3e2e1df2",
+"label": "Events",
+"tap": [
+28,
+80
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Home",
+"tap": null,
+"tr": "pop"
+}
+]
+},
+{
+"n": "Numa",
+"t": "Family health app",
+"dom": "HealthTech",
+"yr": "2026",
+"fact": "11 record types",
+"role": "Personal project",
+"d": [
+"Home shows the day, not a menu",
+"One «+» for 11 record types",
+"The health record can go to a doctor"
+],
+"k": "numa",
+"dev": "android",
+"finish": "porcelain",
+"c": "#B5D640",
+"x": 266,
+"y": -71,
+"url": "work/numa.html",
+"screens": [
+"assets/radar3d/nmp-home.webp?v=0c9b5f53"
+],
+"flow": [
+{
+"src": "assets/radar3d/nmp-home.webp?v=0c9b5f53",
+"label": "Home",
+"tap": [
+349,
+794
+],
+"tr": null
+},
+{
+"src": "assets/radar3d/nmp-add.webp?v=e23d23c8",
+"label": "What to add",
+"tap": [
+104,
+473
+],
+"tr": "sheet"
+},
+{
+"src": "assets/radar3d/nmp-who.webp?v=6734940a",
+"label": "For whom",
+"tap": [
+196,
+218
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/nmp-medb.webp?v=d284b2df",
+"label": "Medication form",
+"tap": [
+196,
+790
+],
+"tr": "push"
+},
+{
+"src": "assets/radar3d/nmp-err.webp?v=b9849b36",
+"label": "Error: empty name",
+"tap": [
+161,
+248
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/nmp-kb0.webp?v=0f2acb8e",
+"label": "Typing the name",
+"tap": null,
+"tr": "kb"
+},
+{
+"src": "assets/radar3d/nmp-kb1.webp?v=b4a0e849",
+"label": "Typing the name",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "assets/radar3d/nmp-kb2.webp?v=e633dd9c",
+"label": "Typing the name",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "assets/radar3d/nmp-kb3.webp?v=0c409510",
+"label": "Typing the name",
+"tap": [
+346,
+767
+],
+"tr": "type"
+},
+{
+"src": "assets/radar3d/nmp-fill.webp?v=f68414f0",
+"label": "Name and twice a day",
+"tap": [
+142,
+411
+],
+"tr": "kbdown"
+},
+{
+"src": "assets/radar3d/nmp-fill2.webp?v=34661227",
+"label": "Name and twice a day",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "assets/radar3d/nmp-fillb.webp?v=0e74fc50",
+"label": "Name and twice a day",
+"tap": [
+196,
+790
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/nmp-done.webp?v=72f15df0",
+"label": "Medication added",
+"tap": null,
+"tr": "push"
+}
+],
+"sheetTop": 249,
+"kbTop": 533,
+"kbClip": 533
+},
+{
+"n": "Nova Poshta",
+"t": "Business account",
+"dom": "Logistics",
+"yr": "2024",
+"fact": "UX research · team lead",
+"role": "Real client · Projector course",
+"d": [
+"Dashboard instead of drafts",
+"Payment can be split",
+"Bag or box instead of dimensions"
+],
+"k": "nova-poshta",
+"dev": "tablet",
+"finish": "silver",
+"c": "#DA291C",
+"x": -74,
+"y": -74,
+"url": "work/nova-poshta.html",
+"screens": [
+"assets/radar3d/npp-enold.webp?v=03d903c7"
+],
+"flow": [
+{
+"src": "assets/radar3d/npp-enold.webp?v=03d903c7",
+"label": "The old cabinet",
+"tap": [
+860,
+560
+],
+"tr": null
+},
+{
+"src": "assets/radar3d/npp-ennewpop.webp?v=59cba584",
+"label": "Switching to the new version",
+"tap": [
+720,
+538
+],
+"tr": "modal"
+},
+{
+"src": "assets/radar3d/npp-enmain.webp?v=1f16876d",
+"label": "The new cabinet",
+"tap": [
+163,
+129
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens1a.webp?v=74d39609",
+"label": "Shipment details",
+"tap": [
+293,
+623
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens1c.webp?v=dc277a01",
+"label": "Shipment details filled in",
+"tap": [
+1098,
+503
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens3k.webp?v=1ce6776b",
+"label": "Branch on the map",
+"tap": [
+200,
+531
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens3kp.webp?v=bf8a78e5",
+"label": "Branch 345",
+"tap": [
+200,
+977
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens4c.webp?v=61dec8cd",
+"label": "Recipient",
+"tap": [
+1173,
+503
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens6b.webp?v=f25ab554",
+"label": "Data verification",
+"tap": [
+1173,
+682
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-ens7.webp?v=246a9e79",
+"label": "Shipment created",
+"tap": [
+720,
+738
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-enp5.webp?v=47bb4d45",
+"label": "Payment",
+"tap": [
+924,
+663
+],
+"tr": "fade"
+},
+{
+"src": "assets/radar3d/npp-enokpop.webp?v=79ea042a",
+"label": "Payment done",
+"tap": null,
+"tr": "modal"
+}
+],
+"flowW": 1440
+}
+],
+"s": {
+"title": "Project map",
+"hint": "Swipe, scroll or ← →",
+"close": "Close",
+"prev": "Previous case",
+"next": "Next case",
+"cases": "Cases",
+"filters": "Filters",
+"dialog": "Project map in 3D",
+"all": "All",
+"open": "Open the case →",
+"read": "Read the case →",
+"back": "← Back",
+"ph": "Screens play on their own · drag to turn",
+"ph1": "Drag to turn",
+"caseWord": "CASE",
+"trigger": "Open in 3D"
+},
+"fallback": "work/index.html",
+"inert": [
+"body > *:not(.r3-root)"
+],
+"src": "assets/js/radar3d.js?v=9358297b"
+}

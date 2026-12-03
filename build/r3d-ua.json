@@ -1,0 +1,744 @@
+{
+"lang": "ua",
+"first": "open-kharkiv",
+"order": [
+"open-kharkiv",
+"tripstone",
+"numa",
+"lunora",
+"nova-poshta"
+],
+"cases": [
+{
+"n": "Lunora",
+"t": "Фінансовий застосунок",
+"dom": "FinTech",
+"yr": "2025",
+"fact": "4 юзабіліті-тести",
+"role": "Пет-проєкт",
+"d": [
+"Processing пояснює, що відбувається",
+"Timeout – це не Failed",
+"Наступний крок на кожному стані"
+],
+"k": "lunora",
+"dev": "phone",
+"finish": "black",
+"c": "#6C58CE",
+"x": 135,
+"y": 135,
+"url": "work/lunora.html",
+"screens": [
+"../assets/radar3d/lup-splash.webp?v=4edb6829"
+],
+"flow": [
+{
+"src": "../assets/radar3d/lup-splash.webp?v=4edb6829",
+"label": "Сплеш",
+"tap": null,
+"tr": null
+},
+{
+"src": "../assets/radar3d/lup-i1.webp?v=8f103c69",
+"label": "Інтро: усі фінанси",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "../assets/radar3d/lup-i2.webp?v=03f7f356",
+"label": "Інтро: один огляд",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "../assets/radar3d/lup-i3.webp?v=da9314ad",
+"label": "Інтро: AI, що пояснює",
+"tap": null,
+"tr": "lu"
+},
+{
+"src": "../assets/radar3d/lup-i4.webp?v=0f6c22c7",
+"label": "Усе в одному спокійному місці",
+"tap": [
+196,
+790
+],
+"tr": "lu"
+},
+{
+"src": "../assets/radar3d/lup-signup.webp?v=0736d089",
+"label": "Реєстрація",
+"tap": [
+196,
+376
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-welcome.webp?v=9ca02ad6",
+"label": "Акаунт створено",
+"tap": [
+196,
+790
+],
+"tr": "push",
+"vid": {
+"src": "../assets/radar3d/lup-gem.mp4",
+"r": [
+31,
+352,
+331,
+269
+],
+"loop": true
+}
+},
+{
+"src": "../assets/radar3d/lup-prefs.webp?v=046e348e",
+"label": "Що відстежувати",
+"tap": [
+196,
+790
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-wempty.webp?v=0e01ace4",
+"label": "Перший гаманець",
+"tap": null,
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-wfan.webp?v=de0811ac",
+"label": "Перший гаманець",
+"tap": null,
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/lup-wempty.webp?v=0e01ace4",
+"label": "Перший гаманець",
+"tap": [
+196,
+724
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/lup-addw.webp?v=f1021302",
+"label": "Тип гаманця",
+"tap": [
+196,
+317
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-addwp.webp?v=403d0029",
+"label": "Тип гаманця",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "../assets/radar3d/lup-prov.webp?v=fd7290c2",
+"label": "Вибір провайдера",
+"tap": [
+196,
+245
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-paypal.webp?v=0e44f774",
+"label": "Підключення PayPal",
+"tap": [
+196,
+724
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/lup-proc0.webp?v=d9bcf56c",
+"label": "Налаштування",
+"tap": null,
+"tr": "push",
+"vid": {
+"src": "../assets/radar3d/lup-proc.mp4",
+"r": [
+80,
+257,
+235,
+409
+],
+"loop": false
+}
+},
+{
+"src": "../assets/radar3d/lup-proc100.webp?v=524d4b06",
+"label": "Налаштування завершено",
+"tap": [
+196,
+790
+],
+"tr": "fade"
+}
+]
+},
+{
+"n": "TripStone",
+"t": "AI-планувальник подорожей",
+"dom": "Travel",
+"yr": "2026",
+"fact": "UX-аудит і правки",
+"role": "UX-аудит",
+"d": [
+"Пояснити бюджет до розблокування",
+"Зберегти таблицю й покращити навігацію",
+"Зробити покупку й стан після неї зрозумілими"
+],
+"k": "tripstone",
+"dev": "tablet",
+"finish": "space",
+"c": "#D07A44",
+"x": 71,
+"y": -266,
+"url": "work/tripstone.html",
+"screens": [
+"../assets/radar3d/tsp-paris.webp?v=99e3cfce"
+],
+"flow": [
+{
+"src": "../assets/radar3d/tsp-paris.webp?v=99e3cfce",
+"label": "Париж: готовий трип",
+"tap": [
+32,
+88
+],
+"tr": null
+},
+{
+"src": "../assets/radar3d/tsp-sbempty.webp?v=2db40211",
+"label": "Новий трип у бічній панелі",
+"tap": [
+300,
+189
+],
+"tr": "side"
+},
+{
+"src": "../assets/radar3d/tsp-sbwhere.webp?v=0acd0cbf",
+"label": "Куди",
+"tap": [
+300,
+254
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-sbdates.webp?v=c2d1690d",
+"label": "Дати",
+"tap": [
+374,
+631
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-sbfilled.webp?v=2645ae1c",
+"label": "Створити трип",
+"tap": [
+360,
+588
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-gen1.webp?v=23cabe54",
+"label": "Генерація дня 1",
+"tap": null,
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-locked.webp?v=0e44c80d",
+"label": "День 1 безкоштовно",
+"tap": [
+1345,
+965
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-pay.webp?v=d2dea73f",
+"label": "Разова оплата",
+"tap": [
+720,
+729
+],
+"tr": "modal"
+},
+{
+"src": "../assets/radar3d/tsp-gen.webp?v=d82bf846",
+"label": "Генерація днів 2–7",
+"tap": [
+1329,
+964
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/tsp-unlocked.webp?v=27616a7b",
+"label": "Увесь трип",
+"tap": null,
+"tr": "fade"
+}
+],
+"flowW": 1440
+},
+{
+"n": "Open Kharkiv",
+"t": "Міський застосунок",
+"dom": "CivicTech",
+"yr": "2025–2026",
+"fact": "4 колірні режими · текст 160%",
+"role": "Команда з 2 дизайнерів",
+"d": [
+"Головна підлаштовується під стан людини",
+"Статус картки завжди має наступний крок",
+"Вхід: зрозуміліший вибір і всі стани"
+],
+"k": "open-kharkiv",
+"dev": "phone",
+"finish": "natural",
+"c": "#1C7154",
+"x": -49,
+"y": 184,
+"url": "work/open-kharkiv.html",
+"screens": [
+"../assets/radar3d/okp-home.webp?v=94163a0f"
+],
+"flow": [
+{
+"src": "../assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Головна",
+"tap": [
+198,
+509
+],
+"tr": null
+},
+{
+"src": "../assets/radar3d/okp-map.webp?v=b8e80f1e",
+"label": "Мапа транспорту",
+"tap": [
+358,
+656
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/okp-mapz.webp?v=222d3034",
+"label": "Мапа: наближення",
+"tap": [
+150,
+188
+],
+"tr": "zoom"
+},
+{
+"src": "../assets/radar3d/okp-kb.webp?v=cf83684f",
+"label": "Пошук зупинки",
+"tap": null,
+"tr": "kb"
+},
+{
+"src": "../assets/radar3d/okp-sugg.webp?v=596221db",
+"label": "Підказки адрес",
+"tap": [
+170,
+336
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/okp-routes.webp?v=1ba0b5ea",
+"label": "Маршрути на зупинці",
+"tap": [
+200,
+386
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/okp-sheet.webp?v=fcaa6e85",
+"label": "Деталі маршруту",
+"tap": [
+196,
+719
+],
+"tr": "sheet"
+},
+{
+"src": "../assets/radar3d/okp-routemap.webp?v=9c29da8c",
+"label": "Маршрут на мапі",
+"tap": [
+28,
+80
+],
+"tr": "dismiss"
+},
+{
+"src": "../assets/radar3d/okp-mapz.webp?v=222d3034",
+"label": "Мапа транспорту",
+"tap": [
+28,
+80
+],
+"tr": "pop"
+},
+{
+"src": "../assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Головна",
+"tap": [
+194,
+430
+],
+"tr": "pop"
+},
+{
+"src": "../assets/radar3d/okp-news.webp?v=228e8927",
+"label": "Новини",
+"tap": [
+250,
+170
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/okp-article.webp?v=0c24f726",
+"label": "Новина",
+"tap": [
+28,
+80
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/okp-news.webp?v=228e8927",
+"label": "Новини",
+"tap": [
+28,
+80
+],
+"tr": "pop"
+},
+{
+"src": "../assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Головна",
+"tap": [
+70,
+430
+],
+"tr": "pop"
+},
+{
+"src": "../assets/radar3d/okp-events.webp?v=3e2e1df2",
+"label": "Події",
+"tap": [
+28,
+80
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/okp-home.webp?v=94163a0f",
+"label": "Головна",
+"tap": null,
+"tr": "pop"
+}
+]
+},
+{
+"n": "Numa",
+"t": "Медкарта родини",
+"dom": "HealthTech",
+"yr": "2026",
+"fact": "11 типів записів",
+"role": "Пет-проєкт",
+"d": [
+"Головна показує день, а не меню",
+"Один «+» для 11 типів записів",
+"Медкарту можна віддати лікарю"
+],
+"k": "numa",
+"dev": "android",
+"finish": "porcelain",
+"c": "#B5D640",
+"x": 266,
+"y": -71,
+"url": "work/numa.html",
+"screens": [
+"../assets/radar3d/nmp-home.webp?v=0c9b5f53"
+],
+"flow": [
+{
+"src": "../assets/radar3d/nmp-home.webp?v=0c9b5f53",
+"label": "Головна",
+"tap": [
+349,
+794
+],
+"tr": null
+},
+{
+"src": "../assets/radar3d/nmp-add.webp?v=e23d23c8",
+"label": "Що додати",
+"tap": [
+104,
+473
+],
+"tr": "sheet"
+},
+{
+"src": "../assets/radar3d/nmp-who.webp?v=6734940a",
+"label": "Для кого",
+"tap": [
+196,
+218
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/nmp-medb.webp?v=d284b2df",
+"label": "Форма ліків",
+"tap": [
+196,
+790
+],
+"tr": "push"
+},
+{
+"src": "../assets/radar3d/nmp-err.webp?v=b9849b36",
+"label": "Помилка: порожня назва",
+"tap": [
+161,
+248
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/nmp-kb0.webp?v=0f2acb8e",
+"label": "Набір назви",
+"tap": null,
+"tr": "kb"
+},
+{
+"src": "../assets/radar3d/nmp-kb1.webp?v=b4a0e849",
+"label": "Набір назви",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "../assets/radar3d/nmp-kb2.webp?v=e633dd9c",
+"label": "Набір назви",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "../assets/radar3d/nmp-kb3.webp?v=0c409510",
+"label": "Набір назви",
+"tap": [
+346,
+767
+],
+"tr": "type"
+},
+{
+"src": "../assets/radar3d/nmp-fill.webp?v=f68414f0",
+"label": "Назва і двічі на день",
+"tap": [
+142,
+411
+],
+"tr": "kbdown"
+},
+{
+"src": "../assets/radar3d/nmp-fill2.webp?v=34661227",
+"label": "Назва і двічі на день",
+"tap": null,
+"tr": "type"
+},
+{
+"src": "../assets/radar3d/nmp-fillb.webp?v=0e74fc50",
+"label": "Назва і двічі на день",
+"tap": [
+196,
+790
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/nmp-done.webp?v=72f15df0",
+"label": "Ліки додано",
+"tap": null,
+"tr": "push"
+}
+],
+"sheetTop": 249,
+"kbTop": 533,
+"kbClip": 533
+},
+{
+"n": "Нова Пошта",
+"t": "Бізнес-кабінет",
+"dom": "Logistics",
+"yr": "2024",
+"fact": "UX-дослідження · тімлідка",
+"role": "Реальний замовник · курс Projector",
+"d": [
+"Головна панель замість чернеток",
+"Оплату можна розділити",
+"Пакет чи коробка замість габаритів"
+],
+"k": "nova-poshta",
+"dev": "tablet",
+"finish": "silver",
+"c": "#DA291C",
+"x": -74,
+"y": -74,
+"url": "work/nova-poshta.html",
+"screens": [
+"../assets/radar3d/npp-uaold.webp?v=d4a429c2"
+],
+"flow": [
+{
+"src": "../assets/radar3d/npp-uaold.webp?v=d4a429c2",
+"label": "Старий кабінет",
+"tap": [
+860,
+560
+],
+"tr": null
+},
+{
+"src": "../assets/radar3d/npp-uanewpop.webp?v=7b005514",
+"label": "Перехід на нову версію",
+"tap": [
+720,
+538
+],
+"tr": "modal"
+},
+{
+"src": "../assets/radar3d/npp-uamain.webp?v=b36b324a",
+"label": "Новий кабінет",
+"tap": [
+163,
+129
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas1a.webp?v=b325dc3f",
+"label": "Деталі посилки",
+"tap": [
+293,
+623
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas1c.webp?v=b71aae95",
+"label": "Деталі посилки заповнені",
+"tap": [
+1098,
+503
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas3k.webp?v=b7cf39b6",
+"label": "Відділення на мапі",
+"tap": [
+200,
+531
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas3kp.webp?v=df4d0e99",
+"label": "Відділення 345",
+"tap": [
+200,
+977
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas4c.webp?v=7c77b58a",
+"label": "Одержувач",
+"tap": [
+1173,
+503
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas6b.webp?v=695faf50",
+"label": "Перевірка даних",
+"tap": [
+1173,
+682
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uas7.webp?v=41989b59",
+"label": "Посилка створена",
+"tap": [
+720,
+738
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uap5.webp?v=a842e4ee",
+"label": "Оплата",
+"tap": [
+924,
+663
+],
+"tr": "fade"
+},
+{
+"src": "../assets/radar3d/npp-uaokpop.webp?v=4d6d9b8a",
+"label": "Оплата здійснена",
+"tap": null,
+"tr": "modal"
+}
+],
+"flowW": 1440
+}
+],
+"s": {
+"title": "Мапа проєктів",
+"hint": "Свайп, колесо або ← →",
+"close": "Закрити",
+"prev": "Попередній кейс",
+"next": "Наступний кейс",
+"cases": "Кейси",
+"filters": "Фільтри",
+"dialog": "Мапа проєктів у 3D",
+"all": "Усі",
+"open": "Відкрити кейс →",
+"read": "Читати кейс →",
+"back": "← Назад",
+"ph": "Екрани гортаються самі · тягни, щоб покрутити",
+"ph1": "Тягни, щоб покрутити",
+"caseWord": "КЕЙС",
+"trigger": "Відкрити в 3D"
+},
+"fallback": "work/index.html",
+"inert": [
+"body > *:not(.r3-root)"
+],
+"src": "../assets/js/radar3d.js?v=9358297b"
+}

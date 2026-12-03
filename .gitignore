@@ -1,0 +1,4 @@
+# Case content under NDA: it stays on the work machine only.
+build/nda.py
+build/.site-email
+__pycache__/
