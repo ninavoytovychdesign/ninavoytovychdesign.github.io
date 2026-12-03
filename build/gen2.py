@@ -131,14 +131,12 @@ def in_short(slug, nums=''):
   rows = cases[slug]['in_short'] if slug in cases else [[k, v] for k, v in zip(('Problem','What I did','Result'), IN_SHORT[slug])]
   items = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
   return f'<dl class="in-short">{items}</dl>' + nums
-# contact address: kept out of this file – set SITE_EMAIL, or put it in build/.site-email
+# Contact address. It is on every page of the built site anyway, so it lives here;
+# SITE_EMAIL or build/.site-email still override it.
 EMAIL = (os.environ.get('SITE_EMAIL', '').strip()
-         or (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.site-email'),
-                  encoding='utf-8').read().strip()
-             if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.site-email'))
-             else ''))
-if not EMAIL:
-  raise SystemExit('no contact address: set SITE_EMAIL or create build/.site-email')
+         or (open(os.path.join(HERE, '.site-email'), encoding='utf-8').read().strip()
+             if os.path.exists(os.path.join(HERE, '.site-email'))
+             else 'nina.voytovych.design@gmail.com'))
 CV = AP + 'assets/cv/Nina_Voytovych_CV_Product_Designer_%s.pdf' % (LANG or 'en').upper()
 
 def lang_href(root, to):
