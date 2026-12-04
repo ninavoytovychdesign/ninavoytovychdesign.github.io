@@ -112,5 +112,11 @@
     "body": "Open data NGO site, from audit to handoff. Live.",
     "order": 5
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/asvida.webp",
+    "width": 1320,
+    "height": 824,
+    "light": true
+  }
 }

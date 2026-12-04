@@ -1,20 +1,34 @@
 {
   "text": {
-    "hero_status": "В Involve.software",
-    "hero_title": "Product Designer",
-    "hero_lead": "Проєктую B2B SaaS і мобільні застосунки для людей –<br class=\"lead-br\"> від структури та сценаріїв до готового інтерфейсу.",
-    "about_statement": "I design the structure, states and text of an interface – ",
-    "about_statement_em": "the things people notice only when they don’t work.",
-    "work_title": "Вибрані роботи",
-    "record_title": "Нова в тайтлі.<br/>Не нова в тому, щоб робити речі.",
-    "focus_title": "У чому я найсильніша",
-    "ui_cv": "Завантажити CV (PDF)",
-    "ui_cvlabel": "Завантажити CV",
-    "ui_cta": "Зв’язатись",
-    "ui_view": "Вигляд радара",
-    "ui_open": "Відкрити мапу",
-    "hero_lead_src": "I design products where the logic gets complicated",
-    "hero_sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    "hero": {
+      "status": "В Involve.software",
+      "title": "Product Designer",
+      "lead_1": "Проєктую B2B SaaS і мобільні застосунки для людей –",
+      "lead_2": "від структури та сценаріїв до готового інтерфейсу.",
+      "lead_src": "I design products where the logic gets complicated",
+      "sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    },
+    "about": {
+      "statement": "I design the structure, states and text of an interface – ",
+      "statement_em": "the things people notice only when they don’t work."
+    },
+    "work": {
+      "title": "Вибрані роботи"
+    },
+    "record": {
+      "title_1": "Нова в тайтлі.",
+      "title_2": "Не нова в тому, щоб робити речі."
+    },
+    "focus": {
+      "title": "У чому я найсильніша"
+    },
+    "ui": {
+      "cta": "Зв’язатись",
+      "cv": "Завантажити CV (PDF)",
+      "cvlabel": "Завантажити CV",
+      "view": "Вигляд радара",
+      "open": "Відкрити мапу"
+    }
   },
   "facts": [
     {

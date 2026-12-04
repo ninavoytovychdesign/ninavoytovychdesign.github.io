@@ -16,5 +16,11 @@
     "body": "Прогноз клювання для рибалок. 12 флоу й 86 екранів, у розробці.",
     "order": 2
   },
-  "has_case": false
+  "has_case": false,
+  "cover": {
+    "src": "/assets/covers/ulovo.webp",
+    "width": 1980,
+    "height": 1236,
+    "light": true
+  }
 }

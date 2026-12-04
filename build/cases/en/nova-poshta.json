@@ -102,5 +102,11 @@
     "body": "UX research of the business account, a team of 4.",
     "order": 6
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/nova-poshta-wide.webp",
+    "width": 2688,
+    "height": 1168,
+    "light": true
+  }
 }

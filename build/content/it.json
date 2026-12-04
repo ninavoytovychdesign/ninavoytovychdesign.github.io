@@ -1,10 +1,15 @@
 {
   "text": {
-    "ui_cv": "Scarica il CV (PDF)",
-    "ui_cvlabel": "Scarica il CV",
-    "ui_cta": "Contattami",
-    "ui_view": "Vista del radar",
-    "ui_open": "Apri la mappa",
-    "hero_lead": "Progetto B2B SaaS e app mobile per le persone –<br class=\"lead-br\"> dalla struttura e dagli scenari all’interfaccia finita."
+    "hero": {
+      "lead_1": "Progetto B2B SaaS e app mobile per le persone –",
+      "lead_2": "dalla struttura e dagli scenari all’interfaccia finita."
+    },
+    "ui": {
+      "cta": "Contattami",
+      "cv": "Scarica il CV (PDF)",
+      "cvlabel": "Scarica il CV",
+      "view": "Vista del radar",
+      "open": "Apri la mappa"
+    }
   }
 }

@@ -107,5 +107,11 @@
     "body": "Медкарта для всієї родини.",
     "order": 1
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/numa.webp",
+    "width": 1980,
+    "height": 1236,
+    "light": true
+  }
 }

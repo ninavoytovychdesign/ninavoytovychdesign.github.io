@@ -1,0 +1,40 @@
+/* Styles for the preview pane only. The pane is a separate document, so it gets the
+   site's own stylesheets plus the few rules below that stand in for the page frame. */
+html, body {
+  background: var(--bg, #F5F5F5);
+  margin: 0;
+}
+.pv {
+  padding: 28px 32px 64px;
+  max-width: 920px;
+}
+.pv-note {
+  font: 400 12px/16px var(--mono, monospace);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--t3, rgba(8, 8, 11, .58));
+  border-bottom: 1px solid var(--line, rgba(40, 40, 70, .085));
+  padding-bottom: 10px;
+  margin-bottom: 26px;
+}
+.pv-empty {
+  font: 400 14px/20px var(--sans, sans-serif);
+  color: var(--t3, rgba(8, 8, 11, .58));
+  font-style: italic;
+}
+.pv h1 { font: 600 44px/48px var(--head, sans-serif); letter-spacing: -.02em; margin: 0 0 14px; }
+.pv h2 { font: 600 28px/34px var(--head, sans-serif); margin: 38px 0 12px; }
+.pv .lead { font: 400 20px/30px var(--sans, sans-serif); color: var(--t1); margin: 0 0 24px; }
+.pv .meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 28px; }
+.pv .meta dt { font: 400 12px/20px var(--mono, monospace); letter-spacing: 1px; text-transform: uppercase; color: var(--t3); }
+.pv .meta dd { margin: 0; font: 400 16px/20px var(--sans, sans-serif); }
+.pv .nums { display: flex; flex-wrap: wrap; gap: 28px; margin: 0 0 30px; }
+.pv .nums b { display: block; font: 500 34px/36px var(--mono, monospace); }
+.pv .nums span { font: 400 13px/18px var(--sans, sans-serif); color: var(--t2); max-width: 190px; display: block; }
+.pv .cover { width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 0 26px; }
+.pv .sec { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 30px; }
+.pv .facts ul { list-style: none; padding: 0; margin: 0 0 14px; }
+.pv .facts li span + span { color: var(--t2); }
+.pv .t-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 12px; }
+.pv .t-name { font-weight: 600; }
+.pv .t-role, .pv .t-src { color: var(--t2); font-size: 14px; }

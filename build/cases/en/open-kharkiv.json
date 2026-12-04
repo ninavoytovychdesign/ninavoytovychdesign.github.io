@@ -111,5 +111,11 @@
     "body": "City app redesign. Four colour modes, text at 160%.",
     "order": 4
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/open-kharkiv.webp",
+    "width": 1980,
+    "height": 1236,
+    "light": true
+  }
 }

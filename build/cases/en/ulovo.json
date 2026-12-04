@@ -16,5 +16,11 @@
     "body": "Bite forecast for anglers. 12 flows, 86 screens.",
     "order": 2
   },
-  "has_case": false
+  "has_case": false,
+  "cover": {
+    "src": "/assets/covers/ulovo.webp",
+    "width": 1980,
+    "height": 1236,
+    "light": true
+  }
 }

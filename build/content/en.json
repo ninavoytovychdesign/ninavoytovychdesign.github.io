@@ -74,21 +74,35 @@
     }
   ],
   "text": {
-    "hero_status": "At Involve.software",
-    "hero_title": "Product Designer",
-    "hero_lead": "I design B2B SaaS and mobile apps for people –<br class=\"lead-br\"> from structure and flows to the finished interface.",
-    "about_statement": "I design the structure, states and text of an interface – ",
-    "about_statement_em": "the things people notice only when they don’t work.",
-    "work_title": "Selected work",
-    "record_title": "New to the title.<br>Not new to building things.",
-    "focus_title": "What I’m strongest at",
-    "ui_cv": "Download CV (PDF)",
-    "ui_cvlabel": "Download CV",
-    "ui_cta": "Get in touch",
-    "ui_view": "Radar view",
-    "ui_open": "Open the map",
-    "hero_lead_src": "I design products where the logic gets complicated",
-    "hero_sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    "hero": {
+      "status": "At Involve.software",
+      "title": "Product Designer",
+      "lead_1": "I design B2B SaaS and mobile apps for people –",
+      "lead_2": "from structure and flows to the finished interface.",
+      "lead_src": "I design products where the logic gets complicated",
+      "sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    },
+    "about": {
+      "statement": "I design the structure, states and text of an interface – ",
+      "statement_em": "the things people notice only when they don’t work."
+    },
+    "work": {
+      "title": "Selected work"
+    },
+    "record": {
+      "title_1": "New to the title.",
+      "title_2": "Not new to building things."
+    },
+    "focus": {
+      "title": "What I’m strongest at"
+    },
+    "ui": {
+      "cta": "Get in touch",
+      "cv": "Download CV (PDF)",
+      "cvlabel": "Download CV",
+      "view": "Radar view",
+      "open": "Open the map"
+    }
   },
   "testimonials": [
     {

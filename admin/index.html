@@ -4,10 +4,190 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Кейси · ninavoytovych.com</title>
+<title>Portfolio CMS · ninavoytovych.com</title>
 <link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* The admin's own chrome is Sveltia's. What follows only touches the parts it
+   documents: every field wrapper carries data-field-type and data-key-path. */
+:root {
+  --nv-accent: #E1E635;
+  --nv-sans: "Inter", system-ui, sans-serif;
+  --nv-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+body { font-family: var(--nv-sans); }
+
+/* Field labels and hints: readable, and clearly apart from the values. */
+[data-key-path] > :is(label, .label, legend) {
+  font-family: var(--nv-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+[data-key-path] :is(.hint, [class*="hint"]) {
+  font-family: var(--nv-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-style: normal;
+}
+
+/* Short values stay on one line; descriptions get room to breathe. */
+[data-field-type="text"] textarea { min-height: 92px; line-height: 1.5; }
+[data-key-path$="desc"] textarea,
+[data-key-path$="body"] textarea,
+[data-key-path$="quote"] textarea,
+[data-key-path$="detail"] textarea { min-height: 120px; }
+[data-field-type="richtext"] { min-height: 260px; }
+
+/* The two numbers of a cover and the two radar coordinates sit side by side. */
+[data-key-path="cover.width"], [data-key-path="cover.height"],
+[data-key-path="node.x"], [data-key-path="node.y"] { display: inline-block; width: calc(50% - 8px); }
+
+/* A read-only field should look read-only, not broken. */
+[data-key-path] :is(input, textarea)[readonly] {
+  background: rgba(40, 40, 70, .04);
+  color: rgba(8, 8, 11, .62);
+  cursor: default;
+}
+
+/* Keep focus visible: the site's accent, not a weaker ring. */
+[data-key-path] :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 1px;
+}
+</style>
 </head>
 <body>
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script src="https://unpkg.com/@sveltia/cms@5.4.0/dist/sveltia-cms.js"></script>
+<script>
+(function () {
+  if (!window.CMS) return;
+
+  // The preview pane is its own document, so it needs the site's stylesheets.
+  CMS.registerPreviewStyle('/assets/css/site.css');
+  CMS.registerPreviewStyle('/assets/css/case-blocks.css');
+  CMS.registerPreviewStyle('/admin/preview.css');
+
+  var h = CMS.React ? CMS.React.createElement : null;
+  if (!h) return;
+
+  // Sveltia may hand over a plain object or an Immutable map; read both the same way.
+  function data(entry) {
+    if (!entry) return {};
+    if (typeof entry.getIn === 'function') {
+      var d = entry.getIn(['data']);
+      return d && typeof d.toJS === 'function' ? d.toJS() : (d || {});
+    }
+    return entry.data || {};
+  }
+  var list = function (v) { return Array.isArray(v) ? v : []; };
+  var note = function (t) { return h('p', { className: 'pv-note' }, t); };
+
+  function ProjectPreview(props) {
+    var d = data(props.entry);
+    var card = d.card || {};
+    var kids = [note('Незбережені зміни · так виглядатиме сторінка кейса')];
+
+    if (d.cover && d.cover.src) {
+      kids.push(h('img', { className: 'cover', src: d.cover.src, alt: '', key: 'cov' }));
+    }
+    kids.push(h('h1', { key: 'h1' }, card.name || 'Без назви'));
+    if (d.lead) kids.push(h('p', { className: 'lead', key: 'lead' }, d.lead));
+
+    if (list(d.meta).length) {
+      kids.push(h('dl', { className: 'meta', key: 'meta' }, list(d.meta).reduce(function (acc, r, i) {
+        acc.push(h('dt', { key: 'dt' + i }, r.label));
+        acc.push(h('dd', { key: 'dd' + i }, r.value));
+        return acc;
+      }, [])));
+    }
+    if (list(d.nums).length) {
+      kids.push(h('div', { className: 'nums', key: 'nums' }, list(d.nums).map(function (n, i) {
+        return h('div', { key: i }, h('b', null, n.value), h('span', null, n.caption));
+      })));
+    }
+    if (list(d.in_short).length) {
+      kids.push(h('h2', { key: 'ish' }, 'Коротко'));
+      kids.push(h('dl', { className: 'meta', key: 'is' }, list(d.in_short).reduce(function (acc, r, i) {
+        acc.push(h('dt', { key: 'dt' + i }, r.label));
+        acc.push(h('dd', { key: 'dd' + i }, r.text));
+        return acc;
+      }, [])));
+    }
+    list(d.sections).forEach(function (s, i) {
+      kids.push(h('div', { className: 'sec', key: 's' + i },
+        h('h2', null, s.label || ''),
+        h('div', { dangerouslySetInnerHTML: { __html: s.html || '' } })));
+    });
+    if (!list(d.sections).length) {
+      kids.push(h('p', { className: 'pv-empty', key: 'no' }, 'Секцій поки немає.'));
+    }
+    return h('div', { className: 'pv case case-body' }, kids);
+  }
+
+  function HomePreview(props) {
+    var d = data(props.entry);
+    var t = d.text || {};
+    var hero = t.hero || {}, about = t.about || {};
+    var kids = [note('Незбережені зміни · так виглядатиме головна')];
+
+    if (hero.status) kids.push(h('p', { className: 'lead', key: 'st' }, hero.status));
+    kids.push(h('h1', { key: 'h1' }, hero.title || ''));
+    kids.push(h('p', { className: 'lead', key: 'ld' },
+      [hero.lead_1, hero.lead_2].filter(Boolean).join(' ')));
+
+    if (about.statement || about.statement_em) {
+      kids.push(h('h2', { key: 'ah' }, 'Про мене'));
+      kids.push(h('p', { className: 'lead', key: 'ab' },
+        (about.statement || '') + ' ' + (about.statement_em || '')));
+    }
+    var groups = {};
+    list(d.facts).forEach(function (f) {
+      (groups[f.group] = groups[f.group] || []).push(f);
+    });
+    var gk = Object.keys(groups);
+    if (gk.length) {
+      kids.push(h('div', { className: 'facts', key: 'fa' }, gk.map(function (g) {
+        return h('ul', { key: g }, groups[g].map(function (f, i) {
+          return h('li', { key: i }, h('span', null, f.left + ' '), h('span', null, f.right));
+        }));
+      })));
+    }
+    if (list(d.record).length) {
+      kids.push(h('h2', { key: 'rh' }, [t.record && t.record.title_1, t.record && t.record.title_2]
+        .filter(Boolean).join(' ')));
+      kids.push(h('div', { className: 'nums', key: 'rc' }, list(d.record).map(function (r, i) {
+        return h('div', { key: i }, h('b', null, r.figure), h('span', null, r.lead));
+      })));
+    }
+    if (list(d.focus).length) {
+      kids.push(h('h2', { key: 'fh' }, (t.focus && t.focus.title) || 'Фокус'));
+      list(d.focus).forEach(function (f, i) {
+        kids.push(h('div', { className: 'sec', key: 'f' + i },
+          h('p', { className: 'lead' }, f.title || ''),
+          h('p', null, f.body || '')));
+      });
+    }
+    if (list(d.testimonials).length) {
+      kids.push(h('h2', { key: 'th' }, 'Відгуки'));
+      list(d.testimonials).forEach(function (r, i) {
+        kids.push(h('figure', { className: 't-card', key: 't' + i },
+          h('figcaption', null,
+            h('span', { className: 't-name' }, r.name || ''), ' ',
+            h('span', { className: 't-role' }, r.role || ''), ' ',
+            h('span', { className: 't-src' }, r.source || '')),
+          h('blockquote', null, h('p', null, r.quote || ''),
+            r.more ? h('p', null, r.more) : null)));
+      });
+    }
+    return h('div', { className: 'pv' }, kids);
+  }
+
+  CMS.registerPreviewTemplate('projects', ProjectPreview);
+  CMS.registerPreviewTemplate('content', HomePreview);
+})();
+</script>
 </body>
 </html>

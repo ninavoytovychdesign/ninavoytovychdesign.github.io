@@ -112,5 +112,11 @@
     "body": "Платіжні стани, чотири юзабіліті-тести.",
     "order": 3
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/lunora.webp",
+    "width": 1980,
+    "height": 1236,
+    "light": true
+  }
 }

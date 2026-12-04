@@ -118,5 +118,11 @@
     "body": "UX-аудит і правки AI-планувальника подорожей.",
     "order": 0
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/tripstone-wide.webp",
+    "width": 2688,
+    "height": 1168,
+    "light": true
+  }
 }

@@ -80,5 +80,11 @@
     "industry": "Hospitality · 2026",
     "desc": "Сайт із бронюванням будиночків у лісах Західної Вірджинії – від головної до букінгу. Працює на gorastay.com."
   },
-  "has_case": true
+  "has_case": true,
+  "cover": {
+    "src": "/assets/covers/gora.webp",
+    "width": 1320,
+    "height": 824,
+    "light": true
+  }
 }

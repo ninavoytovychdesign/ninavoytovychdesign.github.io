@@ -1,5 +1,5 @@
 # Admin for the portfolio site. Opens at ninavoytovych.com/admin/
-# Every save is a commit, and the commit rebuilds the site.
+# Saving writes a commit; the commit starts the build; the build publishes the page.
 backend:
   name: github
   repo: ninavoytovychdesign/ninavoytovychdesign.github.io
@@ -27,6 +27,7 @@ collections:
   - name: projects
     label: "Проєкти"
     label_singular: "проєкт"
+    icon: folder
     folder: build/cases
     extension: json
     format: json
@@ -35,25 +36,15 @@ collections:
     delete: false
     i18n: true
     summary: "{{fields.card.name}}"
-    sortable_fields: [order, slug]
+    thumbnail: cover.src
+    preview_path: "work/{{slug}}.html"
+    sortable_fields:
+      fields: [order, slug]
+      default: { field: order, direction: ascending }
+    media_folder: /assets/cases/{{slug}}
+    public_folder: /assets/cases/{{slug}}
     fields:
-      - name: slug
-        label: "Адреса сторінки"
-        widget: string
-        i18n: duplicate
-        hint: "Частина адреси після /work/. Не змінюй у наявних проєктах."
-      - name: order
-        label: "Порядок на головній"
-        widget: number
-        value_type: int
-        i18n: duplicate
-      - name: has_case
-        label: "Має сторінку кейса"
-        widget: boolean
-        required: false
-        i18n: duplicate
-        hint: "Знято — проєкт лишається карткою без власної сторінки."
-
+      # --- what the card on the home page says
       - name: card
         label: "Картка на головній"
         widget: object
@@ -63,33 +54,33 @@ collections:
           - { name: service, label: "Що робила", widget: string, i18n: true }
           - { name: industry, label: "Галузь і рік", widget: string, i18n: true }
           - { name: desc, label: "Опис", widget: text, i18n: true }
-
-      - name: node
-        label: "Точка на 3D-мапі"
+      - name: cover
+        label: "Обкладинка"
         widget: object
         required: false
-        collapsed: true
-        i18n: true
+        i18n: duplicate
+        summary: "{{fields.src}}"
+        hint: "Горизонтальне зображення. Ширину й висоту постав такі, як у файлі – з них сайт рахує місце під картинку."
         fields:
-          - { name: name, label: "Назва", widget: string, i18n: true }
-          - { name: domain, label: "Напрям", widget: string, i18n: true }
-          - { name: meta, label: "Підпис", widget: string, i18n: true }
-          - { name: body, label: "Текст", widget: text, i18n: true }
-          - { name: x, label: "X", widget: number, i18n: duplicate }
-          - { name: y, label: "Y", widget: number, i18n: duplicate }
-          - { name: order, label: "Порядок", widget: number, value_type: int, required: false, i18n: duplicate }
+          - { name: src, label: "Файл", widget: image, i18n: duplicate, media_folder: /assets/covers, public_folder: /assets/covers }
+          - { name: width, label: "Ширина, px", widget: number, value_type: int, i18n: duplicate }
+          - { name: height, label: "Висота, px", widget: number, value_type: int, i18n: duplicate }
+          - { name: light, label: "Світла обкладинка", widget: boolean, required: false, i18n: duplicate, hint: "Світлий фон під зображенням замість темного." }
 
+      # --- the case page itself
       - name: lead
         label: "Вступ кейса"
         widget: text
         required: false
         i18n: true
+        hint: "Абзац під назвою на сторінці кейса."
       - name: meta
         label: "Шапка кейса"
         label_singular: "рядок"
         widget: list
         required: false
         i18n: true
+        collapsed: true
         summary: "{{fields.label}}: {{fields.value}}"
         fields:
           - { name: label, label: "Підпис", widget: string, i18n: true }
@@ -100,6 +91,7 @@ collections:
         widget: list
         required: false
         i18n: true
+        collapsed: true
         summary: "{{fields.label}}: {{fields.text}}"
         fields:
           - { name: label, label: "Підпис", widget: string, i18n: true }
@@ -110,99 +102,195 @@ collections:
         widget: list
         required: false
         i18n: true
+        collapsed: true
         summary: "{{fields.value}} – {{fields.caption}}"
         fields:
           - { name: value, label: "Число", widget: string, i18n: true }
           - { name: caption, label: "Підпис", widget: string, i18n: true }
       - name: sections
-        label: "Секції"
+        label: "Секції кейса"
         label_singular: "секція"
         widget: list
         required: false
         i18n: true
+        collapsed: true
         summary: "{{fields.label}}"
         fields:
           - { name: label, label: "Назва секції", widget: string, i18n: true }
-          - { name: id, label: "Якір", widget: string, i18n: duplicate }
-          - { name: html, label: "Вміст", widget: richtext, format: html, i18n: true }
+          - name: html
+            label: "Вміст"
+            widget: richtext
+            format: html
+            i18n: true
+            hint: "Текст пишеться як у документі. Складні блоки – таблиці, прототипи, діаграми – лишаються як є."
+          - { name: id, label: "Якір", widget: string, i18n: duplicate, readonly: true }
 
-      - { name: short_id, label: "Якір блоку «Коротко»", widget: string, required: false, i18n: duplicate }
-      - { name: key, label: "Технічний ключ", widget: string, required: false, i18n: duplicate }
+      # --- where and how it shows up
+      - name: order
+        label: "Порядок на головній"
+        widget: number
+        value_type: int
+        i18n: duplicate
+        hint: "Менше число – вище в списку проєктів."
+      - name: has_case
+        label: "Має власну сторінку"
+        widget: boolean
+        required: false
+        i18n: duplicate
+        hint: "Знято – проєкт лишається карткою без сторінки кейса."
+      - name: node
+        label: "Точка на 3D-мапі"
+        widget: object
+        required: false
+        collapsed: true
+        i18n: true
+        summary: "{{fields.name}} · {{fields.domain}}"
+        fields:
+          - { name: name, label: "Назва", widget: string, i18n: true }
+          - { name: domain, label: "Напрям", widget: string, i18n: true }
+          - { name: meta, label: "Підпис", widget: string, i18n: true }
+          - { name: body, label: "Текст", widget: text, i18n: true }
+          - { name: x, label: "X", widget: number, i18n: duplicate }
+          - { name: y, label: "Y", widget: number, i18n: duplicate }
+          - { name: order, label: "Порядок на мапі", widget: number, value_type: int, required: false, i18n: duplicate }
+
+      # --- technical, rarely touched
+      - name: slug
+        label: "Адреса сторінки"
+        widget: string
+        i18n: duplicate
+        readonly: true
+        hint: "Сторінка /work/<slug>.html. Не змінюється – на неї ведуть посилання ззовні."
+      - { name: short_id, label: "Якір блоку «Коротко»", widget: string, required: false, i18n: duplicate, readonly: true }
+      - { name: key, label: "Технічний ключ", widget: string, required: false, i18n: duplicate, readonly: true }
       - { name: meta_has_type, label: "У шапці є рядок «Тип»", widget: boolean, required: false, i18n: duplicate }
 
   - name: home
     label: "Головна сторінка"
+    icon: home
     i18n: true
     files:
       - name: content
-        label: "Тексти головної"
+        label: "Головна сторінка"
         file: build/content/{{locale}}.json
         i18n: true
+        preview_path: ""
         fields:
           - name: text
-            label: "Короткі рядки"
+            label: "Заголовки й кнопки"
             widget: object
             i18n: true
             fields:
-              - { name: hero_status, label: "Статус у шапці", widget: string, i18n: true }
-              - { name: hero_title, label: "Заголовок", widget: string, i18n: true }
-              - { name: hero_lead, label: "Головний рядок", widget: text, i18n: true }
-              - { name: about_statement, label: "Про себе – початок", widget: text, i18n: true }
-              - { name: about_statement_em, label: "Про себе – виділене", widget: text, i18n: true }
-              - { name: work_title, label: "Заголовок «Проєкти»", widget: string, i18n: true }
-              - { name: record_title, label: "Заголовок «Досвід»", widget: string, i18n: true }
-              - { name: focus_title, label: "Заголовок «Фокус»", widget: string, i18n: true }
-              - { name: ui_cta, label: "Кнопка звʼязку", widget: string, i18n: true }
-              - { name: ui_cv, label: "Кнопка CV", widget: string, i18n: true }
-              - { name: ui_cvlabel, label: "Кнопка CV – коротко", widget: string, i18n: true }
-              - { name: ui_view, label: "Перемикач радара", widget: string, i18n: true }
-              - { name: ui_open, label: "Кнопка «Відкрити мапу»", widget: string, i18n: true }
-              - { name: hero_lead_src, label: "Службовий рядок", widget: text, i18n: duplicate }
-              - { name: hero_sub_src, label: "Службовий підрядок", widget: text, i18n: duplicate }
+              - name: hero
+                label: "Перший екран"
+                widget: object
+                i18n: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: status, label: "Рядок статусу", widget: string, i18n: true }
+                  - { name: title, label: "Заголовок", widget: string, i18n: true }
+                  - { name: lead_1, label: "Головний рядок – перша частина", widget: text, i18n: true }
+                  - { name: lead_2, label: "Головний рядок – друга частина", widget: text, i18n: true, hint: "На широкому екрані друга частина починається з нового рядка. Перенос додає сайт." }
+                  - { name: lead_src, label: "Службовий текст", widget: text, i18n: duplicate, readonly: true }
+                  - { name: sub_src, label: "Службовий підтекст", widget: text, i18n: duplicate, readonly: true }
+              - name: about
+                label: "Про мене"
+                widget: object
+                i18n: true
+                collapsed: true
+                summary: "{{fields.statement}}"
+                fields:
+                  - { name: statement, label: "Початок фрази", widget: text, i18n: true }
+                  - { name: statement_em, label: "Виділена частина", widget: text, i18n: true }
+              - name: work
+                label: "Проєкти – заголовок"
+                widget: object
+                i18n: true
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "Заголовок секції", widget: string, i18n: true }
+              - name: record
+                label: "Досвід у цифрах – заголовок"
+                widget: object
+                i18n: true
+                collapsed: true
+                summary: "{{fields.title_1}}"
+                fields:
+                  - { name: title_1, label: "Перший рядок", widget: string, i18n: true }
+                  - { name: title_2, label: "Другий рядок", widget: string, i18n: true }
+              - name: focus
+                label: "Фокус – заголовок"
+                widget: object
+                i18n: true
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "Заголовок секції", widget: string, i18n: true }
+              - name: ui
+                label: "Кнопки в шапці"
+                widget: object
+                i18n: true
+                collapsed: true
+                summary: "{{fields.cta}}"
+                fields:
+                  - { name: cta, label: "Звʼязатись", widget: string, i18n: true }
+                  - { name: cv, label: "Завантажити CV", widget: string, i18n: true }
+                  - { name: cvlabel, label: "Завантажити CV – коротко", widget: string, i18n: true }
+                  - { name: view, label: "Перемикач радара", widget: string, i18n: true }
+                  - { name: open, label: "Відкрити мапу", widget: string, i18n: true }
+
+          - name: facts
+            label: "Про мене – факти"
+            label_singular: "рядок"
+            widget: list
+            i18n: true
+            collapsed: true
+            summary: "{{fields.left}} {{fields.right}}"
+            fields:
+              - { name: left, label: "Ліворуч", widget: string, i18n: true }
+              - { name: right, label: "Праворуч", widget: string, i18n: true }
+              - { name: group, label: "Стовпчик", widget: number, value_type: int, i18n: duplicate, hint: "Факти з однаковим номером стоять одним стовпчиком." }
+
           - name: record
             label: "Досвід у цифрах"
             label_singular: "рядок"
             widget: list
             i18n: true
+            collapsed: true
             summary: "{{fields.figure}} – {{fields.lead}}"
             fields:
               - { name: figure, label: "Цифра", widget: string, i18n: true }
               - { name: lead, label: "Рядок", widget: string, i18n: true }
               - { name: detail, label: "Пояснення", widget: text, i18n: true }
+
           - name: focus
-            label: "Фокус"
+            label: "Фокус – вкладки"
             label_singular: "вкладка"
             widget: list
             i18n: true
-            summary: "{{fields.tab}}"
+            collapsed: true
+            summary: "{{fields.tab}} · {{fields.title}}"
             fields:
               - { name: tab, label: "Назва вкладки", widget: string, i18n: true }
               - { name: tab_sub, label: "Підпис вкладки", widget: string, i18n: true }
               - { name: title, label: "Заголовок", widget: string, i18n: true }
               - { name: body, label: "Текст", widget: text, i18n: true }
-              - { name: case, label: "Кейс", widget: string, i18n: duplicate }
-              - { name: scene, label: "Сцена", widget: string, i18n: duplicate }
-          - name: facts
-            label: "Факти про себе"
-            label_singular: "рядок"
-            widget: list
-            i18n: true
-            summary: "{{fields.left}} {{fields.right}}"
-            fields:
-              - { name: group, label: "Група", widget: number, value_type: int, i18n: duplicate }
-              - { name: left, label: "Ліворуч", widget: string, i18n: true }
-              - { name: right, label: "Праворуч", widget: string, i18n: true }
+              - { name: case, label: "Кейс, на який веде", widget: string, i18n: duplicate, readonly: true }
+              - { name: scene, label: "Анімована сцена", widget: string, i18n: duplicate, readonly: true }
+
           - name: testimonials
             label: "Відгуки"
             label_singular: "відгук"
             widget: list
             i18n: true
-            summary: "{{fields.name}}"
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.role}}"
             fields:
               - { name: name, label: "Імʼя", widget: string, i18n: duplicate }
               - { name: role, label: "Хто це", widget: string, i18n: true }
               - { name: source, label: "Звідки відгук", widget: string, i18n: true }
               - { name: quote, label: "Текст", widget: text, i18n: true }
-              - { name: more, label: "Продовження", widget: text, required: false, i18n: true }
+              - { name: more, label: "Продовження під «Читати далі»", widget: text, required: false, i18n: true }
               - { name: cite, label: "Посилання на джерело", widget: string, required: false, i18n: duplicate }
-              - { name: clamp_id, label: "Згортати під «Читати далі»", widget: string, required: false, i18n: duplicate }
+              - { name: clamp_id, label: "Згортати довгий текст", widget: string, required: false, i18n: duplicate, readonly: true }
