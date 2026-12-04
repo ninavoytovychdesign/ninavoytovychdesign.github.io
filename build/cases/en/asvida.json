@@ -95,5 +95,22 @@
       "label": "Outcome",
       "html": "<h2>What shipped, and what I never verified</h2><div class=\"txt\"><p>The site runs on opendataassociation.org. The team adds projects, news and reports themselves through the CMS – I built the structure for that into the design.</p><p>The hard part wasn’t drawing pages, it was agreeing on content: what exactly sits on a project card, which statuses it can have, what a person sees when the form doesn’t send. The content was cleared with a lawyer, so some decisions are a compromise between what reads well and what the organisation is allowed to say.</p><p>What I didn’t check: the built scenarios with a keyboard and a screen reader. I measured contrast on the mockups, not on the built site, and I didn’t do the build – so there may be a gap between my requirements and what shipped. That is the first thing I would check if I came back to this project.</p></div>"
     }
-  ]
+  ],
+  "order": 1,
+  "card": {
+    "name": "ODA",
+    "service": "Website",
+    "industry": "Civic · NGO · 2026",
+    "desc": "Website of an open data NGO: audit, structure, the full design and a system of styles and components for Webflow."
+  },
+  "node": {
+    "name": "ODA",
+    "domain": "CivicTech",
+    "x": 0,
+    "y": -276,
+    "meta": "CivicTech · Web · 2026",
+    "body": "Open data NGO site, from audit to handoff. Live.",
+    "order": 5
+  },
+  "has_case": true
 }

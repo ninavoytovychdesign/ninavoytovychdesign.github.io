@@ -1,170 +1,50 @@
 {
-  "projects": [
-    {
-      "slug": "nova-poshta",
-      "name": "Nova Poshta",
-      "service": "UX research",
-      "industry": "Real client · Projector course",
-      "desc": "UX research for the business account and a hi-fi prototype of two scenarios, tested with 5 people. I led a team of 4 designers."
-    },
-    {
-      "slug": "asvida",
-      "name": "ODA",
-      "service": "Website",
-      "industry": "Civic · NGO · 2026",
-      "desc": "Website of an open data NGO: audit, structure, the full design and a system of styles and components for Webflow."
-    },
-    {
-      "slug": "tripstone",
-      "name": "TripStone",
-      "service": "UX audit and fixes",
-      "industry": "Travel · AI · 2026",
-      "desc": "An AI travel planner: discovery with Amplitude, competitors and an accessibility pass, then the unlock flow and trip settings."
-    },
-    {
-      "slug": "open-kharkiv",
-      "name": "Open Kharkiv",
-      "service": "App redesign",
-      "industry": "CivicTech · 2025–2026",
-      "desc": "Kharkiv’s city app, redesigned with one other designer. Four colour modes on one token set, text holds up at 160%."
-    },
-    {
-      "slug": "numa",
-      "name": "Numa",
-      "service": "iOS app",
-      "industry": "HealthTech · 2026",
-      "desc": "A family health app: a daily plan, health records and a letter to the doctor in one tap. In development."
-    },
-    {
-      "slug": "lunora",
-      "name": "Lunora",
-      "service": "Mobile app",
-      "industry": "FinTech · 2025",
-      "desc": "Subscription payments built around processing, failed and timeout states, refined after four usability tests."
-    },
-    {
-      "slug": "gora",
-      "name": "GORA",
-      "service": "Website and booking",
-      "industry": "Hospitality · 2026",
-      "desc": "A website with booking for forest cabins in West Virginia, from home page to booking flow. Live at gorastay.com."
-    },
-    {
-      "slug": "ulovo",
-      "name": "Ulovo",
-      "service": "iOS app",
-      "industry": "Outdoor · 2026",
-      "desc": "Bite forecast for anglers: activity by the hour, weather and moon. 12 flows and 86 screens, in development."
-    }
-  ],
-  "nodes": [
-    {
-      "slug": "tripstone",
-      "name": "TripStone",
-      "domain": "Travel",
-      "x": 195,
-      "y": 195,
-      "meta": "Travel · AI · 2026",
-      "body": "UX audit and fixes for an AI travel planner."
-    },
-    {
-      "slug": "numa",
-      "name": "Numa",
-      "domain": "HealthTech",
-      "x": -265,
-      "y": -76,
-      "meta": "HealthTech · iOS · 2026",
-      "body": "A health record for the whole family."
-    },
-    {
-      "slug": "ulovo",
-      "name": "Ulovo",
-      "domain": "Outdoor",
-      "x": 48,
-      "y": -272,
-      "meta": "Outdoor · iOS · 2026",
-      "body": "Bite forecast for anglers. 12 flows, 86 screens."
-    },
-    {
-      "slug": "lunora",
-      "name": "Lunora",
-      "domain": "FinTech",
-      "x": 158,
-      "y": -106,
-      "meta": "FinTech · Mobile · 2025",
-      "body": "Payment states, four usability tests."
-    },
-    {
-      "slug": "open-kharkiv",
-      "name": "Open Kharkiv",
-      "domain": "CivicTech",
-      "x": -106,
-      "y": 158,
-      "meta": "CivicTech · Mobile · 2025–2026",
-      "body": "City app redesign. Four colour modes, text at 160%."
-    },
-    {
-      "slug": "asvida",
-      "name": "ODA",
-      "domain": "CivicTech",
-      "x": 0,
-      "y": -276,
-      "meta": "CivicTech · Web · 2026",
-      "body": "Open data NGO site, from audit to handoff. Live."
-    },
-    {
-      "slug": "nova-poshta",
-      "name": "Nova Poshta",
-      "domain": "Logistics",
-      "x": -60,
-      "y": -85,
-      "meta": "Logistics · Web · 2024",
-      "body": "UX research of the business account, a team of 4."
-    }
-  ],
   "facts": [
-    [
-      [
-        "Product designer at",
-        "Involve.software"
-      ],
-      [
-        "Middle since",
-        "November 2025"
-      ],
-      [
-        "FinTech, HealthTech",
-        "and CivicTech"
-      ]
-    ],
-    [
-      [
-        "Freelance",
-        "since 2024"
-      ],
-      [
-        "Based in",
-        "Fano, Italy"
-      ],
-      [
-        "Ukrainian, English",
-        "and Italian"
-      ]
-    ],
-    [
-      [
-        "MA in Design,",
-        "Lviv Academy of Arts"
-      ],
-      [
-        "Projector Institute,",
-        "2023–2025"
-      ],
-      [
-        "Courses in web, UX",
-        "and mobile apps"
-      ]
-    ]
+    {
+      "group": 1,
+      "left": "Product designer at",
+      "right": "Involve.software"
+    },
+    {
+      "group": 1,
+      "left": "Middle since",
+      "right": "November 2025"
+    },
+    {
+      "group": 1,
+      "left": "FinTech, HealthTech",
+      "right": "and CivicTech"
+    },
+    {
+      "group": 2,
+      "left": "Freelance",
+      "right": "since 2024"
+    },
+    {
+      "group": 2,
+      "left": "Based in",
+      "right": "Fano, Italy"
+    },
+    {
+      "group": 2,
+      "left": "Ukrainian, English",
+      "right": "and Italian"
+    },
+    {
+      "group": 3,
+      "left": "MA in Design,",
+      "right": "Lviv Academy of Arts"
+    },
+    {
+      "group": 3,
+      "left": "Projector Institute,",
+      "right": "2023–2025"
+    },
+    {
+      "group": 3,
+      "left": "Courses in web, UX",
+      "right": "and mobile apps"
+    }
   ],
   "record": [
     {
@@ -194,21 +74,21 @@
     }
   ],
   "text": {
-    "hero.status": "At Involve.software",
-    "hero.title": "Product Designer",
-    "hero.lead": "I design B2B SaaS and mobile apps for people –<br class=\"lead-br\"> from structure and flows to the finished interface.",
-    "about.statement": "I design the structure, states and text of an interface – ",
-    "about.statement_em": "the things people notice only when they don’t work.",
-    "work.title": "Selected work",
-    "record.title": "New to the title.<br>Not new to building things.",
-    "focus.title": "What I’m strongest at",
-    "ui.cv": "Download CV (PDF)",
-    "ui.cvlabel": "Download CV",
-    "ui.cta": "Get in touch",
-    "ui.view": "Radar view",
-    "ui.open": "Open the map",
-    "hero.lead_src": "I design products where the logic gets complicated",
-    "hero.sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    "hero_status": "At Involve.software",
+    "hero_title": "Product Designer",
+    "hero_lead": "I design B2B SaaS and mobile apps for people –<br class=\"lead-br\"> from structure and flows to the finished interface.",
+    "about_statement": "I design the structure, states and text of an interface – ",
+    "about_statement_em": "the things people notice only when they don’t work.",
+    "work_title": "Selected work",
+    "record_title": "New to the title.<br>Not new to building things.",
+    "focus_title": "What I’m strongest at",
+    "ui_cv": "Download CV (PDF)",
+    "ui_cvlabel": "Download CV",
+    "ui_cta": "Get in touch",
+    "ui_view": "Radar view",
+    "ui_open": "Open the map",
+    "hero_lead_src": "I design products where the logic gets complicated",
+    "hero_sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
   },
   "testimonials": [
     {

@@ -1,187 +1,67 @@
 {
   "text": {
-    "hero.status": "В Involve.software",
-    "hero.title": "Product Designer",
-    "hero.lead": "Проєктую B2B SaaS і мобільні застосунки для людей –<br class=\"lead-br\"> від структури та сценаріїв до готового інтерфейсу.",
-    "about.statement": "I design the structure, states and text of an interface – ",
-    "about.statement_em": "the things people notice only when they don’t work.",
-    "work.title": "Вибрані роботи",
-    "record.title": "Нова в тайтлі.<br/>Не нова в тому, щоб робити речі.",
-    "focus.title": "У чому я найсильніша",
-    "ui.cv": "Завантажити CV (PDF)",
-    "ui.cvlabel": "Завантажити CV",
-    "ui.cta": "Зв’язатись",
-    "ui.view": "Вигляд радара",
-    "ui.open": "Відкрити мапу",
-    "hero.lead_src": "I design products where the logic gets complicated",
-    "hero.sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+    "hero_status": "В Involve.software",
+    "hero_title": "Product Designer",
+    "hero_lead": "Проєктую B2B SaaS і мобільні застосунки для людей –<br class=\"lead-br\"> від структури та сценаріїв до готового інтерфейсу.",
+    "about_statement": "I design the structure, states and text of an interface – ",
+    "about_statement_em": "the things people notice only when they don’t work.",
+    "work_title": "Вибрані роботи",
+    "record_title": "Нова в тайтлі.<br/>Не нова в тому, щоб робити речі.",
+    "focus_title": "У чому я найсильніша",
+    "ui_cv": "Завантажити CV (PDF)",
+    "ui_cvlabel": "Завантажити CV",
+    "ui_cta": "Зв’язатись",
+    "ui_view": "Вигляд радара",
+    "ui_open": "Відкрити мапу",
+    "hero_lead_src": "I design products where the logic gets complicated",
+    "hero_sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
   },
-  "projects": [
-    {
-      "slug": "nova-poshta",
-      "name": "Нова Пошта",
-      "service": "UX-дослідження",
-      "industry": "Реальний замовник · курс Projector",
-      "desc": "UX-дослідження бізнес-кабінету й hi-fi прототип двох сценаріїв, протестований на 5 людях. Вела команду з 4 дизайнерів."
-    },
-    {
-      "slug": "asvida",
-      "name": "АСВІДА",
-      "service": "Сайт",
-      "industry": "Civic · ГО · 2026",
-      "desc": "Сайт громадської організації з відкритих даних: аудит, структура, увесь дизайн і система стилів та компонентів для Webflow."
-    },
-    {
-      "slug": "tripstone",
-      "name": "TripStone",
-      "service": "UX-аудит і правки",
-      "industry": "Travel · AI · 2026",
-      "desc": "AI-планувальник подорожей: дискавері в Amplitude, конкуренти й перевірка доступності."
-    },
-    {
-      "slug": "open-kharkiv",
-      "name": "Open Kharkiv",
-      "service": "Редизайн застосунку",
-      "industry": "CivicTech · 2025–2026",
-      "desc": "Міський застосунок Харкова. Чотири кольорові режими на одних токенах, текст витримує збільшення до 160%."
-    },
-    {
-      "slug": "numa",
-      "name": "Numa",
-      "service": "iOS-застосунок",
-      "industry": "HealthTech · 2026",
-      "desc": "Застосунок для здоров’я всієї родини: план дня, медкарти й лист лікарю в один тап. У розробці."
-    },
-    {
-      "slug": "lunora",
-      "name": "Lunora",
-      "service": "Мобільний застосунок",
-      "industry": "FinTech · 2025",
-      "desc": "Платежі за підписки, побудовані навколо станів обробки, помилки й таймауту, доопрацьовані після чотирьох юзабіліті-тестів."
-    },
-    {
-      "slug": "gora",
-      "name": "GORA",
-      "service": "Сайт і бронювання",
-      "industry": "Hospitality · 2026",
-      "desc": "Сайт із бронюванням будиночків у лісах Західної Вірджинії – від головної до букінгу. Працює на gorastay.com."
-    },
-    {
-      "slug": "ulovo",
-      "name": "Ulovo",
-      "service": "iOS-застосунок · єдина дизайнерка",
-      "industry": "Outdoor · 2026",
-      "desc": "Прогноз клювання для рибалок: активність по годинах, погода і Місяць. 12 флоу й 86 екранів, у розробці."
-    }
-  ],
-  "nodes": [
-    {
-      "slug": "tripstone",
-      "name": "TripStone",
-      "domain": "Travel",
-      "x": 195,
-      "y": 195,
-      "meta": "Travel · AI · 2026",
-      "body": "UX-аудит і правки AI-планувальника подорожей."
-    },
-    {
-      "slug": "numa",
-      "name": "Numa",
-      "domain": "HealthTech",
-      "x": -265,
-      "y": -76,
-      "meta": "HealthTech · iOS · 2026",
-      "body": "Медкарта для всієї родини."
-    },
-    {
-      "slug": "ulovo",
-      "name": "Ulovo",
-      "domain": "Outdoor",
-      "x": 48,
-      "y": -272,
-      "meta": "Outdoor · iOS · 2026",
-      "body": "Прогноз клювання для рибалок. 12 флоу й 86 екранів, у розробці."
-    },
-    {
-      "slug": "lunora",
-      "name": "Lunora",
-      "domain": "FinTech",
-      "x": 158,
-      "y": -106,
-      "meta": "FinTech · Мобільний · 2025",
-      "body": "Платіжні стани, чотири юзабіліті-тести."
-    },
-    {
-      "slug": "open-kharkiv",
-      "name": "Open Kharkiv",
-      "domain": "CivicTech",
-      "x": -106,
-      "y": 158,
-      "meta": "CivicTech · Мобільний · 2025–2026",
-      "body": "Редизайн міського застосунку, чотири режими."
-    },
-    {
-      "slug": "asvida",
-      "name": "АСВІДА",
-      "domain": "CivicTech",
-      "x": 0,
-      "y": -276,
-      "meta": "CivicTech · Веб · 2026",
-      "body": "Сайт ГО з відкритих даних, від аудиту до передачі. Працює."
-    },
-    {
-      "slug": "nova-poshta",
-      "name": "Нова Пошта",
-      "domain": "Logistics",
-      "x": -60,
-      "y": -85,
-      "meta": "Logistics · Веб · 2024",
-      "body": "UX-дослідження бізнес-кабінету, команда з 4."
-    }
-  ],
   "facts": [
-    [
-      [
-        "Product designer",
-        "в Involve.software"
-      ],
-      [
-        "Middle з",
-        "листопада 2025"
-      ],
-      [
-        "FinTech, HealthTech",
-        "і CivicTech"
-      ]
-    ],
-    [
-      [
-        "Фриланс",
-        "з 2024"
-      ],
-      [
-        "Живу у",
-        "Фано, Італія"
-      ],
-      [
-        "Українська, англійська",
-        "й італійська"
-      ]
-    ],
-    [
-      [
-        "Магістр з дизайну,",
-        "ЛНАМ, Львів"
-      ],
-      [
-        "Projector Institute,",
-        "2023–2025"
-      ],
-      [
-        "Курси: веб, UX,",
-        "мобільні застосунки"
-      ]
-    ]
+    {
+      "group": 1,
+      "left": "Product designer",
+      "right": "в Involve.software"
+    },
+    {
+      "group": 1,
+      "left": "Middle з",
+      "right": "листопада 2025"
+    },
+    {
+      "group": 1,
+      "left": "FinTech, HealthTech",
+      "right": "і CivicTech"
+    },
+    {
+      "group": 2,
+      "left": "Фриланс",
+      "right": "з 2024"
+    },
+    {
+      "group": 2,
+      "left": "Живу у",
+      "right": "Фано, Італія"
+    },
+    {
+      "group": 2,
+      "left": "Українська, англійська",
+      "right": "й італійська"
+    },
+    {
+      "group": 3,
+      "left": "Магістр з дизайну,",
+      "right": "ЛНАМ, Львів"
+    },
+    {
+      "group": 3,
+      "left": "Projector Institute,",
+      "right": "2023–2025"
+    },
+    {
+      "group": 3,
+      "left": "Курси: веб, UX,",
+      "right": "мобільні застосунки"
+    }
   ],
   "record": [
     {

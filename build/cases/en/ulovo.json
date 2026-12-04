@@ -1,0 +1,20 @@
+{
+  "slug": "ulovo",
+  "order": 7,
+  "card": {
+    "name": "Ulovo",
+    "service": "iOS app",
+    "industry": "Outdoor · 2026",
+    "desc": "Bite forecast for anglers: activity by the hour, weather and moon. 12 flows and 86 screens, in development."
+  },
+  "node": {
+    "name": "Ulovo",
+    "domain": "Outdoor",
+    "x": 48,
+    "y": -272,
+    "meta": "Outdoor · iOS · 2026",
+    "body": "Bite forecast for anglers. 12 flows, 86 screens.",
+    "order": 2
+  },
+  "has_case": false
+}

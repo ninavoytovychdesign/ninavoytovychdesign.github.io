@@ -90,5 +90,22 @@
       "label": "Outcome",
       "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>I’m building the app myself: Expo and Supabase with data in the EU.</p></li><li><span class=\"n\">02</span><p>Test the single “+”, the new onboarding and the doctor-ready record with people – none of them has been tested yet.</p></li><li><span class=\"n\">03</span><p>After the MVP – Numa AI: I’m already structuring the record so every fact has a source.</p></li></ol>"
     }
-  ]
+  ],
+  "order": 4,
+  "card": {
+    "name": "Numa",
+    "service": "iOS app",
+    "industry": "HealthTech · 2026",
+    "desc": "A family health app: a daily plan, health records and a letter to the doctor in one tap. In development."
+  },
+  "node": {
+    "name": "Numa",
+    "domain": "HealthTech",
+    "x": -265,
+    "y": -76,
+    "meta": "HealthTech · iOS · 2026",
+    "body": "A health record for the whole family.",
+    "order": 1
+  },
+  "has_case": true
 }

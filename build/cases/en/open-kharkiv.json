@@ -94,5 +94,22 @@
       "label": "Outcome",
       "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>A city app holds together through shared rules: I turned 33 colours from the approved screens into styles and merged the toasts into one component, and news, transport and requests began to behave the same way.</p></li><li><span class=\"n\">02</span><p>Not everything was accepted: I proposed surveying people about what Home needs and making it lighter, but Home stayed as approved.</p></li><li><span class=\"n\">03</span><p>Without research, approval didn’t answer whether things got easier. Next I’d test transport search, request statuses and the enlarged-text interface with people.</p></li></ol>"
     }
-  ]
+  ],
+  "order": 3,
+  "card": {
+    "name": "Open Kharkiv",
+    "service": "App redesign",
+    "industry": "CivicTech · 2025–2026",
+    "desc": "Kharkiv’s city app, redesigned with one other designer. Four colour modes on one token set, text holds up at 160%."
+  },
+  "node": {
+    "name": "Open Kharkiv",
+    "domain": "CivicTech",
+    "x": -106,
+    "y": 158,
+    "meta": "CivicTech · Mobile · 2025–2026",
+    "body": "City app redesign. Four colour modes, text at 160%.",
+    "order": 4
+  },
+  "has_case": true
 }

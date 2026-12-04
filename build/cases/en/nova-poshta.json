@@ -85,5 +85,22 @@
       "label": "Outcome",
       "html": "<h2>What we recommended next</h2><div class=\"txt\"><p>The survey confirmed some hypotheses that didn’t make it into the prototype – we presented them separately, along with a list of old-version features worth moving first.</p></div><div class=\"ab-block\">\n<span class=\"label\">Confirmed, but not in the prototype yet</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:66.7\"><b>66.7%</b><span>autofill of recipient details by phone number</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>parcel tracking in the account</span></li>\n<li style=\"--v:66.7\"><b>66.7%</b><span>contacting support by phone</span></li>\n<li style=\"--v:60\"><b>60%</b><span>finding a shipment by the last digits of the waybill</span></li>\n</ul>\n</div><div class=\"ab-block\">\n<span class=\"label\">The most needed features of the old version</span>\n<ul class=\"ab-bars\">\n<li style=\"--v:46.7\"><b>46.7%</b><span>creating a register</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>money transfers</span></li>\n<li style=\"--v:36.7\"><b>36.7%</b><span>reporting</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>settlements</span></li>\n<li style=\"--v:33.3\"><b>33.3%</b><span>ordering packaging</span></li>\n</ul>\n</div>"
     }
-  ]
+  ],
+  "order": 0,
+  "card": {
+    "name": "Nova Poshta",
+    "service": "UX research",
+    "industry": "Real client · Projector course",
+    "desc": "UX research for the business account and a hi-fi prototype of two scenarios, tested with 5 people. I led a team of 4 designers."
+  },
+  "node": {
+    "name": "Nova Poshta",
+    "domain": "Logistics",
+    "x": -60,
+    "y": -85,
+    "meta": "Logistics · Web · 2024",
+    "body": "UX research of the business account, a team of 4.",
+    "order": 6
+  },
+  "has_case": true
 }

@@ -72,5 +72,13 @@
       "label": "Outcome",
       "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>There was no content at the start, so the design rests on a structure that can be filled in later: the client adds cabin photos, names and descriptions after launch.</p></li><li><span class=\"n\">02</span><p>The live version differs from the design: the first release is working but simplified, with booking through a third-party service.</p></li><li><span class=\"n\">03</span><p>The second iteration added mobile booking, states and a UI kit. Next – check with guests whether the booking bar in the hero is clear without a separate form.</p></li></ol>"
     }
-  ]
+  ],
+  "order": 6,
+  "card": {
+    "name": "GORA",
+    "service": "Website and booking",
+    "industry": "Hospitality · 2026",
+    "desc": "A website with booking for forest cabins in West Virginia, from home page to booking flow. Live at gorastay.com."
+  },
+  "has_case": true
 }

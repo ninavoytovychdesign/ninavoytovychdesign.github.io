@@ -20,6 +20,17 @@ OUT = SITE + ('/ua' if UA else '/it' if IT else '')
 RLANG = 'ua' if UA else 'it' if IT else 'en'   # language key for the 3D map data
 QLANG = 'uk' if UA else 'en'   # the testimonials carry lang; the Italian build keeps en, as the site does
 CUR_REL = 'index.html'
+def _projects(lang):
+  """One file per project holds its card, its case and its point on the radar."""
+  out = []
+  d = os.path.join(HERE, 'cases', lang)
+  for fn in sorted(os.listdir(d)):
+    if fn.endswith('.json'):
+      c = json.load(open(os.path.join(d, fn), encoding='utf-8'))
+      c.setdefault('slug', fn[:-5])
+      out.append(c)
+  return sorted(out, key=lambda c: c.get('order', 99))
+
 def _load_cases(lang):
   """One file per case, so each can be edited on its own. meta, nums and in_short are
   stored as objects with named fields; here they go back to the pairs the builder wants."""
@@ -29,6 +40,7 @@ def _load_cases(lang):
   for fn in sorted(os.listdir(d)):
     if not fn.endswith('.json'): continue
     c = json.load(open(os.path.join(d, fn), encoding='utf-8'))
+    if not c.get('sections'): continue
     for f, (a, b) in pairs.items():
       c[f] = [[r[a], r[b]] for r in c.get(f, [])]
     out[c.get('slug') or fn[:-5]] = c
@@ -41,9 +53,11 @@ CONTENT = json.load(open(os.path.join(HERE, 'content', 'uk.json' if UA else 'en.
 T = CONTENT['text']
 
 def facts_html():
-  return ''.join('<ul>' + ''.join(
-    f'<li{" class=\"mk\"" if i == 0 else ""}><span>{a}</span> <span>{b}</span></li>'
-    for i, (a, b) in enumerate(g)) + '</ul>' for g in CONTENT['facts']).replace('</ul><ul>', '</ul>\n<ul>')
+  groups = {}
+  for f in CONTENT['facts']: groups.setdefault(f['group'], []).append(f)
+  return '\n'.join('<ul>' + ''.join(
+    f'<li{" class=\"mk\"" if i == 0 else ""}><span>{f["left"]}</span> <span>{f["right"]}</span></li>'
+    for i, f in enumerate(rows)) + '</ul>' for rows in groups.values())
 
 def focus_tabs():
   """The second tab is the one that opens, as on the site."""
@@ -127,7 +141,8 @@ COVER = {
   'gora':('gora.webp',1320,824,True), 'asvida':('asvida.webp',1320,824,True),
   'numa':('numa.webp',1980,1236,True), 'nova-poshta':('nova-poshta-wide.webp',2688,1168,True),
 }
-P = NDA.P + [dict(**p) for p in CONTENT['projects']]
+PROJECTS = _projects('uk' if UA else 'en')
+P = NDA.P + [dict(slug=p['slug'], **p['card']) for p in PROJECTS]
 if UA:
   U.P_UA.update(NDA.P_UA); U.NAME_UA.update(NDA.NAME_UA); U.IN_SHORT_UA.update(NDA.IN_SHORT_UA)
   U.TR = list(NDA.TR) + U.TR
@@ -437,8 +452,9 @@ RINGS = [104, 190, 276]
 YEARS = ['2024', '2025', '2026']
 RADAR_HIDE = {'ulovo'}   # cases kept in Work / Projects but taken off the radar and the 3D map
 def NODES_V(): return [n for n in NODES if n[0] not in RADAR_HIDE]
-NODES = [(n['slug'], n['name'], n['domain'], n['x'], n['y'], n['meta'], n['body'])
-         for n in CONTENT['nodes']]
+_nd = sorted((p for p in PROJECTS if p.get('node')), key=lambda p: p['node'].get('order', 99))
+NODES = [(p['slug'], p['node']['name'], p['node']['domain'], p['node']['x'], p['node']['y'],
+          p['node']['meta'], p['node']['body']) for p in _nd]
 CASE_COLOR = {'asvida':'#2CC8B2','lunora':'#6C58CE','ulovo':'#3778B8','tripstone':'#D07A44','gora':'#9C5C27','open-kharkiv':'#1C7154','numa':'#B5D640','nova-poshta':'#DA291C'}
 # Domain label centres, Figma coordinates relative to the radar centre (720, 542)
 DOMAINS = [('FinTech',1013,346),('Outdoor',864,226),('CivicTech',499,810),('HealthTech',402,375),('Travel',348,604)]
@@ -661,8 +677,8 @@ def home():
   o += nav('', 'top', home=True)
   o += f'''<main id="main">
 <section class="hero wrap" id="top" data-spy="top" aria-labelledby="hero-title">
-  <p class="hero-status"><span class="dot" aria-hidden="true"></span>{T["hero.status"]}</p>
-  <h1 class="hero-title" id="hero-title">{T["hero.title"]}</h1>
+  <p class="hero-status"><span class="dot" aria-hidden="true"></span>{T["hero_status"]}</p>
+  <h1 class="hero-title" id="hero-title">{T["hero_title"]}</h1>
   <div class="hero-stage">
     <div class="radar-cell">
       {radar_html()}
@@ -673,8 +689,8 @@ def home():
     <div class="hero-bottom">
       <div class="hero-intro">
         <div class="hero-desc">
-          <p class="lead">{T["hero.lead_src"]}</p>
-          <p class="sub">{T["hero.sub_src"]}</p>
+          <p class="lead">{T["hero_lead_src"]}</p>
+          <p class="sub">{T["hero_sub_src"]}</p>
         </div>
         <div class="hero-cta">
           <button type="button" class="btn" data-modal="contact">Contact me</button>
@@ -698,7 +714,7 @@ def home():
   <div class="row">
     <span class="label" id="about-h">About</span>
     <div>
-      <p class="h64 statement reveal">{T["about.statement"]}<span>{T["about.statement_em"]}</span></p>
+      <p class="h64 statement reveal">{T["about_statement"]}<span>{T["about_statement_em"]}</span></p>
       <div class="facts facts--photo reveal"><img class="me" src="{AP}assets/nina-voytovych.webp" alt="Nina Voytovych" width="675" height="675" loading="lazy" decoding="async">
         {facts_html()}
       </div>
@@ -710,7 +726,7 @@ def home():
 <section class="work wrap" id="work" data-spy="work" aria-labelledby="work-h">
   <div class="work-head">
     <span class="label">Work</span>
-    <h2 class="h64" id="work-h">{T["work.title"]}</h2>
+    <h2 class="h64" id="work-h">{T["work_title"]}</h2>
     <a class="tlink" href="work/index.html">All projects <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="work-grid">
@@ -727,7 +743,7 @@ def home():
   <div class="wrap">
     <div class="work-head focus-head">
       <span class="label">Focus</span>
-      <h2 class="h64" id="focus-h">{T["focus.title"]}</h2>
+      <h2 class="h64" id="focus-h">{T["focus_title"]}</h2>
     </div>
     <div class="focus-grid">
       <div>
@@ -747,7 +763,7 @@ def home():
   <div class="row">
     <span class="label">Track record</span>
     <div>
-      <h2 class="h64 reveal" id="record-h">{T["record.title"]}</h2>
+      <h2 class="h64 reveal" id="record-h">{T["record_title"]}</h2>
       <ul>
         {record_html()}
       </ul>

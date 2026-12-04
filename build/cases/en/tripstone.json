@@ -101,5 +101,22 @@
       "label": "Outcome",
       "html": "<h2>Result and takeaways</h2><div class=\"txt\"><p>Discovery turned the general request “simplify the Plan Page” into a concrete redesign plan:</p><ul><li>30 problems with evidence and recommendations;</li><li>a proposed structure with 7 element moves;</li><li>a matrix of 11 interface states;</li><li>7 items for development;</li><li>priorities for extending tracking.</li></ul><p>The most important thing for me was matching the numbers with what actually happens in the product. The low AI usage figure turned out to be unreliable because of tracking, and the budget gap was a consequence of generation after payment. These checks changed both how the problems were framed and the proposed solutions.</p><p>In my next project I’d check event coverage and the product’s change history at the very start of the analysis – before interpreting percentages.</p><p><b>Next stage:</b> agree the purchase model and scope of changes, finish the mockups and test the key scenarios. The redesign’s effect on conversion and plan usage can be measured after implementation.</p></div>"
     }
-  ]
+  ],
+  "order": 2,
+  "card": {
+    "name": "TripStone",
+    "service": "UX audit and fixes",
+    "industry": "Travel · AI · 2026",
+    "desc": "An AI travel planner: discovery with Amplitude, competitors and an accessibility pass, then the unlock flow and trip settings."
+  },
+  "node": {
+    "name": "TripStone",
+    "domain": "Travel",
+    "x": 195,
+    "y": 195,
+    "meta": "Travel · AI · 2026",
+    "body": "UX audit and fixes for an AI travel planner.",
+    "order": 0
+  },
+  "has_case": true
 }

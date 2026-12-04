@@ -360,13 +360,13 @@ def _T(lang, key):
   return json.load(open(os.path.join(d, 'content', lang + '.json'), encoding='utf-8'))['text'][key]
 
 H = {
- 'en': dict(cv=_T('en','ui.cv'), cvlabel=_T('en','ui.cvlabel'), lang='Language: ', code='EN', cta=_T('en','ui.cta'), view=_T('en','ui.view'), open=_T('en','ui.open'),
-   lead=_T('en','hero.lead'), mob=[]),
- 'ua': dict(cv=_T('uk','ui.cv'), cvlabel=_T('uk','ui.cvlabel'), lang='Мова: ', code='UA', cta=_T('uk','ui.cta'), view=_T('uk','ui.view'), open=_T('uk','ui.open'),
-   lead=_T('uk','hero.lead'),
+ 'en': dict(cv=_T('en','ui_cv'), cvlabel=_T('en','ui_cvlabel'), lang='Language: ', code='EN', cta=_T('en','ui_cta'), view=_T('en','ui_view'), open=_T('en','ui_open'),
+   lead=_T('en','hero_lead'), mob=[]),
+ 'ua': dict(cv=_T('uk','ui_cv'), cvlabel=_T('uk','ui_cvlabel'), lang='Мова: ', code='UA', cta=_T('uk','ui_cta'), view=_T('uk','ui_view'), open=_T('uk','ui_open'),
+   lead=_T('uk','hero_lead'),
    mob=[(' · Mobile · ', ' · Мобільний · '), (' · Web · ', ' · Веб · ')]),
- 'it': dict(cv=_T('it','ui.cv'), cvlabel=_T('it','ui.cvlabel'), lang='Lingua: ', code='IT', cta=_T('it','ui.cta'), view=_T('it','ui.view'), open=_T('it','ui.open'),
-   lead=_T('it','hero.lead'), mob=[]),
+ 'it': dict(cv=_T('it','ui_cv'), cvlabel=_T('it','ui_cvlabel'), lang='Lingua: ', code='IT', cta=_T('it','ui_cta'), view=_T('it','ui_view'), open=_T('it','ui_open'),
+   lead=_T('it','hero_lead'), mob=[]),
 }
 LANG_NAMES = [('en', 'English'), ('uk', 'Українська'), ('it', 'Italiano')]
 

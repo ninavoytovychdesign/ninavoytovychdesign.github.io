@@ -90,5 +90,22 @@
       "label": "Підсумок",
       "html": "<ol class=\"outcome\"><li><span class=\"n\">01</span><p>Збираю застосунок сама: Expo і Supabase з даними в EU.</p></li><li><span class=\"n\">02</span><p>Перевірити з людьми один «+», новий онбординг і медкарту для лікаря – їх ще не тестувала.</p></li><li><span class=\"n\">03</span><p>Після MVP – Numa AI: структуру медкарти вже закладаю так, щоб кожен факт мав джерело.</p></li></ol>"
     }
-  ]
+  ],
+  "order": 4,
+  "card": {
+    "name": "Numa",
+    "service": "iOS-застосунок",
+    "industry": "HealthTech · 2026",
+    "desc": "Застосунок для здоров’я всієї родини: план дня, медкарти й лист лікарю в один тап. У розробці."
+  },
+  "node": {
+    "name": "Numa",
+    "domain": "HealthTech",
+    "x": -265,
+    "y": -76,
+    "meta": "HealthTech · iOS · 2026",
+    "body": "Медкарта для всієї родини.",
+    "order": 1
+  },
+  "has_case": true
 }
