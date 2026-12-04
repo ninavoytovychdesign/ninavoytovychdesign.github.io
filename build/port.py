@@ -353,14 +353,20 @@ def home(s, lang):
 
 
 # --- round 4–7: header (all pages) and first screen (home) ---
+def _T(lang, key):
+  """A user-editable string from the content file of that language."""
+  import json, os
+  d = os.path.dirname(os.path.abspath(__file__))
+  return json.load(open(os.path.join(d, 'content', lang + '.json'), encoding='utf-8'))['text'][key]
+
 H = {
- 'en': dict(cv='Download CV (PDF)', cvlabel='Download CV', lang='Language: ', code='EN', cta='Get in touch', view='Radar view', open='Open the map',
-   lead='I design B2B SaaS and mobile apps for people –<br class="lead-br"> from structure and flows to the finished interface.', mob=[]),
- 'ua': dict(cv='Завантажити CV (PDF)', cvlabel='Завантажити CV', lang='Мова: ', code='UA', cta='Зв’язатись', view='Вигляд радара', open='Відкрити мапу',
-   lead='Проєктую B2B SaaS і мобільні застосунки для людей –<br class="lead-br"> від структури та сценаріїв до готового інтерфейсу.',
+ 'en': dict(cv=_T('en','ui.cv'), cvlabel=_T('en','ui.cvlabel'), lang='Language: ', code='EN', cta=_T('en','ui.cta'), view=_T('en','ui.view'), open=_T('en','ui.open'),
+   lead=_T('en','hero.lead'), mob=[]),
+ 'ua': dict(cv=_T('uk','ui.cv'), cvlabel=_T('uk','ui.cvlabel'), lang='Мова: ', code='UA', cta=_T('uk','ui.cta'), view=_T('uk','ui.view'), open=_T('uk','ui.open'),
+   lead=_T('uk','hero.lead'),
    mob=[(' · Mobile · ', ' · Мобільний · '), (' · Web · ', ' · Веб · ')]),
- 'it': dict(cv='Scarica il CV (PDF)', cvlabel='Scarica il CV', lang='Lingua: ', code='IT', cta='Contattami', view='Vista del radar', open='Apri la mappa',
-   lead='Progetto B2B SaaS e app mobile per le persone –<br class="lead-br"> dalla struttura e dagli scenari all’interfaccia finita.', mob=[]),
+ 'it': dict(cv=_T('it','ui.cv'), cvlabel=_T('it','ui.cvlabel'), lang='Lingua: ', code='IT', cta=_T('it','ui.cta'), view=_T('it','ui.view'), open=_T('it','ui.open'),
+   lead=_T('it','hero.lead'), mob=[]),
 }
 LANG_NAMES = [('en', 'English'), ('uk', 'Українська'), ('it', 'Italiano')]
 

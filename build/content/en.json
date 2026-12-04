@@ -1,0 +1,268 @@
+{
+  "projects": [
+    {
+      "slug": "nova-poshta",
+      "name": "Nova Poshta",
+      "service": "UX research",
+      "industry": "Real client · Projector course",
+      "desc": "UX research for the business account and a hi-fi prototype of two scenarios, tested with 5 people. I led a team of 4 designers."
+    },
+    {
+      "slug": "asvida",
+      "name": "ODA",
+      "service": "Website",
+      "industry": "Civic · NGO · 2026",
+      "desc": "Website of an open data NGO: audit, structure, the full design and a system of styles and components for Webflow."
+    },
+    {
+      "slug": "tripstone",
+      "name": "TripStone",
+      "service": "UX audit and fixes",
+      "industry": "Travel · AI · 2026",
+      "desc": "An AI travel planner: discovery with Amplitude, competitors and an accessibility pass, then the unlock flow and trip settings."
+    },
+    {
+      "slug": "open-kharkiv",
+      "name": "Open Kharkiv",
+      "service": "App redesign",
+      "industry": "CivicTech · 2025–2026",
+      "desc": "Kharkiv’s city app, redesigned with one other designer. Four colour modes on one token set, text holds up at 160%."
+    },
+    {
+      "slug": "numa",
+      "name": "Numa",
+      "service": "iOS app",
+      "industry": "HealthTech · 2026",
+      "desc": "A family health app: a daily plan, health records and a letter to the doctor in one tap. In development."
+    },
+    {
+      "slug": "lunora",
+      "name": "Lunora",
+      "service": "Mobile app",
+      "industry": "FinTech · 2025",
+      "desc": "Subscription payments built around processing, failed and timeout states, refined after four usability tests."
+    },
+    {
+      "slug": "gora",
+      "name": "GORA",
+      "service": "Website and booking",
+      "industry": "Hospitality · 2026",
+      "desc": "A website with booking for forest cabins in West Virginia, from home page to booking flow. Live at gorastay.com."
+    },
+    {
+      "slug": "ulovo",
+      "name": "Ulovo",
+      "service": "iOS app",
+      "industry": "Outdoor · 2026",
+      "desc": "Bite forecast for anglers: activity by the hour, weather and moon. 12 flows and 86 screens, in development."
+    }
+  ],
+  "nodes": [
+    {
+      "slug": "tripstone",
+      "name": "TripStone",
+      "domain": "Travel",
+      "x": 195,
+      "y": 195,
+      "meta": "Travel · AI · 2026",
+      "body": "UX audit and fixes for an AI travel planner."
+    },
+    {
+      "slug": "numa",
+      "name": "Numa",
+      "domain": "HealthTech",
+      "x": -265,
+      "y": -76,
+      "meta": "HealthTech · iOS · 2026",
+      "body": "A health record for the whole family."
+    },
+    {
+      "slug": "ulovo",
+      "name": "Ulovo",
+      "domain": "Outdoor",
+      "x": 48,
+      "y": -272,
+      "meta": "Outdoor · iOS · 2026",
+      "body": "Bite forecast for anglers. 12 flows, 86 screens."
+    },
+    {
+      "slug": "lunora",
+      "name": "Lunora",
+      "domain": "FinTech",
+      "x": 158,
+      "y": -106,
+      "meta": "FinTech · Mobile · 2025",
+      "body": "Payment states, four usability tests."
+    },
+    {
+      "slug": "open-kharkiv",
+      "name": "Open Kharkiv",
+      "domain": "CivicTech",
+      "x": -106,
+      "y": 158,
+      "meta": "CivicTech · Mobile · 2025–2026",
+      "body": "City app redesign. Four colour modes, text at 160%."
+    },
+    {
+      "slug": "asvida",
+      "name": "ODA",
+      "domain": "CivicTech",
+      "x": 0,
+      "y": -276,
+      "meta": "CivicTech · Web · 2026",
+      "body": "Open data NGO site, from audit to handoff. Live."
+    },
+    {
+      "slug": "nova-poshta",
+      "name": "Nova Poshta",
+      "domain": "Logistics",
+      "x": -60,
+      "y": -85,
+      "meta": "Logistics · Web · 2024",
+      "body": "UX research of the business account, a team of 4."
+    }
+  ],
+  "facts": [
+    [
+      [
+        "Product designer at",
+        "Involve.software"
+      ],
+      [
+        "Middle since",
+        "November 2025"
+      ],
+      [
+        "FinTech, HealthTech",
+        "and CivicTech"
+      ]
+    ],
+    [
+      [
+        "Freelance",
+        "since 2024"
+      ],
+      [
+        "Based in",
+        "Fano, Italy"
+      ],
+      [
+        "Ukrainian, English",
+        "and Italian"
+      ]
+    ],
+    [
+      [
+        "MA in Design,",
+        "Lviv Academy of Arts"
+      ],
+      [
+        "Projector Institute,",
+        "2023–2025"
+      ],
+      [
+        "Courses in web, UX",
+        "and mobile apps"
+      ]
+    ]
+  ],
+  "record": [
+    {
+      "figure": "10 years running my own brand",
+      "lead": "N.I.N.A.Design, fashion and lifestyle.",
+      "detail": "From 2013 to 2024 – before I moved into product design."
+    },
+    {
+      "figure": "32 commercial websites",
+      "lead": "Client and studio work.",
+      "detail": "Including GORA, a forest cabin site with booking, launched on Webflow."
+    },
+    {
+      "figure": "5 mobile apps",
+      "lead": "HealthTech, FinTech, CivicTech, Outdoor.",
+      "detail": "Numa, Open Kharkiv, Ulovo, Lunora and an investment platform under NDA."
+    },
+    {
+      "figure": "800+ people in the club",
+      "lead": "Product Design Club.",
+      "detail": "A community I founded and run, with weekly design coffees."
+    },
+    {
+      "figure": "100+ hours of mentoring",
+      "lead": "8 designers, one-to-one.",
+      "detail": "I also write about product design, accessibility and AI on DOU."
+    }
+  ],
+  "text": {
+    "hero.status": "At Involve.software",
+    "hero.title": "Product Designer",
+    "hero.lead": "I design B2B SaaS and mobile apps for people –<br class=\"lead-br\"> from structure and flows to the finished interface.",
+    "about.statement": "I design the structure, states and text of an interface – ",
+    "about.statement_em": "the things people notice only when they don’t work.",
+    "work.title": "Selected work",
+    "record.title": "New to the title.<br>Not new to building things.",
+    "focus.title": "What I’m strongest at",
+    "ui.cv": "Download CV (PDF)",
+    "ui.cvlabel": "Download CV",
+    "ui.cta": "Get in touch",
+    "ui.view": "Radar view",
+    "ui.open": "Open the map",
+    "hero.lead_src": "I design products where the logic gets complicated",
+    "hero.sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+  },
+  "testimonials": [
+    {
+      "name": "Viktoriia O.",
+      "role": "UX/UI Designer · my mentee",
+      "source": "Testimonial via this site · Nov 2026",
+      "quote": "“Nina is a wonderful mentor. We clicked from our very first session. She took a thoughtful, teacher-like approach to what needed to change in my portfolio, and today I work very differently than I did before.”",
+      "more": "“She showed me how to do research, but she didn’t hold my hand: I had to defend my position and explain my design decisions. She helped me see that in design nobody tells you exactly what to do, so you need to understand for yourself why things work the way they do. I explored many topics on my own, by choice rather than obligation. We moved at my pace, without school-style deadlines, and scheduling sessions was easy.”",
+      "cite": "",
+      "clamp_id": "t-vo"
+    },
+    {
+      "name": "Viktoria D.",
+      "role": "UI/UX Designer · my mentee",
+      "source": "LinkedIn recommendation · Sep 2026",
+      "quote": "“She never simply gives the answers – she always asks the right questions, and challenges thinking, which results in deep insights and astonishing results.”",
+      "more": "“Throughout our mentorship, I became more confident in my design decisions and more intentional about the way I approach problems.”",
+      "cite": "https://www.linkedin.com/in/nina-voytovych/details/recommendations/",
+      "clamp_id": ""
+    },
+    {
+      "name": "Ivan Andrieiev",
+      "role": "Technical Project Manager at Involve.software",
+      "source": "LinkedIn comment · translated",
+      "quote": "“I worked with Nina at the same company. Her subtle approach to understanding design really stayed with me.”",
+      "more": "",
+      "cite": "",
+      "clamp_id": ""
+    }
+  ],
+  "focus": [
+    {
+      "tab": "Architecture",
+      "tab_sub": "Information architecture and flows",
+      "title": "Three tabs and one “+”.",
+      "body": "Numa: Home, Records and Calendar for everyday use, and a single “+” that adds any of 11 entry types.",
+      "case": "numa",
+      "scene": "stage_arch"
+    },
+    {
+      "tab": "States",
+      "tab_sub": "Loading, errors and edge cases",
+      "title": "Processing, failed, timeout.",
+      "body": "Lunora: 2 of 4 people couldn’t tell what was happening during long processing. So I added a progress ring with checkmarks – retest is next.",
+      "case": "lunora",
+      "scene": "stage_states"
+    },
+    {
+      "tab": "Accessibility",
+      "tab_sub": "Contrast, text size and themes",
+      "title": "Still readable at 160%.",
+      "body": "Open Kharkiv: four colour modes on one token set, and the interface holds up when people scale text to 160%.",
+      "case": "open-kharkiv",
+      "scene": "stage_a11y"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "text": {
+    "hero.status": "В Involve.software",
+    "hero.title": "Product Designer",
+    "hero.lead": "Проєктую B2B SaaS і мобільні застосунки для людей –<br class=\"lead-br\"> від структури та сценаріїв до готового інтерфейсу.",
+    "about.statement": "I design the structure, states and text of an interface – ",
+    "about.statement_em": "the things people notice only when they don’t work.",
+    "work.title": "Вибрані роботи",
+    "record.title": "Нова в тайтлі.<br/>Не нова в тому, щоб робити речі.",
+    "focus.title": "У чому я найсильніша",
+    "ui.cv": "Завантажити CV (PDF)",
+    "ui.cvlabel": "Завантажити CV",
+    "ui.cta": "Зв’язатись",
+    "ui.view": "Вигляд радара",
+    "ui.open": "Відкрити мапу",
+    "hero.lead_src": "I design products where the logic gets complicated",
+    "hero.sub_src": "Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between."
+  },
+  "projects": [
+    {
+      "slug": "nova-poshta",
+      "name": "Нова Пошта",
+      "service": "UX-дослідження",
+      "industry": "Реальний замовник · курс Projector",
+      "desc": "UX-дослідження бізнес-кабінету й hi-fi прототип двох сценаріїв, протестований на 5 людях. Вела команду з 4 дизайнерів."
+    },
+    {
+      "slug": "asvida",
+      "name": "АСВІДА",
+      "service": "Сайт",
+      "industry": "Civic · ГО · 2026",
+      "desc": "Сайт громадської організації з відкритих даних: аудит, структура, увесь дизайн і система стилів та компонентів для Webflow."
+    },
+    {
+      "slug": "tripstone",
+      "name": "TripStone",
+      "service": "UX-аудит і правки",
+      "industry": "Travel · AI · 2026",
+      "desc": "AI-планувальник подорожей: дискавері в Amplitude, конкуренти й перевірка доступності."
+    },
+    {
+      "slug": "open-kharkiv",
+      "name": "Open Kharkiv",
+      "service": "Редизайн застосунку",
+      "industry": "CivicTech · 2025–2026",
+      "desc": "Міський застосунок Харкова. Чотири кольорові режими на одних токенах, текст витримує збільшення до 160%."
+    },
+    {
+      "slug": "numa",
+      "name": "Numa",
+      "service": "iOS-застосунок",
+      "industry": "HealthTech · 2026",
+      "desc": "Застосунок для здоров’я всієї родини: план дня, медкарти й лист лікарю в один тап. У розробці."
+    },
+    {
+      "slug": "lunora",
+      "name": "Lunora",
+      "service": "Мобільний застосунок",
+      "industry": "FinTech · 2025",
+      "desc": "Платежі за підписки, побудовані навколо станів обробки, помилки й таймауту, доопрацьовані після чотирьох юзабіліті-тестів."
+    },
+    {
+      "slug": "gora",
+      "name": "GORA",
+      "service": "Сайт і бронювання",
+      "industry": "Hospitality · 2026",
+      "desc": "Сайт із бронюванням будиночків у лісах Західної Вірджинії – від головної до букінгу. Працює на gorastay.com."
+    },
+    {
+      "slug": "ulovo",
+      "name": "Ulovo",
+      "service": "iOS-застосунок · єдина дизайнерка",
+      "industry": "Outdoor · 2026",
+      "desc": "Прогноз клювання для рибалок: активність по годинах, погода і Місяць. 12 флоу й 86 екранів, у розробці."
+    }
+  ],
+  "nodes": [
+    {
+      "slug": "tripstone",
+      "name": "TripStone",
+      "domain": "Travel",
+      "x": 195,
+      "y": 195,
+      "meta": "Travel · AI · 2026",
+      "body": "UX-аудит і правки AI-планувальника подорожей."
+    },
+    {
+      "slug": "numa",
+      "name": "Numa",
+      "domain": "HealthTech",
+      "x": -265,
+      "y": -76,
+      "meta": "HealthTech · iOS · 2026",
+      "body": "Медкарта для всієї родини."
+    },
+    {
+      "slug": "ulovo",
+      "name": "Ulovo",
+      "domain": "Outdoor",
+      "x": 48,
+      "y": -272,
+      "meta": "Outdoor · iOS · 2026",
+      "body": "Прогноз клювання для рибалок. 12 флоу й 86 екранів, у розробці."
+    },
+    {
+      "slug": "lunora",
+      "name": "Lunora",
+      "domain": "FinTech",
+      "x": 158,
+      "y": -106,
+      "meta": "FinTech · Мобільний · 2025",
+      "body": "Платіжні стани, чотири юзабіліті-тести."
+    },
+    {
+      "slug": "open-kharkiv",
+      "name": "Open Kharkiv",
+      "domain": "CivicTech",
+      "x": -106,
+      "y": 158,
+      "meta": "CivicTech · Мобільний · 2025–2026",
+      "body": "Редизайн міського застосунку, чотири режими."
+    },
+    {
+      "slug": "asvida",
+      "name": "АСВІДА",
+      "domain": "CivicTech",
+      "x": 0,
+      "y": -276,
+      "meta": "CivicTech · Веб · 2026",
+      "body": "Сайт ГО з відкритих даних, від аудиту до передачі. Працює."
+    },
+    {
+      "slug": "nova-poshta",
+      "name": "Нова Пошта",
+      "domain": "Logistics",
+      "x": -60,
+      "y": -85,
+      "meta": "Logistics · Веб · 2024",
+      "body": "UX-дослідження бізнес-кабінету, команда з 4."
+    }
+  ],
+  "facts": [
+    [
+      [
+        "Product designer",
+        "в Involve.software"
+      ],
+      [
+        "Middle з",
+        "листопада 2025"
+      ],
+      [
+        "FinTech, HealthTech",
+        "і CivicTech"
+      ]
+    ],
+    [
+      [
+        "Фриланс",
+        "з 2024"
+      ],
+      [
+        "Живу у",
+        "Фано, Італія"
+      ],
+      [
+        "Українська, англійська",
+        "й італійська"
+      ]
+    ],
+    [
+      [
+        "Магістр з дизайну,",
+        "ЛНАМ, Львів"
+      ],
+      [
+        "Projector Institute,",
+        "2023–2025"
+      ],
+      [
+        "Курси: веб, UX,",
+        "мобільні застосунки"
+      ]
+    ]
+  ],
+  "record": [
+    {
+      "figure": "10 років власного бренду",
+      "lead": "N.I.N.A.Design, одяг і лайфстайл.",
+      "detail": "З 2013 до 2024 – до переходу в продуктовий дизайн."
+    },
+    {
+      "figure": "32 комерційні сайти",
+      "lead": "Для клієнтів і студій.",
+      "detail": "Серед них GORA – сайт лісових будиночків із бронюванням, запущений у Webflow."
+    },
+    {
+      "figure": "5 мобільних застосунків",
+      "lead": "HealthTech, FinTech, CivicTech, Outdoor.",
+      "detail": "Numa, Open Kharkiv, Ulovo, Lunora й інвестиційна платформа під NDA."
+    },
+    {
+      "figure": "800+ people in the club",
+      "lead": "Product Design Club.",
+      "detail": "A community I founded and run, with weekly design coffees."
+    },
+    {
+      "figure": "100+ hours of mentoring",
+      "lead": "8 designers, one-to-one.",
+      "detail": "I also write about product design, accessibility and AI on DOU."
+    }
+  ],
+  "focus": [
+    {
+      "tab": "Архітектура",
+      "tab_sub": "Інформаційна архітектура й флоу",
+      "title": "Три вкладки й один «+».",
+      "body": "Numa: Головна, Медкарти й Календар на щодень і один «+», який додає будь-який з 11 типів записів.",
+      "case": "numa",
+      "scene": "stage_arch"
+    },
+    {
+      "tab": "Стани",
+      "tab_sub": "Завантаження, помилки й крайні випадки",
+      "title": "Processing, failed, timeout.",
+      "body": "Lunora: двоє з чотирьох не розуміли, що відбувається під час довгої обробки. Тож я додала кільце прогресу з галочками – далі повторний тест.",
+      "case": "lunora",
+      "scene": "stage_states"
+    },
+    {
+      "tab": "Доступність",
+      "tab_sub": "Контраст, розмір тексту й теми",
+      "title": "Читається і на 160%.",
+      "body": "Open Kharkiv: чотири кольорові режими на одних токенах, а інтерфейс тримається, коли текст збільшують до 160%.",
+      "case": "open-kharkiv",
+      "scene": "stage_a11y"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Viktoriia O.",
+      "role": "UX/UI-дизайнерка · моя учениця",
+      "source": "Відгук через цей сайт · лис 2026",
+      "quote": "«Ніна – чудова менторка. Ми знайшли спільну мову з першої ж сесії. Вона вдумливо, по-вчительськи підійшла до того, що треба змінити в моєму портфоліо, і сьогодні я працюю зовсім не так, як раніше.»",
+      "more": "«Вона показала, як робити дослідження, але не водила мене за руку: я мала відстоювати свою позицію й пояснювати дизайн-рішення. Вона допомогла мені побачити, що в дизайні ніхто не скаже тобі точно, що робити, тож треба самій розуміти, чому все працює саме так. Багато тем я досліджувала сама – з власного бажання, а не з обов’язку. Ми рухалися в моєму темпі, без шкільних дедлайнів, і домовитися про сесії було легко.»",
+      "cite": "",
+      "clamp_id": "t-vo"
+    },
+    {
+      "name": "Viktoria D.",
+      "role": "UI/UX-дизайнерка · моя учениця",
+      "source": "Рекомендація в LinkedIn · вер 2026",
+      "quote": "«Вона ніколи не дає готових відповідей – завжди ставить правильні запитання й змушує переосмислювати, а це веде до глибокого розуміння й дивовижних результатів.»",
+      "more": "«За час менторства я стала впевненішою у своїх дизайн-рішеннях і свідомішою в тому, як підходжу до задач.»",
+      "cite": "https://www.linkedin.com/in/nina-voytovych/details/recommendations/",
+      "clamp_id": ""
+    },
+    {
+      "name": "Ivan Andrieiev",
+      "role": "Технічний проджект-менеджер в Involve.software",
+      "source": "Коментар у LinkedIn",
+      "quote": "«Працював разом з Ніною в одній компанії, її тонкий підхід до розуміння дизайну запав мені душу»",
+      "more": "",
+      "cite": "",
+      "clamp_id": ""
+    }
+  ]
+}

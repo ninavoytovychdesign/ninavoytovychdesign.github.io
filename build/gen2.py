@@ -35,6 +35,67 @@ def _load_cases(lang):
   return out
 
 cases = _load_cases('uk' if UA else 'en')
+
+# The blocks of the home page: cards, radar nodes and the text around them.
+CONTENT = json.load(open(os.path.join(HERE, 'content', 'uk.json' if UA else 'en.json'), encoding='utf-8'))
+T = CONTENT['text']
+
+def facts_html():
+  return ''.join('<ul>' + ''.join(
+    f'<li{" class=\"mk\"" if i == 0 else ""}><span>{a}</span> <span>{b}</span></li>'
+    for i, (a, b) in enumerate(g)) + '</ul>' for g in CONTENT['facts']).replace('</ul><ul>', '</ul>\n<ul>')
+
+def focus_tabs():
+  """The second tab is the one that opens, as on the site."""
+  out = []
+  for i, f in enumerate(CONTENT['focus'], 1):
+    on = 'true' if i == 2 else 'false'
+    out.append(f'<button class="focus-tab" role="tab" id="ft-{i}" aria-controls="fp-{i}" '
+               f'aria-selected="{on}" tabindex="{0 if i == 2 else -1}">'
+               f'<span class="big">{f["tab"]}</span><span class="sub">{f["tab_sub"]}</span></button>')
+  return '\n          '.join(out)
+
+def focus_panels():
+  out = []
+  for i, f in enumerate(CONTENT['focus'], 1):
+    out.append(
+      f'<div role="tabpanel" id="fp-{i}" aria-labelledby="ft-{i}"{"" if i == 2 else " hidden"}>\n'
+      f'          {globals()[f["scene"]]()}\n'
+      f'          <p class="title">{f["title"]}</p>\n'
+      f'          <p class="body">{f["body"]}</p>\n'
+      f'          <a class="tlink tlink--inv" href="work/{f["case"]}.html">Read the case '
+      f'<span class="arrow" aria-hidden="true">→</span></a>\n        </div>')
+  return '\n        '.join(out)
+
+def testimonials_html():
+  """One card per testimonial. Only the first is clamped with a “Read more” button;
+  a card with cite links back to where the words were published."""
+  # The Ukrainian page has always carried these three spans on one line.
+  NL, IND = ('\n', '        ') if not UA else ('', ' ')
+  out = []
+  for t in CONTENT['testimonials']:
+    bq = '<blockquote lang="{QL}"'.replace('{QL}', QLANG)
+    if t['clamp_id']: bq += f' class="t-clamp" id="{t["clamp_id"]}"'
+    if t['cite']: bq += f' cite="{t["cite"]}"'
+    body = f'<p class="t-quote">{t["quote"]}</p>'
+    if t['more']: body += f'\n        <p class="t-more">{t["more"]}</p>'
+    if t['clamp_id']: body = f'<div class="t-body">\n        {body}\n        </div>'
+    more_btn = ''
+    if t['clamp_id']:
+      more_btn = (f'\n      <button type="button" class="t-toggle tlink" aria-expanded="false" '
+                  f'aria-controls="{t["clamp_id"]}" data-more="Read more" data-less="Show less" hidden>Read more</button>')
+    out.append(
+      f'<figure class="t-card reveal">\n      <figcaption class="t-who">{NL}'
+      f'{IND}<span class="t-name">{t["name"]}</span>{NL}'
+      f'{IND}<span class="t-role">{t["role"]}</span>{NL}'
+      f'{IND}<span class="t-src">{t["source"]}</span>{NL}'
+      f'      </figcaption>\n      {bq}>\n        {body}\n      </blockquote>{more_btn}\n    </figure>')
+  return '\n    '.join(out)
+
+def record_html():
+  return ''.join(
+    f'<li class="reveal"><p class="h40">{r["figure"]}</p><div><p class="lead">{r["lead"]}</p>'
+    f'<p class="detail">{r["detail"]}</p></div></li>' for r in CONTENT['record'])
 E = html.escape
 import it_tr
 import port as PORT
@@ -66,24 +127,7 @@ COVER = {
   'gora':('gora.webp',1320,824,True), 'asvida':('asvida.webp',1320,824,True),
   'numa':('numa.webp',1980,1236,True), 'nova-poshta':('nova-poshta-wide.webp',2688,1168,True),
 }
-P = NDA.P + [
- dict(slug='nova-poshta', name='Nova Poshta', service='UX research', industry='Real client · Projector course',
-      desc='UX research for the business account and a hi-fi prototype of two scenarios, tested with 5 people. I led a team of 4 designers.'),
- dict(slug='asvida', name='ODA', service='Website', industry='Civic · NGO · 2026',
-      desc='Website of an open data NGO: audit, structure, the full design and a system of styles and components for Webflow.'),
- dict(slug='tripstone', name='TripStone', service='UX audit and fixes', industry='Travel · AI · 2026',
-      desc='An AI travel planner: discovery with Amplitude, competitors and an accessibility pass, then the unlock flow and trip settings.'),
- dict(slug='open-kharkiv', name='Open Kharkiv', service='App redesign', industry='CivicTech · 2025–2026',
-      desc='Kharkiv’s city app, redesigned with one other designer. Four colour modes on one token set, text holds up at 160%.'),
- dict(slug='numa', name='Numa', service='iOS app', industry='HealthTech · 2026',
-      desc='A family health app: a daily plan, health records and a letter to the doctor in one tap. In development.'),
- dict(slug='lunora', name='Lunora', service='Mobile app', industry='FinTech · 2025',
-      desc='Subscription payments built around processing, failed and timeout states, refined after four usability tests.'),
- dict(slug='gora', name='GORA', service='Website and booking', industry='Hospitality · 2026',
-      desc='A website with booking for forest cabins in West Virginia, from home page to booking flow. Live at gorastay.com.'),
- dict(slug='ulovo', name='Ulovo', service='iOS app', industry='Outdoor · 2026',
-      desc='Bite forecast for anglers: activity by the hour, weather and moon. 12 flows and 86 screens, in development.'),
-]
+P = NDA.P + [dict(**p) for p in CONTENT['projects']]
 if UA:
   U.P_UA.update(NDA.P_UA); U.NAME_UA.update(NDA.NAME_UA); U.IN_SHORT_UA.update(NDA.IN_SHORT_UA)
   U.TR = list(NDA.TR) + U.TR
@@ -393,15 +437,8 @@ RINGS = [104, 190, 276]
 YEARS = ['2024', '2025', '2026']
 RADAR_HIDE = {'ulovo'}   # cases kept in Work / Projects but taken off the radar and the 3D map
 def NODES_V(): return [n for n in NODES if n[0] not in RADAR_HIDE]
-NODES = [  # slug, name, domain, x, y relative to radar centre (Figma 17:338), card meta, card body
-  ('tripstone','TripStone','Travel',195,195,'Travel · AI · 2026','UX audit and fixes for an AI travel planner.'),
-  ('numa','Numa','HealthTech',-265,-76,'HealthTech · iOS · 2026','A health record for the whole family.'),
-  ('ulovo','Ulovo','Outdoor',48,-272,'Outdoor · iOS · 2026','Bite forecast for anglers. 12 flows, 86 screens.'),
-  ('lunora','Lunora','FinTech',158,-106,'FinTech · Mobile · 2025','Payment states, four usability tests.'),
-  ('open-kharkiv','Open Kharkiv','CivicTech',-106,158,'CivicTech · Mobile · 2025–2026','City app redesign. Four colour modes, text at 160%.'),
-  ('asvida','ODA','CivicTech',0,-276,'CivicTech · Web · 2026','Open data NGO site, from audit to handoff. Live.'),
-  ('nova-poshta','Nova Poshta','Logistics',-60,-85,'Logistics · Web · 2024','UX research of the business account, a team of 4.'),
-]
+NODES = [(n['slug'], n['name'], n['domain'], n['x'], n['y'], n['meta'], n['body'])
+         for n in CONTENT['nodes']]
 CASE_COLOR = {'asvida':'#2CC8B2','lunora':'#6C58CE','ulovo':'#3778B8','tripstone':'#D07A44','gora':'#9C5C27','open-kharkiv':'#1C7154','numa':'#B5D640','nova-poshta':'#DA291C'}
 # Domain label centres, Figma coordinates relative to the radar centre (720, 542)
 DOMAINS = [('FinTech',1013,346),('Outdoor',864,226),('CivicTech',499,810),('HealthTech',402,375),('Travel',348,604)]
@@ -624,8 +661,8 @@ def home():
   o += nav('', 'top', home=True)
   o += f'''<main id="main">
 <section class="hero wrap" id="top" data-spy="top" aria-labelledby="hero-title">
-  <p class="hero-status"><span class="dot" aria-hidden="true"></span>At Involve.software</p>
-  <h1 class="hero-title" id="hero-title">Product Designer</h1>
+  <p class="hero-status"><span class="dot" aria-hidden="true"></span>{T["hero.status"]}</p>
+  <h1 class="hero-title" id="hero-title">{T["hero.title"]}</h1>
   <div class="hero-stage">
     <div class="radar-cell">
       {radar_html()}
@@ -636,8 +673,8 @@ def home():
     <div class="hero-bottom">
       <div class="hero-intro">
         <div class="hero-desc">
-          <p class="lead">I design products where the logic gets complicated</p>
-          <p class="sub">Working across FinTech, HealthTech and CivicTech – from onboarding and payments to the states in between.</p>
+          <p class="lead">{T["hero.lead_src"]}</p>
+          <p class="sub">{T["hero.sub_src"]}</p>
         </div>
         <div class="hero-cta">
           <button type="button" class="btn" data-modal="contact">Contact me</button>
@@ -661,11 +698,9 @@ def home():
   <div class="row">
     <span class="label" id="about-h">About</span>
     <div>
-      <p class="h64 statement reveal">I design the structure, states and text of an interface – <span>the things people notice only when they don’t work.</span></p>
+      <p class="h64 statement reveal">{T["about.statement"]}<span>{T["about.statement_em"]}</span></p>
       <div class="facts facts--photo reveal"><img class="me" src="{AP}assets/nina-voytovych.webp" alt="Nina Voytovych" width="675" height="675" loading="lazy" decoding="async">
-        <ul><li class="mk"><span>Product designer at</span> <span>Involve.software</span></li><li><span>Middle since</span> <span>November 2025</span></li><li><span>FinTech, HealthTech</span> <span>and CivicTech</span></li></ul>
-        <ul><li class="mk"><span>Freelance</span> <span>since 2024</span></li><li><span>Based in</span> <span>Fano, Italy</span></li><li><span>Ukrainian, English</span> <span>and Italian</span></li></ul>
-        <ul><li class="mk"><span>MA in Design,</span> <span>Lviv Academy of Arts</span></li><li><span>Projector Institute,</span> <span>2023–2025</span></li><li><span>Courses in web, UX</span> <span>and mobile apps</span></li></ul>
+        {facts_html()}
       </div>
       {pubs_block()}
     </div>
@@ -675,7 +710,7 @@ def home():
 <section class="work wrap" id="work" data-spy="work" aria-labelledby="work-h">
   <div class="work-head">
     <span class="label">Work</span>
-    <h2 class="h64" id="work-h">Selected work</h2>
+    <h2 class="h64" id="work-h">{T["work.title"]}</h2>
     <a class="tlink" href="work/index.html">All projects <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="work-grid">
@@ -692,36 +727,17 @@ def home():
   <div class="wrap">
     <div class="work-head focus-head">
       <span class="label">Focus</span>
-      <h2 class="h64" id="focus-h">What I’m strongest at</h2>
+      <h2 class="h64" id="focus-h">{T["focus.title"]}</h2>
     </div>
     <div class="focus-grid">
       <div>
         <div class="focus-list" role="tablist" aria-label="Focus areas" aria-orientation="vertical">
-          <button class="focus-tab" role="tab" id="ft-1" aria-controls="fp-1" aria-selected="false" tabindex="-1"><span class="big">Architecture</span><span class="sub">Information architecture and flows</span></button>
-          <button class="focus-tab" role="tab" id="ft-2" aria-controls="fp-2" aria-selected="true" tabindex="0"><span class="big">States</span><span class="sub">Loading, errors and edge cases</span></button>
-          <button class="focus-tab" role="tab" id="ft-3" aria-controls="fp-3" aria-selected="false" tabindex="-1"><span class="big">Accessibility</span><span class="sub">Contrast, text size and themes</span></button>
+          {focus_tabs()}
           <span class="focus-pos" aria-hidden="true">02 / 03</span>
         </div>
       </div>
       <div class="focus-card">
-        <div role="tabpanel" id="fp-1" aria-labelledby="ft-1" hidden>
-          {stage_arch()}
-          <p class="title">Three tabs and one “+”.</p>
-          <p class="body">Numa: Home, Records and Calendar for everyday use, and a single “+” that adds any of 11 entry types.</p>
-          <a class="tlink tlink--inv" href="work/numa.html">Read the case <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <div role="tabpanel" id="fp-2" aria-labelledby="ft-2">
-          {stage_states()}
-          <p class="title">Processing, failed, timeout.</p>
-          <p class="body">Lunora: 2 of 4 people couldn’t tell what was happening during long processing. So I added a progress ring with checkmarks – retest is next.</p>
-          <a class="tlink tlink--inv" href="work/lunora.html">Read the case <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <div role="tabpanel" id="fp-3" aria-labelledby="ft-3" hidden>
-          {stage_a11y()}
-          <p class="title">Still readable at 160%.</p>
-          <p class="body">Open Kharkiv: four colour modes on one token set, and the interface holds up when people scale text to 160%.</p>
-          <a class="tlink tlink--inv" href="work/open-kharkiv.html">Read the case <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
+        {focus_panels()}
       </div>
     </div>
   </div>
@@ -731,13 +747,9 @@ def home():
   <div class="row">
     <span class="label">Track record</span>
     <div>
-      <h2 class="h64 reveal" id="record-h">New to the title.<br>Not new to building things.</h2>
+      <h2 class="h64 reveal" id="record-h">{T["record.title"]}</h2>
       <ul>
-        <li class="reveal"><p class="h40">10 years running my own brand</p><div><p class="lead">N.I.N.A.Design, fashion and lifestyle.</p><p class="detail">From 2013 to 2024 – before I moved into product design.</p></div></li>
-        <li class="reveal"><p class="h40">32 commercial websites</p><div><p class="lead">Client and studio work.</p><p class="detail">Including GORA, a forest cabin site with booking, launched on Webflow.</p></div></li>
-        <li class="reveal"><p class="h40">5 mobile apps</p><div><p class="lead">HealthTech, FinTech, CivicTech, Outdoor.</p><p class="detail">Numa, Open Kharkiv, Ulovo, Lunora and an investment platform under NDA.</p></div></li>
-        <li class="reveal"><p class="h40">800+ people in the club</p><div><p class="lead">Product Design Club.</p><p class="detail">A community I founded and run, with weekly design coffees.</p></div></li>
-        <li class="reveal"><p class="h40">100+ hours of mentoring</p><div><p class="lead">8 designers, one-to-one.</p><p class="detail">I also write about product design, accessibility and AI on DOU.</p></div></li>
+        {record_html()}
       </ul>
     </div>
   </div>
@@ -753,41 +765,7 @@ def home():
     </div>
   </div>
   <div class="t-grid" id="t-track" tabindex="0" aria-label="Testimonials, newest first">
-    <figure class="t-card reveal">
-      <figcaption class="t-who">
-        <span class="t-name">Viktoriia O.</span>
-        <span class="t-role">UX/UI Designer · my mentee</span>
-        <span class="t-src">Testimonial via this site · Nov 2026</span>
-      </figcaption>
-      <blockquote lang="{QLANG}" class="t-clamp" id="t-vo">
-        <div class="t-body">
-        <p class="t-quote">“Nina is a wonderful mentor. We clicked from our very first session. She took a thoughtful, teacher-like approach to what needed to change in my portfolio, and today I work very differently than I did before.”</p>
-        <p class="t-more">“She showed me how to do research, but she didn’t hold my hand: I had to defend my position and explain my design decisions. She helped me see that in design nobody tells you exactly what to do, so you need to understand for yourself why things work the way they do. I explored many topics on my own, by choice rather than obligation. We moved at my pace, without school-style deadlines, and scheduling sessions was easy.”</p>
-        </div>
-      </blockquote>
-      <button type="button" class="t-toggle tlink" aria-expanded="false" aria-controls="t-vo" data-more="Read more" data-less="Show less" hidden>Read more</button>
-    </figure>
-    <figure class="t-card reveal">
-      <figcaption class="t-who">
-        <span class="t-name">Viktoria D.</span>
-        <span class="t-role">UI/UX Designer · my mentee</span>
-        <span class="t-src">LinkedIn recommendation · Sep 2026</span>
-      </figcaption>
-      <blockquote lang="{QLANG}" cite="https://www.linkedin.com/in/nina-voytovych/details/recommendations/">
-        <p class="t-quote">“She never simply gives the answers – she always asks the right questions, and challenges thinking, which results in deep insights and astonishing results.”</p>
-        <p class="t-more">“Throughout our mentorship, I became more confident in my design decisions and more intentional about the way I approach problems.”</p>
-      </blockquote>
-    </figure>
-    <figure class="t-card reveal">
-      <figcaption class="t-who">
-        <span class="t-name">Ivan Andrieiev</span>
-        <span class="t-role">Technical Project Manager at Involve.software</span>
-        <span class="t-src">LinkedIn comment · translated</span>
-      </figcaption>
-      <blockquote lang="{QLANG}">
-        <p class="t-quote">“I worked with Nina at the same company. Her subtle approach to understanding design really stayed with me.”</p>
-      </blockquote>
-    </figure>
+    {testimonials_html()}
   </div>
   <div class="t-actions">
     <button type="button" class="btn btn--ink" data-modal="testimonial">Leave a testimonial</button>
