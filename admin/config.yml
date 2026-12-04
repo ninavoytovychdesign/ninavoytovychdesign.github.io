@@ -8,7 +8,6 @@ backend:
 site_url: https://ninavoytovych.com
 display_url: https://ninavoytovych.com
 app_title: Portfolio CMS
-locale: uk
 
 logo:
   src: /favicon.ico
