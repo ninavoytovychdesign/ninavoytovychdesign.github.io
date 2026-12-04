@@ -133,6 +133,7 @@ collections:
 
   - name: home
     label: "Головна сторінка"
+    i18n: true
     files:
       - name: content
         label: "Тексти головної"
