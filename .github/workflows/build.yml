@@ -22,6 +22,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Work under NDA must not reach this repository — in any form, not only as pages.
+      # This checks every tracked file, by path and by content, and stops the build.
+      - name: No NDA material in the repository
+        run: |
+          bad=$(git ls-files | grep -Ei 'investment-platform|varto' || true)
+          hits=$(git grep -lEi 'varto' -- . ':!.github/workflows/build.yml' || true)
+          if [ -n "$bad$hits" ]; then
+            echo "::error::NDA material found in the repository:"
+            printf '%s\n' "$bad" "$hits" | sed '/^$/d'
+            exit 1
+          fi
+          echo "Clean."
+
       - name: Is the contact address set
         id: contact
         env:
