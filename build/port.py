@@ -400,10 +400,11 @@ def header(s, lang, home):
   for code in ('EN', 'UA', 'IT'):
     fn = 'Nina_Voytovych_CV_Product_Designer_%s.pdf' % code
     cur_attr = ' aria-current="true"' if fn == cv_file else ''
-    cv_items += ('<li><a href="%s/%s" download%s><span>%s</span>'
+    cv_items += ('<li><a href="%s/%s" download%s data-goatcounter-click="cv-%s"'
+                 ' data-goatcounter-title="CV downloaded (%s)"><span>%s</span>'
                  '<svg class="ico-dl" viewBox="0 0 16 16" aria-hidden="true">'
                  '<path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13h11"/></svg></a></li>'
-                 % (cv_base, fn, cur_attr, code))
+                 % (cv_base, fn, cur_attr, code.lower(), code, code))
   dl_ico = ('<svg class="ico-dl" viewBox="0 0 16 16" aria-hidden="true">'
             '<path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13h11"/></svg>')
   cv = ('<div class="cv-dd"><button type="button" class="nav-cv cv-btn" aria-haspopup="true"'
@@ -413,7 +414,7 @@ def header(s, lang, home):
   dd = (f'<div class="lang-dd"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">'
         f'<span class="sr-only">{h["lang"]}</span>{h["code"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button>'
         f'<ul class="lang-menu" id="lang-menu" role="list" hidden>{items}</ul></div>')
-  cta = f'<a class="btn nav-cta" href="#contact"{" data-nav=\"contact\"" if home else ""} data-modal="contact">{h["cta"]}</a>'
+  cta = f'<a class="btn nav-cta" href="#contact"{" data-nav=\"contact\"" if home else ""} data-modal="contact" data-goatcounter-click="contact-nav" data-goatcounter-title="Contact from the header">{h["cta"]}</a>'
   pill = f'{nav_open}{links}{wordmark}<span class="nav-end">{cv}{dd}{cta}</span>'
   return s[:m.start()] + pill + s[m.end():]
 

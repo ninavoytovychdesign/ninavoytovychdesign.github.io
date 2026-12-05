@@ -219,7 +219,10 @@ CV = AP + 'assets/cv/Nina_Voytovych_CV_Product_Designer_%s.pdf' % (LANG or 'en')
 def lang_href(root, to):
   # the same page in another language: en lives at the site root, ua and it in subfolders
   base = f'{root}../' if (UA or IT) else root
-  return f'{base}{CUR_REL}' if to == 'en' else f'{base}{to}/{CUR_REL}'
+  # The home page of each language is the folder itself, as its canonical URL says;
+  # linking to index.html there would split one page into two in the analytics.
+  rel = '' if CUR_REL == 'index.html' else CUR_REL
+  return f'{base}{rel}' if to == 'en' else f'{base}{to}/{rel}'
 def alt_href(root):
   return lang_href(root, 'en' if (UA or IT) else 'ua')
 
@@ -243,7 +246,14 @@ def analytics():
   # Counts only on the live site (github.io), not in previews; no cookies
   if not GC_CODE: return ''
   return ("<script>if(" + json.dumps(HOSTS) + ".indexOf(location.hostname)>-1){var s=document.createElement('script');"
-          f"s.async=1;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://{GC_CODE}.goatcounter.com/count';document.head.appendChild(s);}}</script>\n")
+          f"s.async=1;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://{GC_CODE}.goatcounter.com/count';document.head.appendChild(s);"
+          "var e=document.querySelector('.case-body section:last-of-type');"
+          "if(e&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(en){"
+          "if(en[0].isIntersecting){o.disconnect();"
+          "var p=location.pathname.split('/').pop().replace('.html','');"
+          "if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count("
+          "{path:'read-'+p,title:'Case read to the end',event:true});}},{threshold:0.6});o.observe(e);}"
+          "}</script>\n")
 
 def head(title, desc, root, extra=''):
   return f'''<!DOCTYPE html>
@@ -282,9 +292,9 @@ def head(title, desc, root, extra=''):
 '''
 
 def nav(root, current, home=False):
-  links = [('Home', '#top' if home else f'{root}index.html', 'top'),
-           ('Projects', '#work' if home else f'{root}index.html#work', 'work'),
-           ('About', '#about' if home else f'{root}index.html#about', 'about'),
+  links = [('Home', '#top' if home else f'{root}', 'top'),
+           ('Projects', '#work' if home else f'{root}#work', 'work'),
+           ('About', '#about' if home else f'{root}#about', 'about'),
            ('Contact', '#contact', 'contact')]
   def a(l, h, k, cls):
     attrs = f' data-nav="{k}"' if home else ''
@@ -391,15 +401,15 @@ def footer(root):
         <span class="fm-live sr-only" role="status" aria-live="polite"></span>
       </div>
       <p class="foot-now" data-day="– working hours" data-off="– outside working hours, I’ll reply within a day" hidden>In Fano it’s <time class="fn-t"></time> <span class="fn-s"></span></p>
-      <div class="foot-actions"><button type="button" class="btn btn--ink" data-modal="contact">Contact me</button>{'<a class="tlink foot-cv" href="' + root + CV + '" download>Download CV<svg class="ico-dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13h11"/></svg></a>' if PORT.SHOW_CV else ''}</div>
+      <div class="foot-actions"><button type="button" class="btn btn--ink" data-modal="contact" data-goatcounter-click="contact-foot" data-goatcounter-title="Contact from the footer">Contact me</button>{'<a class="tlink foot-cv" href="' + root + CV + '" download data-goatcounter-click="cv-foot" data-goatcounter-title="CV from the footer">Download CV<svg class="ico-dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13h11"/></svg></a>' if PORT.SHOW_CV else ''}</div>
     </div>
     <div class="sign-off">
       <p class="foot-word" aria-hidden="true">Nina Voytovych</p>
       <div class="foot-bar">
         <span>© 2026 Nina Voytovych | Fano, Italy</span>
         <nav aria-label="Elsewhere">
-          <a href="https://linkedin.com/in/nina-voytovych" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.behance.net/ninavoytovych" target="_blank" rel="noopener">Behance</a>
+          <a href="https://linkedin.com/in/nina-voytovych" target="_blank" rel="noopener" data-goatcounter-click="ext-linkedin">LinkedIn</a>
+          <a href="https://www.behance.net/ninavoytovych" target="_blank" rel="noopener" data-goatcounter-click="ext-behance">Behance</a>
           <a href="https://dou.ua/users/nina-voytovych/" target="_blank" rel="noopener">DOU</a>
         </nav>
       </div>
@@ -437,7 +447,7 @@ def pcard(slug, root, full=False, level=3):
   <a class="media" href="{url}" tabindex="-1" aria-hidden="true">{cover_img(slug, root, alt="", compact=not full)}</a>
   <div class="meta"><h{level} class="name">{p["name"]}</h{level}><span class="svc">{p["service"]}</span><span>{p["industry"]}</span></div>
   <p class="desc">{p["desc"]}</p>
-  <a class="tlink" href="{url}">{'Read the project' if p['slug'] == 'asvida' else 'Read the case'}<span class="sr-only"> – {E(p["name"])}</span> <span class="arrow" aria-hidden="true">→</span></a>
+  <a class="tlink" href="{url}" data-goatcounter-click="open-{slug}" data-goatcounter-title="Case opened from a card: {slug}">{'Read the project' if p['slug'] == 'asvida' else 'Read the case'}<span class="sr-only"> – {E(p["name"])}</span> <span class="arrow" aria-hidden="true">→</span></a>
 </article>'''
 
 def more_tile():
@@ -512,7 +522,7 @@ def radar_html():
     if cov: cov += '?v=' + _h.md5(open(SITE+'/'+cov[len(AP):] if AP else SITE+'/'+cov,'rb').read()).hexdigest()[:8]
     light = ' data-light="1"' if COVER[slug][3] else ''
     cls = 'radar-node' + (' left' if x < 0 or x > 150 else '') + (' r-edge' if x > 100 else '') + (' l-edge' if x < -200 else '')
-    nodes += (f'<a class="{cls}" href="work/{slug}.html" data-key="{slug}" data-name="{E(name)}" data-domain="{dom}" data-x="{x}" data-y="{y}" '
+    nodes += (f'<a class="{cls}" href="work/{slug}.html" data-goatcounter-click="radar-{slug}" data-key="{slug}" data-name="{E(name)}" data-domain="{dom}" data-x="{x}" data-y="{y}" '
               f'data-meta="{E(meta)}" data-body="{E(body)}" data-cover="{cov}"{light} style="--c:{CASE_COLOR[slug]};left:{px(x+280)};top:{px(y+280)};--d:{1.1+ring*0.35+i*0.04:.2f}s" '
               f'aria-label="{name}, {dom}, {YEARS[ring]}"><span class="mk" aria-hidden="true"></span><span class="lb">{name}<span class="ty">{NODE_TYPE[slug][1 if UA else 0]}</span></span></a>')
   return f'''<div class="radar" role="group" aria-label="Project map: rings are years, 2024 inside to 2026 outside; sectors are domains">
@@ -693,7 +703,7 @@ def home():
           <p class="sub">{T["hero_sub_src"]}</p>
         </div>
         <div class="hero-cta">
-          <button type="button" class="btn" data-modal="contact">Contact me</button>
+          <button type="button" class="btn" data-modal="contact" data-goatcounter-click="contact-hero" data-goatcounter-title="Contact from the first screen">Contact me</button>
           {f'<a class="btn btn--line" href="{CV}" download>Download CV</a>' if PORT.SHOW_CV else ''}
         </div>
       </div>
@@ -784,8 +794,8 @@ def home():
     {testimonials_html()}
   </div>
   <div class="t-actions">
-    <button type="button" class="btn btn--ink" data-modal="testimonial">Leave a testimonial</button>
-    <a class="tlink t-link" href="https://www.linkedin.com/in/nina-voytovych/details/recommendations/" target="_blank" rel="noopener">All recommendations on LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
+    <button type="button" class="btn btn--ink" data-modal="testimonial" data-goatcounter-click="testimonial-open" data-goatcounter-title="Testimonial form opened">Leave a testimonial</button>
+    <a class="tlink t-link" href="https://www.linkedin.com/in/nina-voytovych/details/recommendations/" target="_blank" rel="noopener" data-goatcounter-click="ext-linkedin-recs">All recommendations on LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 </main>
@@ -1405,7 +1415,7 @@ def work_index():
   btns = ''.join(f'<li><button type="button" class="filter" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lb}<span class="cnt">{n}</span></button></li>' for k, lb, n in flt)
   o += f'''<main id="main"><section class="work work-index wrap">
   <div class="work-head wi-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
     <h1 class="h64">All projects</h1>
     <ul class="filters" role="list" aria-label="Filter projects">{btns}</ul>
   </div>
