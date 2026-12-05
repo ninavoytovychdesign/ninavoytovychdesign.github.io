@@ -713,7 +713,7 @@ def home():
     <span class="label" id="about-h">About</span>
     <div>
       <p class="h64 statement reveal">{T["about"]["statement"]}<span>{T["about"]["statement_em"]}</span></p>
-      <div class="facts facts--photo reveal"><img class="me" src="{AP}assets/nina-voytovych-2.webp" alt="Nina Voytovych" width="675" height="675" loading="lazy" decoding="async">
+      <div class="facts facts--photo reveal"><img class="me" src="{AP}assets/nina-voytovych-3.webp" alt="Nina Voytovych" width="675" height="675" loading="lazy" decoding="async">
         {facts_html()}
       </div>
       {pubs_block()}
