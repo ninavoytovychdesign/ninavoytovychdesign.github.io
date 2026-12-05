@@ -135,11 +135,13 @@ for slug, src in NDA.COVER_SRC.items():
     Image.open(os.path.join(COVERS, src)).convert('RGB').save(f'{SITE}/assets/covers/{slug}.webp','WEBP',quality=86,method=5)
 
 # cover file, size, light background
+COVER = {
+  'lunora':('lunora.webp',1980,1236,True), 'ulovo':('ulovo.webp',1980,1236,True),
+  'open-kharkiv':('open-kharkiv.webp',1980,1236,True), 'tripstone':('tripstone-wide.webp',2688,1168,True),
+  'gora':('gora.webp',1320,824,True), 'asvida':('asvida.webp',1320,824,True),
+  'numa':('numa.webp',1980,1236,True), 'nova-poshta':('nova-poshta-wide.webp',2688,1168,True),
+}
 PROJECTS = _projects('uk' if UA else 'en')
-# The cover of each project travels with it: file, its real size and whether it is light.
-COVER = {p['slug']: (os.path.basename(p['cover']['src']), p['cover']['width'],
-                     p['cover']['height'], p['cover']['light'])
-         for p in PROJECTS if p.get('cover')}
 P = NDA.P + [dict(slug=p['slug'], **p['card']) for p in PROJECTS]
 if UA:
   U.P_UA.update(NDA.P_UA); U.NAME_UA.update(NDA.NAME_UA); U.IN_SHORT_UA.update(NDA.IN_SHORT_UA)
@@ -675,8 +677,8 @@ def home():
   o += nav('', 'top', home=True)
   o += f'''<main id="main">
 <section class="hero wrap" id="top" data-spy="top" aria-labelledby="hero-title">
-  <p class="hero-status"><span class="dot" aria-hidden="true"></span>{T["hero"]["status"]}</p>
-  <h1 class="hero-title" id="hero-title">{T["hero"]["title"]}</h1>
+  <p class="hero-status"><span class="dot" aria-hidden="true"></span>{T["hero_status"]}</p>
+  <h1 class="hero-title" id="hero-title">{T["hero_title"]}</h1>
   <div class="hero-stage">
     <div class="radar-cell">
       {radar_html()}
@@ -687,8 +689,8 @@ def home():
     <div class="hero-bottom">
       <div class="hero-intro">
         <div class="hero-desc">
-          <p class="lead">{T["hero"]["lead_src"]}</p>
-          <p class="sub">{T["hero"]["sub_src"]}</p>
+          <p class="lead">{T["hero_lead_src"]}</p>
+          <p class="sub">{T["hero_sub_src"]}</p>
         </div>
         <div class="hero-cta">
           <button type="button" class="btn" data-modal="contact">Contact me</button>
@@ -712,7 +714,7 @@ def home():
   <div class="row">
     <span class="label" id="about-h">About</span>
     <div>
-      <p class="h64 statement reveal">{T["about"]["statement"]}<span>{T["about"]["statement_em"]}</span></p>
+      <p class="h64 statement reveal">{T["about_statement"]}<span>{T["about_statement_em"]}</span></p>
       <div class="facts facts--photo reveal"><img class="me" src="{AP}assets/nina-voytovych-3.webp" alt="Nina Voytovych" width="675" height="675" loading="lazy" decoding="async">
         {facts_html()}
       </div>
@@ -724,7 +726,7 @@ def home():
 <section class="work wrap" id="work" data-spy="work" aria-labelledby="work-h">
   <div class="work-head">
     <span class="label">Work</span>
-    <h2 class="h64" id="work-h">{T["work"]["title"]}</h2>
+    <h2 class="h64" id="work-h">{T["work_title"]}</h2>
     <a class="tlink" href="work/index.html">All projects <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="work-grid">
@@ -741,7 +743,7 @@ def home():
   <div class="wrap">
     <div class="work-head focus-head">
       <span class="label">Focus</span>
-      <h2 class="h64" id="focus-h">{T["focus"]["title"]}</h2>
+      <h2 class="h64" id="focus-h">{T["focus_title"]}</h2>
     </div>
     <div class="focus-grid">
       <div>
@@ -761,7 +763,7 @@ def home():
   <div class="row">
     <span class="label">Track record</span>
     <div>
-      <h2 class="h64 reveal" id="record-h">{T["record"]["title_1"]}<br>{T["record"]["title_2"]}</h2>
+      <h2 class="h64 reveal" id="record-h">{T["record_title"]}</h2>
       <ul>
         {record_html()}
       </ul>
