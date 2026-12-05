@@ -2038,8 +2038,8 @@ html.r3-closing .r3-ui{ animation:none !important; opacity:0 !important; transit
 .hero-cta, .foot-actions, .t-nav, .rf-wrap, .r3-panel .pa{ gap:8px !important; }
 @media (max-width:1023px){ .radar-filters{ gap:8px !important; } }
 .nav-pill .nav-end{ gap:8px !important; } .nav-pill .nav-time{ margin-right:16px; }
-/* bordered button next to a plain text link: 16px, not 8 */
-.t-actions{ gap:16px !important; }
+/* bordered button next to a plain text link: 32px — 16 read as too tight here */
+.t-actions{ gap:32px !important; }
 /* header: CV + language + contact as one joined group */
 .nav-pill .nav-end{ gap:0 !important; }
 .nav-cv{ display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 16px; border:1px solid rgba(255,255,255,.3); border-right:0; color:#fff; font:var(--t-nav); letter-spacing:var(--t-nav-ls); text-transform:uppercase; text-decoration:none; }

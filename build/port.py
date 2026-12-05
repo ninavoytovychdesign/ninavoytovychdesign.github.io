@@ -486,6 +486,14 @@ def record(s, lang):
            'ore di mentoring': 'ore di|mentoring'},
   }[lang]
 
+  # The captions under the numbers also go to two lines, so the row reads as one block
+  # rather than three stacked pairs and one single line.
+  SUB_BRK = {
+    'en': {'8 designers, one-to-one': '8 designers,|one-to-one'},
+    'ua': {'8 дизайнерів, індивідуально': '8 дизайнерів,|індивідуально'},
+    'it': {'8 designer, uno a uno': '8 designer,|uno a uno'},
+  }[lang]
+
   def linked(text):
     # the arrow stays glued to the last word, so it never wraps onto a line of its own
     head, _, tail = text.rpartition(' ')
@@ -510,6 +518,7 @@ def record(s, lang):
     if mode == 'h':
       # the space stays in the markup, so the words don't glue together where the break is hidden
       what = BRK.get(what, what).replace('|', ' <br class="wbr">')
+      sub = SUB_BRK.get(sub, sub).replace('|', ' <br class="wbr">')
     lis += f'<li class="reveal{" hi" if last else ""}"><span class="num">{num}</span><p class="what">{what}</p><p class="sub">{sub}</p></li>\n'
   cls = 'rows cols4' if mode == 'h' else 'rows'
   block = '<ul class="' + cls + '">\n' + lis + '</ul>'
