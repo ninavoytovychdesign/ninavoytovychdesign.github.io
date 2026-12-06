@@ -740,11 +740,11 @@ def home():
     <a class="tlink" href="work/index.html">All projects <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="work-grid">
-    {pcard('nova-poshta','')}
-    {pcard('asvida','')}
-    {pcard('tripstone','', full=True)}
     {pcard('open-kharkiv','')}
     {pcard('numa','')}
+    {pcard('tripstone','', full=True)}
+    {pcard('asvida','')}
+    {pcard('nova-poshta','')}
   </div>
 </section>
 
