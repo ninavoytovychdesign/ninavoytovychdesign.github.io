@@ -99,47 +99,70 @@
     });
     if (nodes[0]){ nodes[0].classList.add('selected'); var c0 = getComputedStyle(nodes[0]).getPropertyValue('--c').trim(); if (c0) radar.style.setProperty('--sc', c0); }
     nodes.forEach(function(n){ var x = +n.dataset.x, y = +n.dataset.y; n._ang = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; });
-    if ('IntersectionObserver' in window){ new IntersectionObserver(function(e){ inView = e[0].isIntersecting; }).observe(radar); }
-    document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
-
     /* Shock wave from the centre to a little past the outer ring; radius animated directly so the line stays 1px */
     var wave = radar.querySelector('.core-pulse');
-    if (wave && !reduce){
-      var WAVE = 4800;
-      (function w(now){
-        if (inView && !paused){
-          var k = (now % WAVE) / WAVE, e = 1 - Math.pow(1 - k, 2.2);
-          var rr = 18 + 290 * e;
-          wave.setAttribute('r', rr.toFixed(1));
-          // inside the radar it fades 0.5 → 0.12; past the outer ring it is barely there and gone by the end
-          var op = rr <= 276 ? 0.5 - 0.38 * Math.pow((rr - 18) / 258, 1.5) : 0.06 * (1 - (rr - 276) / 32);
-          wave.style.opacity = Math.max(0, op).toFixed(3);
-        }
-        requestAnimationFrame(w);
-      })(performance.now());
-    }
     var cone = radar.querySelector('.sweep-cone');
-    if (!reduce && sweep){
-      var PERIOD = 40000, t = 0, last = performance.now(), prev = 0, lastSlot = 0, seq = 1;
-      (function tick(now){
-        var dt = now - last; last = now;
-        if (!held && !paused && inView) t += dt;
-        var ang = (t / PERIOD * 360) % 360;
+    var WAVE = 4800, PERIOD = 40000;
+    var t = 0, last = 0, prev = 0, drawn = -1;
+    var waveRaf = 0, tickRaf = 0;
+
+    function wStep(now){
+      var k = (now % WAVE) / WAVE, e = 1 - Math.pow(1 - k, 2.2);
+      var rr = 18 + 290 * e;
+      wave.setAttribute('r', rr.toFixed(1));
+      // inside the radar it fades 0.5 → 0.12; past the outer ring it is barely there and gone by the end
+      var op = rr <= 276 ? 0.5 - 0.38 * Math.pow((rr - 18) / 258, 1.5) : 0.06 * (1 - (rr - 276) / 32);
+      wave.style.opacity = Math.max(0, op).toFixed(3);
+      waveRaf = requestAnimationFrame(wStep);
+    }
+
+    // restart the sonar without forcing a synchronous layout; a node is almost never
+    // still pinging when the sweep comes round again, so the common path just adds the class
+    function ping(n){
+      if (n.classList.contains('ping')){
+        if (n.getAnimations) n.getAnimations({ subtree:true }).forEach(function(a){ a.currentTime = 0; });
+        else { n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); }
+      } else n.classList.add('ping');
+      setTimeout(function(){ n.classList.remove('ping'); }, 1400);
+    }
+
+    function tickStep(now){
+      var dt = now - last; last = now;
+      if (!held) t += dt;
+      var ang = (t / PERIOD * 360) % 360;
+      if (ang !== drawn){
         sweep.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' 280 280)');
         if (cone) cone.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)';
-        // a case lights up and fills the card the moment the sweep line crosses it
-        if (!held && ang !== prev){
-          nodes.forEach(function(n){
-            if (n.classList.contains('muted')) return;
-            var a = n._ang, hit = prev <= ang ? (a > prev && a <= ang) : (a > prev || a <= ang);
-            if (!hit) return;
-            n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); setTimeout(function(){ n.classList.remove('ping'); }, 1400); select(n);
-          });
-        }
-        prev = ang;
-        requestAnimationFrame(tick);
-      })(last);
+        drawn = ang;
+      }
+      // a case lights up and fills the card the moment the sweep line crosses it
+      if (!held && ang !== prev){
+        nodes.forEach(function(n){
+          if (n.classList.contains('muted')) return;
+          var a = n._ang, hit = prev <= ang ? (a > prev && a <= ang) : (a > prev || a <= ang);
+          if (!hit) return;
+          ping(n); select(n);
+        });
+      }
+      prev = ang;
+      tickRaf = requestAnimationFrame(tickStep);
     }
+
+    // off screen or in a background tab the loops stop altogether, instead of
+    // waking the main thread 60 times a second to redraw the same angle
+    function sync(){
+      if (inView && !paused){
+        if (wave && !reduce && !waveRaf) waveRaf = requestAnimationFrame(wStep);
+        if (sweep && !reduce && !tickRaf){ last = performance.now(); tickRaf = requestAnimationFrame(tickStep); }
+      } else {
+        if (waveRaf){ cancelAnimationFrame(waveRaf); waveRaf = 0; }
+        if (tickRaf){ cancelAnimationFrame(tickRaf); tickRaf = 0; }
+      }
+    }
+
+    if ('IntersectionObserver' in window){ new IntersectionObserver(function(e){ inView = e[0].isIntersecting; sync(); }).observe(radar); }
+    document.addEventListener('visibilitychange', function(){ paused = document.hidden; sync(); });
+    sync();
   }
 
   /* ── Focus tabs ───────────────────────────────────── */
