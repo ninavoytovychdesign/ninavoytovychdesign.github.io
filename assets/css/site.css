@@ -1936,6 +1936,9 @@ body *:not(#_a):not(#_b):not(.wf *):not(.sweep-cone):not(.foot-status i):not(.ok
 .sign-off{ padding-top:0 !important; padding-bottom:0 !important; }
 .sign-off .foot-bar{ border-top:0 !important; padding-top:0 !important; padding-bottom:0 !important; min-height:80px; height:80px; box-sizing:border-box; align-content:center; }
 @media (max-width:767px){ .sign-off .foot-bar{ justify-content:center !important; gap:16px !important; flex-wrap:nowrap !important; } }
+/* the row of links is four items wide now; let it fall onto a second line on narrow
+   phones instead of pushing the whole page past the screen and clipping the header */
+@media (max-width:767px){ .foot-bar nav{ flex-wrap:wrap; justify-content:center; gap:14px; min-width:0; } }
 .t-actions .btn--ink:hover, .t-actions .btn--ink:active, .t-actions .btn--ink:focus, .testimonials .btn--ink:hover{ background:transparent !important; color:var(--t1,#08080B) !important; }
 .ico-arr{ width:1em; height:1em; display:inline-block; vertical-align:-0.14em; flex:none; overflow:visible; }
 .ico-arr.after-text{ margin-left:6px; } .ico-arr.before-text{ margin-right:6px; }
